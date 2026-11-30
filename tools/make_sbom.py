@@ -5,7 +5,7 @@
 không thấy được; script liệt kê đúng các thành phần thật được biên dịch vào TsuTramon.exe
 và mã băm SHA-256 của gói. release.yml chứng thực SBOM này bằng actions/attest-sbom:
 
-    gh attestation verify <tệp.zip> -R tsudev-org/tsudev-trafficmonitor \
+    gh attestation verify <tệp.zip> -R tsumind-org/tsutramon \
         --predicate-type https://spdx.dev/Document/v2.3
 
 Chạy: python3 -I tools/make_sbom.py --zip dist/<tệp.zip> --version 26.11.0903 --commit <sha> > sbom.spdx.json
@@ -22,7 +22,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO_URL = "https://github.com/tsudev-org/tsudev-trafficmonitor"
+REPO_URL = "https://github.com/tsumind-org/tsutramon"
 
 
 def tinyxml2_version() -> str:
@@ -70,7 +70,7 @@ def main() -> int:
         "attributionTexts": ["Xem LICENSE, LICENSE_CN, NOTICE.md trong gói phát hành (giấy phép Anti 996 điều 1)."],
         "primaryPackagePurpose": "APPLICATION",
         "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl",
-                          "referenceLocator": f"pkg:github/tsudev-org/tsudev-trafficmonitor@{tag}"}],
+                          "referenceLocator": f"pkg:github/tsumind-org/tsutramon@{tag}"}],
     }
     tinyxml2 = {
         "SPDXID": "SPDXRef-Package-tinyxml2",

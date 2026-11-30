@@ -22,7 +22,7 @@
       "ma": "E2",
       "ten": "OpenSSF Scorecard",
       "ket_qua": "7.5/10",
-      "lien_ket": "https://scorecard.dev/viewer/?uri=github.com/tsudev-org/tsutramon",
+      "lien_ket": "https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsutramon",
       "ngay_do": "2026-11-25",
       "ghi_chu": "Chấm tự động thực hành bảo mật của repo. Điểm thấp: Code-Review 0 (dự án một người bảo trì, không có người duyệt thứ hai), Contributors 0 (không có tổ chức đóng góp), Maintained 0 (repo tạo chưa đủ 90 ngày), Branch-Protection 4."
     },
@@ -30,7 +30,7 @@
       "ma": "E3",
       "ten": "Bản phát hành 26.11.2501: SHA-256, chứng thực build, SBOM",
       "ket_qua": "Mỗi gói có SHA256SUMS.txt, chứng thực nguồn gốc build của GitHub Actions và SBOM SPDX; manifest cập nhật ký ECDSA P-256",
-      "lien_ket": "https://github.com/tsudev-org/tsutramon/releases/tag/v26.11.2501",
+      "lien_ket": "https://github.com/tsumind-org/tsutramon/releases/tag/v26.11.2501",
       "ngay_do": "2026-11-25",
       "ghi_chu": "Cách tự kiểm ở mục \"Tự kiểm tra bản tải về\" bên dưới."
     },
@@ -60,7 +60,7 @@
       "ma": "E10",
       "ten": "Báo lỗ hổng riêng tư trên GitHub",
       "ket_qua": "Đang bật; có chính sách SECURITY.md",
-      "lien_ket": "https://github.com/tsudev-org/tsutramon/security",
+      "lien_ket": "https://github.com/tsumind-org/tsutramon/security",
       "ngay_do": "2026-11-25"
     }
   ],

@@ -8,14 +8,14 @@
 // Giấy phép: "Anti 996" License - xem tệp LICENSE ở thư mục gốc.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-// Repo GitHub của bản Việt hóa: tsudev-org/tsutramon (tên cũ tsudev-trafficmonitor, đổi 24/11/2026 - ADR-0001; tên cũ còn chuyển hướng)
-#define FORK_GITHUB_OWNER           L"tsudev-org"
+// Repo GitHub của bản Việt hóa: tsumind-org/tsutramon (tên cũ tsudev-trafficmonitor, đổi 24/11/2026 - ADR-0001; tên cũ còn chuyển hướng)
+#define FORK_GITHUB_OWNER           L"tsumind-org"
 #define FORK_GITHUB_REPO            L"tsutramon"
 #define FORK_GITHUB_BRANCH          L"main"
-#define FORK_REPO_URL               L"https://github.com/tsudev-org/tsutramon"
+#define FORK_REPO_URL               L"https://github.com/tsumind-org/tsutramon"
 
 // Tệp thông tin phiên bản dùng để kiểm tra cập nhật (định dạng XML, xem version_utf8.info)
-#define FORK_VERSION_INFO_RAW_URL   L"https://raw.githubusercontent.com/tsudev-org/tsutramon/main/version_utf8.info"
+#define FORK_VERSION_INFO_RAW_URL   L"https://raw.githubusercontent.com/tsumind-org/tsutramon/main/version_utf8.info"
 
 // Tiền tố bắt buộc của mọi liên kết tải bản cập nhật.
 // Bản cập nhật chỉ được chấp nhận khi liên kết tải trỏ đúng vào trang Releases của repo này,
@@ -26,17 +26,18 @@
 // để các bản đã cài (chỉ tin tiền tố cũ) vẫn cập nhật được. KHÔNG tạo lại repo tsudev-tsudev/tsudev-trafficmonitor:
 // GitHub sẽ bỏ chuyển hướng và mọi bản đã cài mất kênh cập nhật.
 #define FORK_RELEASE_DOWNLOAD_PREFIX_ORG L"https://github.com/tsudev-org/tsudev-trafficmonitor/releases/download/"
-//Tên repo sau khi đổi thành tsutramon (ADR-0001 mục 3.1, 3.8): bản từ 26.11.2401 tin thêm tiền tố này để manifest sau
+//Tên repo sau khi đổi thành tsutramon (ADR-0001 mục 3.1, 3.8), org đổi tên tsudev-org -> tsumind-org 30/11/2026 (D-18):
+//bản 26.11.2401-26.11.2502 tin tiền tố tsudev-org/tsutramon, bản sau tin tsumind-org/tsutramon. Tiền tố này để manifest sau
 //này có thể trỏ thẳng tên mới. Manifest vẫn PHẢI ghi tiền tố tsudev-tsudev/tsudev-trafficmonitor cho bản <= 26.11.1202.
-#define FORK_RELEASE_DOWNLOAD_PREFIX_NEW L"https://github.com/tsudev-org/tsutramon/releases/download/"
+#define FORK_RELEASE_DOWNLOAD_PREFIX_NEW L"https://github.com/tsumind-org/tsutramon/releases/download/"
 
 // Thông tin phiên bản CÓ CHỮ KÝ (từ V1.88-vn): release.yml tạo version_signed.xml (phiên bản, liên kết tải,
 // SHA-256 từng gói) và ký bằng ECDSA P-256/SHA-256; khóa bí mật chỉ nằm trong secret UPDATE_SIGNING_KEY
 // của environment "release". Ứng dụng chỉ tin thông tin phiên bản khi chữ ký hợp lệ với khóa công khai dưới đây.
 // "releases/latest/download" luôn trỏ bản phát hành mới nhất (không tính bản thử nghiệm).
 // Từ 26.11.2501 trỏ thẳng tên repo mới (ADR-0001 mục 3.1); bản đã cài vẫn gọi tên cũ, chạy nhờ chuyển hướng của GitHub.
-#define FORK_SIGNED_VERSION_URL     L"https://github.com/tsudev-org/tsutramon/releases/latest/download/version_signed.xml"
-#define FORK_SIGNED_VERSION_SIG_URL L"https://github.com/tsudev-org/tsutramon/releases/latest/download/version_signed.xml.sig"
+#define FORK_SIGNED_VERSION_URL     L"https://github.com/tsumind-org/tsutramon/releases/latest/download/version_signed.xml"
+#define FORK_SIGNED_VERSION_SIG_URL L"https://github.com/tsumind-org/tsutramon/releases/latest/download/version_signed.xml.sig"
 // Khóa công khai ECDSA P-256 (X||Y, 64 byte, dạng hex); bản PEM: tools/keys/update_signing_pub.pem
 #define FORK_UPDATE_PUBLIC_KEY_HEX  "d8725c096fbcac2420427ef8b8d40dee09bd75ea0edd33cf6cbdee96d4f69752045a880fdebdcc42076b01b2d8acb82ab65457807fadc241a6802774e561c685"
 
@@ -51,19 +52,19 @@
 // bản .md trên GitHub vẫn giữ làm dự phòng). Ngôn ngữ khác tiếng Việt dùng tài liệu tiếng Anh (*_EN_URL) trên GitHub,
 // chọn qua CTsuTramonApp::DocUrl().
 #define FORK_HELP_URL               L"https://tramon.tsudev.com/huong-dan/hoi-dap/"
-#define FORK_HELP_EN_URL            L"https://github.com/tsudev-org/tsutramon/blob/main/Help_en-us.md"
+#define FORK_HELP_EN_URL            L"https://github.com/tsumind-org/tsutramon/blob/main/Help_en-us.md"
 #define FORK_UPDATE_LOG_URL         L"https://tramon.tsudev.com/nhat-ky/"
-#define FORK_UPDATE_LOG_EN_URL      L"https://github.com/tsudev-org/tsutramon/blob/main/UpdateLog/update_log_en-us.md"
+#define FORK_UPDATE_LOG_EN_URL      L"https://github.com/tsumind-org/tsutramon/blob/main/UpdateLog/update_log_en-us.md"
 #define FORK_WIKI_URL               L"https://tramon.tsudev.com/huong-dan/"
-#define FORK_WIKI_EN_URL            L"https://github.com/tsudev-org/tsutramon/blob/main/README_en-us.md"
+#define FORK_WIKI_EN_URL            L"https://github.com/tsumind-org/tsutramon/blob/main/README_en-us.md"
 #define FORK_SKIN_TUTORIAL_URL      L"https://tramon.tsudev.com/huong-dan/tu-lam-giao-dien/"
-#define FORK_SKIN_TUTORIAL_EN_URL   L"https://github.com/tsudev-org/tsutramon/blob/main/SkinTutorial_en-us.md"
+#define FORK_SKIN_TUTORIAL_EN_URL   L"https://github.com/tsumind-org/tsutramon/blob/main/SkinTutorial_en-us.md"
 #define FORK_SKIN_DOWNLOAD_URL      L"https://tramon.tsudev.com/huong-dan/kho-giao-dien/"
-#define FORK_SKIN_DOWNLOAD_EN_URL   L"https://github.com/tsudev-org/tsutramon/blob/main/SkinGallery_en-us.md"
+#define FORK_SKIN_DOWNLOAD_EN_URL   L"https://github.com/tsumind-org/tsutramon/blob/main/SkinGallery_en-us.md"
 #define FORK_PLUGIN_DOWNLOAD_URL    L"https://tramon.tsudev.com/huong-dan/plugin/"
-#define FORK_PLUGIN_DOWNLOAD_EN_URL L"https://github.com/tsudev-org/tsutramon/blob/main/Plugin_en-us.md"
+#define FORK_PLUGIN_DOWNLOAD_EN_URL L"https://github.com/tsumind-org/tsutramon/blob/main/Plugin_en-us.md"
 #define FORK_PLUGIN_DEV_GUIDE_URL   L"https://tramon.tsudev.com/huong-dan/phat-trien-plugin/"
-#define FORK_PLUGIN_DEV_GUIDE_EN_URL L"https://github.com/tsudev-org/tsutramon/blob/main/PluginDev_en-us.md"
+#define FORK_PLUGIN_DEV_GUIDE_EN_URL L"https://github.com/tsumind-org/tsutramon/blob/main/PluginDev_en-us.md"
 
 // Hệ sinh thái tsudev (ECOSYSTEM_IDENTITY mục 2.3: hộp thoại Giới thiệu có liên kết tới tsudev.com)
 #define TSUDEV_HOME_URL             L"https://tsudev.com"
