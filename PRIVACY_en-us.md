@@ -43,7 +43,7 @@ creates a new installation ID. Tsu Tramon settings and traffic history are not a
 
 ## Verify it
 
-The source code is open at [tsudev-org/tsutramon](https://github.com/tsudev-org/tsutramon): the connections above are
+The source code is open at [tsumind-org/tsutramon](https://github.com/tsumind-org/tsutramon): the connections above are
 inventoried in [ADR-0002](./docs/adr/0002-tsudev-pro-ban-mien-phi-cuc-bo.md) (Vietnamese); automated tests
 (`tests/ProAccountTests.cpp`) check that nothing calls `tsudev.com` while signed out or in full offline mode. How to
 check a download is genuine: [SECURITY.md](./SECURITY.md).

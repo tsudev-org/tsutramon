@@ -44,7 +44,7 @@ trên và đổi mã cài đặt mới. Cấu hình và lịch sử lưu lượn
 
 ## Kiểm chứng
 
-Mã nguồn mở tại [tsudev-org/tsutramon](https://github.com/tsudev-org/tsutramon): danh sách kết nối ở trên được kiểm kê
+Mã nguồn mở tại [tsumind-org/tsutramon](https://github.com/tsumind-org/tsutramon): danh sách kết nối ở trên được kiểm kê
 trong [ADR-0002](./docs/adr/0002-tsudev-pro-ban-mien-phi-cuc-bo.md); việc chưa đăng nhập hoặc bật Chế độ ngoại tuyến
 hoàn toàn thì không gọi `tsudev.com` có kiểm thử tự động (`tests/ProAccountTests.cpp`). Cách kiểm bản tải về là bản
 thật: [Bảo mật](./SECURITY.md).

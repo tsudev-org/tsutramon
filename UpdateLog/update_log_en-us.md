@@ -27,7 +27,7 @@ Releases 26.11.1201-1202 were called **tsudev-trafficmonitor** and earlier ones 
 * The tray icon is **easier to see on a dark taskbar**: it gains an accent outline with a contrast of at least 3:1 against the background (WCAG). The edge-outline tray icon style is clearer too.
 
 ### Other
-* Links in the app (source code, English docs, update check) point to the new repository name **tsudev-org/tsutramon**. Installed older releases keep updating as usual.
+* Links in the app (source code, English docs, update check) point to the new repository name **tsumind-org/tsutramon**. Installed older releases keep updating as usual.
 
 ## 26.11.2401 (24/11/2026)
 

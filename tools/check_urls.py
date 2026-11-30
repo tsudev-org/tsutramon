@@ -31,25 +31,29 @@ ALLOWED_PREFIXES = [
     "https://github.com/tsudev-org/tsudev-trafficmonitor",
     # Địa chỉ cũ trước khi chuyển sang Organization tsudev-org (11/2026), GitHub chuyển hướng.
     # Chỉ dùng cho: tiền tố tải mà bản đã cài tin (FORK_RELEASE_DOWNLOAD_PREFIX, version_signed.xml,
-    # version_utf8.info), dữ liệu kiểm thử và nhật ký lịch sử. Liên kết mới dùng tsudev-org.
+    # version_utf8.info), dữ liệu kiểm thử và nhật ký lịch sử. Liên kết mới dùng tsumind-org.
     "https://github.com/tsudev-tsudev/tsudev-trafficmonitor",
     "https://raw.githubusercontent.com/tsudev-org/tsudev-trafficmonitor/",
     "https://tramon.tsudev.com",
     # Tên miền cũ (301 sang tramon.tsudev.com, ADR-0001 mục 3.6): danh sách máy chủ tin cậy của app, nhật ký lịch sử
     "https://trafficmonitor.tsudev.com",
     # Tên repo sau khi đổi (P7): tiền tố tải bản mới tin thêm (FORK_RELEASE_DOWNLOAD_PREFIX_NEW)
-    "https://github.com/tsudev-org/tsutramon",   # tên repo từ 24/11/2026 (P7); tiền tố tải bản mới tin thêm
-    "https://raw.githubusercontent.com/tsudev-org/tsutramon/",
+    "https://github.com/tsumind-org/tsutramon",   # tên repo từ 24/11/2026 (P7); tiền tố tải bản mới tin thêm
+    # D-18 (30/11/2026) org đổi tên tsudev-org -> tsumind-org: tên cũ chỉ cho tiền tố tải mà bản 26.11.2401-26.11.2502 tin,
+    # danh tính chứng thực của bản đã phát hành và nhật ký lịch sử.
+    "https://github.com/tsudev-org/tsutramon",
+    "https://github.com/tsudev-org/tsudev-standards",
+    "https://raw.githubusercontent.com/tsumind-org/tsutramon/",
     "https://tsudev.com",
     # Kênh cài bằng lệnh (tsudev-standards PACKAGING.md): bucket Scoop do dự án duy trì + trang Scoop
-    "https://github.com/tsudev-org/scoop-bucket",
+    "https://github.com/tsumind-org/scoop-bucket",
     "https://scoop.sh",
     # Khối "Cài bằng lệnh" sinh LÚC BUILD (website/scripts/cai-bang-lenh.mjs, phiếu 20261114-02): catalog chính thức
     # của ba kho gói + hỏi winget-pkgs xem manifest đã được duyệt chưa. Trang chạy không gọi các URL này.
     "https://pkg.tsudev.com",
-    "https://raw.githubusercontent.com/tsudev-org/scoop-bucket/",
-    "https://raw.githubusercontent.com/tsudev-org/homebrew-tap/",
-    "https://github.com/tsudev-org/homebrew-tap",
+    "https://raw.githubusercontent.com/tsumind-org/scoop-bucket/",
+    "https://raw.githubusercontent.com/tsumind-org/homebrew-tap/",
+    "https://github.com/tsumind-org/homebrew-tap",
     "https://api.github.com/repos/microsoft/winget-pkgs/",
     # Kho manifest winget (theo dõi PR nộp gói tsudev.TrafficMonitor)
     "https://github.com/microsoft/winget-pkgs/",
@@ -72,7 +76,7 @@ ALLOWED_PREFIXES = [
     "https://astro.build",
     "https://api.github.com/repos/tsudev-org/tsudev-trafficmonitor/",
     # Bộ quy ước trung tâm (phiếu bàn giao trỏ tới bản phát hành)
-    "https://github.com/tsudev-org/tsudev-standards",
+    "https://github.com/tsumind-org/tsumind-standards",
     # Sổ báo nhầm antivirus (docs/store/antivirus.md, phiếu 20261122-AV1)
     "https://forums.malwarebytes.com/",
     "https://help.malwarebytes.com/",

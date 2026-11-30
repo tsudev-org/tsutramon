@@ -3,12 +3,16 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { Marked } from 'marked';
 
-const REPO = 'tsudev-org/tsutramon';
+const REPO = 'tsumind-org/tsutramon';
 export const REPO_URL = `https://github.com/${REPO}`;
-// Chứng thực build ghi tên repo LÚC build: bản đến hết 26.11.2401 build trước khi đổi tên repo (24/11/2026).
+// Chứng thực build ghi tên repo LÚC build: bản đến hết 26.11.2401 build trước khi đổi tên repo (24/11/2026),
+// bản 26.11.2402-26.11.2502 build trước khi đổi tên org tsudev-org -> tsumind-org (30/11/2026, D-18).
 export const repoChungThuc = (phienBan: string): string => {
   const [y, m, d] = phienBan.split('.').map(Number);
-  return y * 1e6 + m * 1e4 + d <= 26 * 1e6 + 11 * 1e4 + 2401 ? 'tsudev-org/tsudev-trafficmonitor' : REPO;
+  const so = y * 1e6 + m * 1e4 + d;
+  if (so <= 26 * 1e6 + 11 * 1e4 + 2401) return 'tsudev-org/tsudev-trafficmonitor'; // TMNC-EXCEPTION: danh tính ký lịch sử
+  if (so <= 26 * 1e6 + 11 * 1e4 + 2502) return 'tsudev-org/tsutramon'; // TMNC-EXCEPTION: danh tính ký lịch sử
+  return REPO;
 };
 export const SITE = 'https://tramon.tsudev.com';
 

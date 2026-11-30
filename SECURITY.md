@@ -2,13 +2,13 @@
 
 ## Phiên bản được hỗ trợ
 
-Chỉ **bản phát hành mới nhất** trên trang [Releases](https://github.com/tsudev-org/tsutramon/releases/latest) nhận bản vá bảo mật.
+Chỉ **bản phát hành mới nhất** trên trang [Releases](https://github.com/tsumind-org/tsutramon/releases/latest) nhận bản vá bảo mật.
 
 ## Báo cáo lỗ hổng
 
 **Không** báo lỗ hổng bảo mật qua Issues công khai.
 
-Hãy dùng tính năng **[Private vulnerability reporting](https://github.com/tsudev-org/tsutramon/security/advisories/new)** của GitHub (tab *Security* → *Report a vulnerability*). Vui lòng cung cấp:
+Hãy dùng tính năng **[Private vulnerability reporting](https://github.com/tsumind-org/tsutramon/security/advisories/new)** của GitHub (tab *Security* → *Report a vulnerability*). Vui lòng cung cấp:
 
 * Phiên bản, kiến trúc (x86/x64/ARM64EC), phiên bản Windows.
 * Mô tả lỗ hổng, mức ảnh hưởng và các bước tái hiện (PoC tối thiểu nếu có).
@@ -28,17 +28,19 @@ So sánh kết quả với dòng tương ứng trong `SHA256SUMS.txt`. Nếu kh�
 Bản phát hành còn kèm **chứng thực nguồn gốc build** (build provenance attestation) của GitHub. Có thể xác minh bằng GitHub CLI:
 
 ```bash
-gh attestation verify tsutramon_26.11.2401_windows-x64.zip --repo tsudev-org/tsudev-trafficmonitor
+gh attestation verify tsutramon_<phiên bản>_windows-x64.zip --repo tsumind-org/tsutramon
 ```
 
-Repo đổi tên thành `tsudev-org/tsutramon` ngày 24/11/2026. Chứng thực ghi tên repo tại thời điểm build, nên các bản
-**đến hết 26.11.2401** kiểm bằng `--repo tsudev-org/tsudev-trafficmonitor`; các bản sau dùng `--repo tsudev-org/tsutramon`.
+Chứng thực ghi tên repo tại thời điểm build (TMNC-EXCEPTION: danh tính ký lịch sử). Repo đổi tên `tsudev-trafficmonitor` →
+`tsutramon` ngày 24/11/2026 và org đổi tên `tsudev-org` → `tsumind-org` ngày 30/11/2026, nên: bản **đến hết 26.11.2401**
+kiểm bằng `--repo tsudev-org/tsudev-trafficmonitor`; bản **26.11.2402-26.11.2502** bằng `--repo tsudev-org/tsutramon`; các bản
+sau bằng `--repo tsumind-org/tsutramon`.
 
 ## Chuỗi tin cậy của bản cập nhật
 
 1. **Chữ ký thông tin phiên bản** - ứng dụng chỉ tin `version_signed.xml` có chữ ký hợp lệ (xem mục 1 bên dưới).
 2. **SHA-256** - từ 26.11.0905, khi bạn đồng ý cập nhật, ứng dụng **tự tải gói** đúng kiến trúc, tính SHA-256 trong lúc tải và so với SHA-256 trong thông tin phiên bản có chữ ký; chỉ khi khớp mới lưu gói vào thư mục Tải về (Downloads) và mở thư mục chọn sẵn tệp. Lệch thì xóa tệp và báo lỗi. Mã băm này cũng có trong `SHA256SUMS.txt` của bản phát hành; nếu tải bằng trình duyệt (bản cũ hơn, hoặc khi tự tải thất bại), đối chiếu bằng `Get-FileHash <tệp.zip> -Algorithm SHA256` (PowerShell).
-3. **Chứng thực nguồn gốc build** - mỗi gói được GitHub Actions chứng thực (`gh attestation verify <tệp.zip> -R tsudev-org/tsutramon`; bản đến 26.11.2401: `-R tsudev-org/tsudev-trafficmonitor`), chứng minh gói được build từ mã nguồn của repo này tại đúng tag phát hành.
+3. **Chứng thực nguồn gốc build** - mỗi gói được GitHub Actions chứng thực (`gh attestation verify <tệp.zip> -R tsumind-org/tsutramon`; bản 26.11.2402-26.11.2502: `-R tsudev-org/tsutramon`; bản đến 26.11.2401: `-R tsudev-org/tsudev-trafficmonitor`), chứng minh gói được build từ mã nguồn của repo này tại đúng tag phát hành.
 
 Tự kiểm tra chữ ký thông tin phiên bản (cần OpenSSL và Python):
 
@@ -59,7 +61,7 @@ Từ 26.11.1001, cùng mã nguồn (cùng commit) build bằng cùng bộ công 
 Tự kiểm một bản phát hành (Windows, Visual Studio 2022 có MFC v143):
 
 ```powershell
-git clone https://github.com/tsudev-org/tsutramon; cd tsutramon
+git clone https://github.com/tsumind-org/tsutramon; cd tsutramon
 git checkout v26.11.2401
 msbuild tsutramon_Lite.sln -m -p:Configuration="Release (lite)" -p:Platform=x64 -p:PlatformToolset=v143
 Get-FileHash "Bin\x64\Release (lite)\TsuTramon.exe"   # so với TsuTramon.exe trong gói zip của bản phát hành
@@ -88,7 +90,7 @@ Tsu Tramon là ứng dụng desktop chạy với quyền người dùng (bản L
 * **Thông tin phiên bản có chữ ký (từ V1.88-vn).** Mỗi bản phát hành kèm `version_signed.xml` (phiên bản, liên kết tải, **SHA-256 của từng gói**) và chữ ký `version_signed.xml.sig` (ECDSA P-256/SHA-256). Khóa bí mật chỉ nằm trong secret của environment `release` trên GitHub (job phát hành cần chủ repo duyệt); khóa công khai nhúng trong `ForkConfig.h` và có bản PEM tại [`tools/keys/update_signing_pub.pem`](./tools/keys/update_signing_pub.pem). Ứng dụng xác minh chữ ký bằng Windows CNG; chữ ký sai thì bỏ toàn bộ thông tin cập nhật. Vì vậy kể cả khi GitHub, DNS hay kết nối mạng bị giả mạo, kẻ tấn công không thể đưa phiên bản/liên kết/mã băm giả vào ứng dụng.
 * **Chống hạ cấp:** chỉ báo cập nhật khi phiên bản trong thông tin có chữ ký **lớn hơn** phiên bản đang chạy (so sánh theo số).
 * Bản V1.87-vn (trước khi có chữ ký) đọc `version_utf8.info` không chữ ký qua **HTTPS**; tệp này vẫn được duy trì cho bản đó. Bản V1.86-vn đọc thông tin cập nhật từ repo cũ `Tsu Tramon` đã gỡ (11/2026) nên không còn nhận thông báo; hãy tải bản mới tại trang Tải về.
-* Liên kết tải phải bắt đầu **chính xác** bằng `https://github.com/tsudev-org/tsudev-trafficmonitor/releases/download/` hoặc địa chỉ cũ trước khi chuyển repo `https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/` (GitHub chuyển hướng; bản phát hành ghi liên kết theo địa chỉ cũ để bản đã cài vẫn cập nhật được), không chứa `..`, `@`, `?`, `#`, `%`, `\`, khoảng trắng hay ký tự điều khiển, và chỉ trỏ tới `.zip`/`.exe`. Liên kết được kiểm tra **hai lần** (khi phân tích và ngay trước khi mở).
+* Liên kết tải phải bắt đầu **chính xác** bằng `https://github.com/tsudev-org/tsudev-trafficmonitor/releases/download/`, tên repo mới (bản 26.11.2401-26.11.2502: `https://github.com/tsudev-org/tsutramon/releases/download/`; bản sau: `https://github.com/tsumind-org/tsutramon/releases/download/`) hoặc địa chỉ cũ trước khi chuyển repo `https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/` (GitHub chuyển hướng; bản phát hành ghi liên kết theo địa chỉ cũ để bản đã cài vẫn cập nhật được), không chứa `..`, `@`, `?`, `#`, `%`, `\`, khoảng trắng hay ký tự điều khiển, và chỉ trỏ tới `.zip`/`.exe`. Liên kết được kiểm tra **hai lần** (khi phân tích và ngay trước khi mở).
 * **Tự tải và kiểm SHA-256 (từ 26.11.0905).** Chỉ sau khi người dùng đồng ý, ứng dụng tải gói ở luồng nền (hộp thoại tiến độ có nút Hủy):
   * chỉ tải liên kết đã qua bộ lọc trên và trỏ tới gói `.zip`; tên tệp lưu lấy từ liên kết, chỉ gồm `A-Z a-z 0-9 . _ -`, không phải tên thiết bị DOS;
   * tự theo chuyển hướng (tối đa 5 bước) nhưng **mọi bước** phải là HTTPS tới `github.com`, `objects.githubusercontent.com` hoặc `release-assets.githubusercontent.com` (`FORK_UPDATE_DOWNLOAD_HOSTS`); luôn kiểm chứng chỉ TLS, không cookie, không bộ nhớ đệm;

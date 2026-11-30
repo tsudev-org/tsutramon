@@ -186,8 +186,8 @@ jobs:
     needs: publish
     permissions:
       contents: write
-    # tsudev-org/.github @ 8a393eb (feat(ci): workflow dung chung quet VirusTotal, #4)
-    uses: tsudev-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d
+    # tsumind-org/.github @ 8a393eb (feat(ci): workflow dung chung quet VirusTotal, #4)
+    uses: tsumind-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d
     with:
       tag: ${{ github.event.inputs.tag || github.ref_name }}
       # Tệp tên cũ là bản sao cùng SHA-256 của tệp tên mới - quét một lần là đủ

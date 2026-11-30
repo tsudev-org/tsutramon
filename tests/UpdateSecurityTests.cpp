@@ -93,11 +93,11 @@ static void TestKhuonV1()
     CHECK(IsTrustedDownloadUrl(cu + L"v26.11.2501/tsudev-trafficmonitor_26.11.2501_x64_Lite.zip", da_cai));  // tên tệp cũ song song
     CHECK(IsTrustedDownloadUrl(cu + L"v26.11.2501-beta.1/tsutramon_26.11.2501_windows-x64.zip", da_cai));
     // Link theo tên repo MỚI thì bản đã cài từ chối -> manifest phải giữ tiền tố cũ (ADR-0001 mục 3)
-    CHECK(!IsTrustedDownloadUrl(L"https://github.com/tsudev-org/tsutramon/releases/download/v26.11.2501/tsutramon_26.11.2501_windows-x64.zip", da_cai));
+    CHECK(!IsTrustedDownloadUrl(L"https://github.com/tsumind-org/tsutramon/releases/download/v26.11.2501/tsutramon_26.11.2501_windows-x64.zip", da_cai));
     // Bản từ 26.11.2401 (danh sách mặc định của chính nó) nhận cả tiền tố cũ lẫn tên repo mới
     CHECK(IsTrustedDownloadUrl(cu + L"v26.11.2501/tsutramon_26.11.2501_windows-x64.zip"));
-    CHECK(IsTrustedDownloadUrl(L"https://github.com/tsudev-org/tsutramon/releases/download/v26.11.2501/tsutramon_26.11.2501_windows-x64.zip"));
-    CHECK(!IsTrustedDownloadUrl(L"https://github.com/tsudev-org/tsutramon-gia/releases/download/v1/x.zip"));
+    CHECK(IsTrustedDownloadUrl(L"https://github.com/tsumind-org/tsutramon/releases/download/v26.11.2501/tsutramon_26.11.2501_windows-x64.zip"));
+    CHECK(!IsTrustedDownloadUrl(L"https://github.com/tsumind-org/tsutramon-gia/releases/download/v1/x.zip"));
 }
 
 static void TestUrls()
@@ -161,8 +161,11 @@ static void TestUrls()
     CHECK(IsTrustedDownloadUrl(org + L"V26.11.1001-vn/tsudev-trafficmonitor_26.11.1001_x64_Lite.zip"));
     CHECK(!IsTrustedDownloadUrl(org));
     CHECK(!IsTrustedDownloadUrl(org + L"V1/../x.zip"));
-    CHECK(!IsTrustedDownloadUrl(L"https://github.com/tsudev-org/other-repo/releases/download/V1/x.zip"));
+    CHECK(!IsTrustedDownloadUrl(L"https://github.com/tsumind-org/other-repo/releases/download/V1/x.zip"));
     CHECK(!IsTrustedDownloadUrl(L"https://github.com/tsudev-org-evil/tsutramon/releases/download/V1/x.zip"));
+    // D-18 (30/11/2026): org đổi tên tsudev-org -> tsumind-org; bản mới không tin tên org cũ cho repo tsutramon nữa
+    CHECK(!IsTrustedDownloadUrl(L"https://github.com/tsudev-org/tsutramon/releases/download/V1/x.zip"));
+    CHECK(!IsTrustedDownloadUrl(L"https://github.com/tsumind-org-evil/tsutramon/releases/download/V1/x.zip"));
     CHECK(IsTrustedDownloadUrl(rel + L"V1/x.zip", rel));                  // danh sách một tiền tố
     CHECK(!IsTrustedDownloadUrl(org + L"V1/x.zip", rel));
 }
