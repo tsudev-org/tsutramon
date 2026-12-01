@@ -1,6 +1,6 @@
 # STATE.md - Trạng thái project
 
-> **Phiên kế tiếp:** đọc `docs/PLAN.md` TRƯỚC - TM7 XONG; TM7b chờ điều kiện (TM5 issuer mới - chờ TM5b repo tsudev nhắn, TK1 ADR-0003, winget #477193, TM10 email); P10 XONG (#127); **bản Latest TsuTramon 26.12.0101 (01/12/2026)**. Kế: theo dõi TM7b (TM5/TK1/winget/TM10), phiếu TM1 scoop-bucket (bỏ `*_Lite.zip`), VT arm64ec (Malwarebytes ticket 8706403; 01/12 23:10 vẫn 1/65). 2 nút Duyệt ĐẠT trên Windows. Repo `tsumind-org/tsutramon`. Deploy website: `scripts/deploy-website.sh` (`--kiem` chỉ-đọc trước). Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
+> **Phiên kế tiếp:** đọc `docs/PLAN.md` TRƯỚC - TM7 XONG; TM7b chờ điều kiện (TM5 issuer mới - chờ TM5b repo tsudev nhắn, winget #477193, TM10 email); P10 XONG (#127); **bản Latest TsuTramon 26.12.0101 (01/12/2026)**. Kế: theo dõi TM7b (TM5/winget/TM10); 👤 TK1 secret CI `production`, phiếu TM1 scoop-bucket (bỏ `*_Lite.zip`), VT arm64ec (Malwarebytes ticket 8706403; 01/12 23:10 vẫn 1/65). 2 nút Duyệt ĐẠT trên Windows. Repo `tsumind-org/tsutramon`. Deploy website: CI "Website deploy" (tầng 0) khi có secret; từ máy chỉ khẩn cấp `scripts/deploy-website.sh` (token tầng 1, `--kiem` chỉ-đọc trước). Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `.standards/docs/AGENT_PROTOCOL.md`.
@@ -30,9 +30,11 @@
 - [ ] Theo dõi PR winget-pkgs #477193 (`tsudev.TrafficMonitor` 26.11.1001, chờ Microsoft duyệt): phiếu `logs/handover/20261112-03_nhac-theo-doi-winget.md` - kiểm mỗi phiên.
 - 👤 Chủ dự án: thay khoá VirusTotal đã lộ (phiếu SEC1 mục 4).
 - [x] Gửi báo nhầm Malwarebytes: ticket **8706403** (24/11, qua chatbot help.malwarebytes.com; diễn đàn chặn ISP 403). [ ] Đo lại VT 27/11-01/12 (`docs/store/antivirus.md` mục 3); hết cờ ⇒ ĐÓNG AV1.
-- Deploy website: `scripts/deploy-website.sh` (nạp token dự án nếu có, ghim account + dự án Pages + 2 tên miền; `--kiem` chỉ-đọc). Báo "Cannot find native binding" ⇒ `cd website && npm ci`.
+- Deploy website: CI `website-deploy.yml` (tầng 0) hoặc khẩn cấp `scripts/deploy-website.sh` (token tầng 1, ghim account + dự án Pages + 2 tên miền; `--kiem` chỉ-đọc). Báo "Cannot find native binding" ⇒ `cd website && npm ci`.
 - [x] Token Cloudflare riêng của dự án `~/.config/tsumind/tsutramon-cloudflare.env` đã có (01/12/2026; `deploy-website.sh --kiem` ĐẠT, deploy BQ1 dùng token này).
-- [ ] **TK1** (phiếu `20261201-TK1`, từ phiên tsudev-game-kit-3a): chuyển token Cloudflare sang tầng 1 + deploy production qua CI - CHƯA làm, chờ ADR-0003 bộ quy ước ĐÃ CHẤP NHẬN.
+- [x] **TK1** (phiếu `20261201-TK1`; ADR-0003 chấp nhận 02/12/2026, tsumind-standards #134): `deploy-website.sh` dùng token tầng 1 `cloudflare-tsumind-pages.env` (dừng khi account khác ghim), bỏ token dự án + thư mục OAuth cũ; workflow `website-deploy.yml` (tầng 0) + environment `production` chỉ `main`.
+- 👤 Chủ dự án (TK1 tầng 0): tạo token CI RIÊNG (Cloudflare Account API token, `Account > Cloudflare Pages: Edit`, hạn <= 30 ngày, tên gợi ý `tsutramon-ci-pages-<ngày>`) ⇒ đặt secret `CLOUDFLARE_API_TOKEN` ở Settings > Environments > `production` của repo; ghi sổ hạn (`so-han.py them`). Chưa có thì workflow "Website deploy" bỏ qua có lý do (không đỏ).
+- 👤 Phiên điều phối / chủ dự án: thu hồi token dự án `~/.config/tsumind/tsutramon-cloudflare.env` (repo không còn đọc tệp này từ PR TK1) + xoá dòng sổ hạn.
 - 👤 Chủ dự án: cảnh báo Code scanning #13 `js/http-to-file-access` (trung bình) ở `website/scripts/ban-quyen-github.mjs` - ghi ảnh đại diện tải về là chủ đích (tên tệp từ id số, ≤ 200 KB, chỉ PNG/JPEG, chỉ chạy lúc chụp số liệu; giải thích trong PR #119). Agent KHÔNG dismiss: chủ dự án chọn dismiss "won't fix" hoặc yêu cầu đổi cách.
 - [x] PR Dependabot #116 (website: astro 7.4.13, knip 6.48.0, marked 18.3.0, wrangler 4.167.0): merge 01/12/2026 sau `@dependabot rebase`, 17/17 xanh + CLEAN (chủ dự án ủy quyền); website deploy lại, 0 lỗi check-dist.
 
