@@ -1,6 +1,6 @@
 # STATE.md - Trạng thái project
 
-> **Phiên kế tiếp:** đọc `docs/PLAN.md` TRƯỚC - Phase TM7 (đổi tên TsuDEV → TsuMIND, PR #114) XONG 01/12/2026; phần chờ ở Phase TM7b (mở khoá theo điều kiện), rồi hàng đợi BQ1 → PRO3 → P10 → phát hành bản kế mang tên TsuTramon. Repo `tsumind-org/tsutramon`. Deploy website: `scripts/deploy-website.sh` (`--kiem` chỉ-đọc trước). Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
+> **Phiên kế tiếp:** đọc `docs/PLAN.md` TRƯỚC - Phase TM7 (đổi tên TsuDEV → TsuMIND, PR #114) XONG 01/12/2026; phần chờ ở Phase TM7b (mở khoá theo điều kiện), rồi hàng đợi PRO3 → P10 (BQ1 xong 01/12) → phát hành bản kế mang tên TsuTramon. Repo `tsumind-org/tsutramon`. Deploy website: `scripts/deploy-website.sh` (`--kiem` chỉ-đọc trước). Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `.standards/docs/AGENT_PROTOCOL.md`.
@@ -20,7 +20,7 @@
 - [x] **P8** (24/11, phần làm được khi app chưa có tài khoản): ADR-0002 Pro + kiểm kê (bản miễn phí không gửi dữ liệu); `ProRenewal.h` + 6 ca test 7.6; UI1 icon khay ≥ 3:1 + `tools/check_tray_icons.py`; good first issue #87-#89; Best Practices: KHÔNG tạo hồ sơ (`floss_license` MUST mà Anti-996 không phải FLOSS - phiếu 15-01).
 - [x] **SEC2** (25/11, phiếu `20261125-SEC2`): trang `/security/` bằng chứng tự kiểm chứng được (SSL Labs A+, Observatory A+, Scorecard 7.5, VirusTotal, chứng thực build) từ `docs/security/trust.json`; sửa allowlist Actions cho Scorecard.
 - [x] **P9** (25/11, phát hành 26.11.2502) - phần 1-3 XONG (#97 nền; #99 `ProAccount` luồng nền + 68 phép kiểm máy chủ giả; #100 thẻ Cài đặt "Tài khoản tsudev", Chế độ ngoại tuyến hoàn toàn, mã cài đặt, hộp thoại 7.6; thử thật Windows với tài khoản thật ĐẠT). Phần 4 (#103): màn đăng nhập + màn TsuDEV Pro/Ủng hộ khung 13.2, QR1 (QR do trang tsudev.com), `idp_hint`. Gốc: đăng nhập OIDC (client trên tsudev.com, PKCE, mã cài đặt 128 bit) + JWS quyền lợi + hộp thoại 7.6 vi/en nối `ProRenewal.h` + màn Pro/Ủng hộ 13.2 + đăng nhập QR (QR1). Cần client OIDC từ phiên `tsudev` trước.
-- [ ] **BQ1** (phiếu `20261125-BQ1`, chủ dự án chốt 25/11: làm ĐÚNG như phiếu - tác giả gốc là đồng tác giả, contributors repo gốc + tsutramon, danh sách phiên bản; thay quyết định 09/11 bên dưới).
+- [x] **BQ1** (01/12/2026, PR #119; phiếu `20261125-BQ1`, chủ dự án chốt 25/11: làm ĐÚNG như phiếu - tác giả gốc là đồng tác giả, contributors repo gốc + tsutramon, danh sách phiên bản; thay quyết định 09/11 bên dưới).
 - [ ] **PRO3** (phiếu `20261125-PRO3`): Pro là gói TỰ NGUYỆN ủng hộ tác giả (PRODUCT_POLICY 3.7, quy ước v6.1.0) - rà lối vào Pro, màn Pro (`SignInDlg` chế độ Pro), README "Miễn phí, mã nguồn mở; TsuDEV Pro là tuỳ chọn để ủng hộ tác giả", không chữ "phi lợi nhuận".
 - [ ] **P10** - đồng bộ qua TsuDEV Sync (cấu hình + lịch sử nhiều máy, E2E) + xuất lịch sử CSV (miễn phí) + thông báo nhiều thiết bị 7.3 (5 test).
 - [x] **Phát hành 26.11.2501** (25/11, #93, thẻ ký `v26.11.2501`): URL trong app trỏ `tsutramon` (giữ 3 tiền tố tải tin cậy), icon khay P8. VT arm64ec 1/74 Malwarebytes ⇒ chủ dự án chấp nhận, đã công bố Latest; SHA256SUMS/attestation/chữ ký manifest ĐẠT; website deploy.
@@ -45,6 +45,8 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026 - **BQ1 trang Bản quyền** (PR #119): `/ban-quyen/` ghi `Author: TsuMIND + 53 Contributors`, Tác giả TsuMIND + **Đồng tác giả** zhongyang219 (tác giả gốc TrafficMonitor), lưới người đóng góp repo gốc (52) + tsutramon (0), bảng 15 phiên bản; NOTICE/LICENSE giữ nguyên. Bản chụp `website/src/data/ban-quyen.json` + ảnh 80 px tự host (CSP không đổi), kiểm lúc build; `npm run chup:ban-quyen` (`--check`); workflow `ban-quyen.yml` thứ Hai hằng tuần đẩy nhánh `chore/ban-quyen-github` + mở PR (repo tắt quyền Actions tạo PR ⇒ link compare trong Summary). Lọc: bot, ImgBotApp/claude/weblate..., tài khoản chủ dự án. Phiên làm trong worktree `~/projects/tsutramon-bq1` (phiên `tsutramon-fe` dùng chung thư mục chính).
 
 - 01/12/2026 - **TM7 đổi tên TsuDEV → TsuMIND + TMD1 `tramon.tsumind.com`**: PR #114 (squash `8c956dc`) - tự merge theo ADR-0002, mọi check xanh (17/17). Bộ quy ước v10.10.0; cổng tên nghiêm + quét `.rc` UTF-16 trong CI; hiển thị TsuMIND/TsuTramon; logo huy hiệu TsuMIND (icon/khay/favicon/og/Giới thiệu/skin Logo); skin `tsumind_*` + `MigrateSkinName` (105 phép kiểm); máy chủ OIDC giữ `tsudev.com` tới TM5. Deploy website 12:27, đo cả hai host 200 + header + chứng chỉ ĐẠT. Phiếu TM7/TMD1/AM1/ACC1R điền kết quả; phiếu TM7U (check-naming mù UTF-16) gửi `tsumind-standards`. AKB: 3 bài học LES-20261201-1216-*.
 

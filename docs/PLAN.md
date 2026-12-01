@@ -54,7 +54,7 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 
 ## Hàng đợi sau TM7 (chi tiết ở `logs/STATE.md`)
 
-- BQ1 trang Bản quyền (tác giả gốc đồng tác giả, contributors, danh sách phiên bản)
+- [x] BQ1 trang Bản quyền (tác giả gốc đồng tác giả, contributors, danh sách phiên bản) - XONG 01/12/2026, PR #119
 - PRO3 Pro là gói tự nguyện ủng hộ tác giả
 - P10 đồng bộ TsuMIND Sync + xuất CSV + thông báo nhiều thiết bị
 - Phát hành bản kế (mang tên TsuTramon/TsuMIND)
