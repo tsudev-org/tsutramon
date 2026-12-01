@@ -102,6 +102,7 @@ async function phienBan() {
 }
 
 async function taiAnh(id) {
+  if (!Number.isSafeInteger(id) || id <= 0) loi(`id tài khoản không hợp lệ: ${id}`);
   for (const ext of ['png', 'jpg']) if (existsSync(join(ANH, `${id}.${ext}`))) return `${id}.${ext}`;
   const res = await fetch(`https://avatars.githubusercontent.com/u/${id}?s=80&v=4`, { signal: AbortSignal.timeout(20000) });
   if (!res.ok) loi(`ảnh đại diện ${id}: HTTP ${res.status}`);
@@ -146,7 +147,13 @@ async function main() {
     phienBan: dsPhienBan,
   };
 
-  const cu = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+  // Đọc thẳng, bắt ENOENT - không kiểm existsSync trước (tránh kiểm-rồi-dùng, CodeQL js/file-system-race).
+  let cu = null;
+  try {
+    cu = JSON.parse(readFileSync(OUT, 'utf8'));
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
   const boNgay = (o) => (o ? JSON.stringify({ ...o, chupNgay: undefined }, (k, v) => (k === 'anh' ? undefined : v)) : '');
   const giongCu = boNgay(cu) === boNgay(noiDung);
   console.log(`N = ${noiDung.soContributors}; repo gốc ${dongGopGoc.length} (+ tác giả gốc), ${REPO} ${dongGopMinh.length}; ${dsPhienBan.length} phiên bản`);
