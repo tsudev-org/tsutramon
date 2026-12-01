@@ -55,6 +55,6 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 ## Hàng đợi sau TM7 (chi tiết ở `logs/STATE.md`)
 
 - [x] BQ1 trang Bản quyền (tác giả gốc đồng tác giả, contributors, danh sách phiên bản) - XONG 01/12/2026, PR #119
-- PRO3 Pro là gói tự nguyện ủng hộ tác giả
-- P10 đồng bộ TsuMIND Sync + xuất CSV + thông báo nhiều thiết bị
+- [x] PRO3 Pro là gói tự nguyện ủng hộ tác giả - XONG 01/12/2026 (màn Pro 3.7.3, hộp thoại 7.6 bỏ Q3, `/ung-ho/` bỏ QR, README)
+- P10 đồng bộ TsuMIND Sync + xuất CSV + thông báo nhiều thiết bị - **xem lại phạm vi**: PRODUCT_POLICY 3.7.1 (v10.x) đã BỎ Q3 (đồng bộ khỏi quyền lợi Pro) ⇒ đồng bộ, nếu làm, là tính năng miễn phí; hỏi chủ dự án trước khi bắt đầu
 - Phát hành bản kế (mang tên TsuTramon/TsuMIND)

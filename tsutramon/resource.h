@@ -370,6 +370,8 @@
 #define IDC_SIGNIN_OR_STATIC           1247
 #define IDC_SIGNIN_GUEST_BUTTON        1248
 #define IDC_SIGNIN_GUEST_NOTE_STATIC   1249
+#define IDC_PRO_BENEFITS_STATIC        1250
+#define IDC_PRO_TERMS_STATIC           1251
 #define ID_32771                        32771
 #define ID_NETWORK_INFO                 32772
 #define ID_32773                        32773
@@ -493,7 +495,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        351
 #define _APS_NEXT_COMMAND_VALUE         33667
-#define _APS_NEXT_CONTROL_VALUE         1250
+#define _APS_NEXT_CONTROL_VALUE         1252
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

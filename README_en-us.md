@@ -9,9 +9,11 @@
 
 # TsuTramon
 
-Network speed, CPU and RAM monitor for Windows - the Vietnamese-localized, security-hardened edition of TsuTramon.
+Network speed, CPU and RAM monitor for Windows - the Vietnamese-localized, security-hardened edition of TrafficMonitor.
 
-A [TsuMIND](https://tsumind.com) product. Product page: [tramon.tsumind.com](https://tramon.tsumind.com). Product class **C** (works offline, no account; the network is used only to check for updates and to look up your public IP when you ask for it).
+A [TsuMIND](https://tsumind.com) product. Product page: [tramon.tsumind.com](https://tramon.tsumind.com). Product class **C** (works offline, no account needed; the network is used only to check for updates, to look up your public IP when you ask for it and - if you choose to sign in to an optional TsuMIND account - to check TsuMIND Pro).
+
+**Free and open source; TsuMIND Pro is an optional way to support the author.** Every TsuTramon feature works without an account and without ads. [TsuMIND Pro](https://tsumind.com/pro?app=tsutramon) is an optional paid plan (1 year, never auto-renewed) that only adds a Pro badge and Pro themes to your account; to donate without an account: [tramon.tsumind.com/ung-ho](https://tramon.tsumind.com/ung-ho/).
 
 **TsuTramon** monitors network speed and CPU/RAM/GPU/disk usage on Windows, with a floating window and an embedded display on the taskbar.
 

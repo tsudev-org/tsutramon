@@ -1,4 +1,5 @@
-﻿// SignInDlg.cpp: màn đăng nhập tài khoản TsuMIND và màn TsuMIND Pro/Ủng hộ (AUTH_AND_ACCOUNT 13.2, 13.4; QR1)
+﻿// SignInDlg.cpp: màn đăng nhập tài khoản TsuMIND và màn TsuMIND Pro/Ủng hộ (AUTH_AND_ACCOUNT 13.2, 13.4; QR1;
+// màn Pro theo PRODUCT_POLICY 3.7.3 - phiếu PRO3)
 //
 
 #include "stdafx.h"
@@ -34,6 +35,7 @@ BEGIN_MESSAGE_MAP(CSignInDlg, CBaseDialog)
     ON_BN_CLICKED(IDC_SIGNIN_PASSKEY_BUTTON, &CSignInDlg::OnBnClickedPasskey)
     ON_BN_CLICKED(IDC_SIGNIN_QR_BUTTON, &CSignInDlg::OnBnClickedQr)
     ON_BN_CLICKED(IDC_SIGNIN_GUEST_BUTTON, &CSignInDlg::OnBnClickedGuest)
+    ON_BN_CLICKED(IDC_SIGNIN_TERMS_CHECK, &CSignInDlg::OnBnClickedTermsCheck)
 END_MESSAGE_MAP()
 
 CString CSignInDlg::ProStatusText(const CProAccount::Status& s, int64_t now)
@@ -75,13 +77,12 @@ BOOL CSignInDlg::OnInitDialog()
     if (m_logo != NULL)
         static_cast<CStatic*>(GetDlgItem(IDC_SIGNIN_LOGO_STATIC))->SetIcon(m_logo);
 
-    m_terms_link.SetURL(FORK_TSUMIND_TERMS_URL);
-    m_privacy_link.SetURL(FORK_TSUMIND_PRIVACY_URL);
-    SetDlgItemText(IDC_SIGNIN_TERMS_LINK, CCommon::LoadText(IDS_SIGNIN_TERMS_LINK));
-    SetDlgItemText(IDC_SIGNIN_PRIVACY_LINK, CCommon::LoadText(IDS_SIGNIN_PRIVACY_LINK));
-
     if (m_mode == Mode::SignIn)
     {
+        m_terms_link.SetURL(FORK_TSUMIND_TERMS_URL);
+        m_privacy_link.SetURL(FORK_TSUMIND_PRIVACY_URL);
+        SetDlgItemText(IDC_SIGNIN_TERMS_LINK, CCommon::LoadText(IDS_SIGNIN_TERMS_LINK));
+        SetDlgItemText(IDC_SIGNIN_PRIVACY_LINK, CCommon::LoadText(IDS_SIGNIN_PRIVACY_LINK));
         SetWindowText(CCommon::LoadText(IDS_SIGNIN_CAPTION));
         SetDlgItemText(IDC_SIGNIN_TITLE_STATIC, CCommon::LoadText(IDS_SIGNIN_WELCOME));
         SetDlgItemText(IDC_SIGNIN_VALUE_STATIC, CCommon::LoadText(IDS_SIGNIN_VALUE));
@@ -98,13 +99,27 @@ BOOL CSignInDlg::OnInitDialog()
         SetDlgItemText(IDC_SIGNIN_GUEST_NOTE_STATIC, CCommon::LoadText(IDS_SIGNIN_GUEST_NOTE));
         CheckDlgButton(IDC_SIGNIN_TERMS_CHECK, BST_UNCHECKED);      //13.4: KHÔNG tích sẵn
         ShowDlgCtrl(IDC_SIGNIN_STATUS_STATIC, false);
+        ShowDlgCtrl(IDC_PRO_BENEFITS_STATIC, false);
+        ShowDlgCtrl(IDC_PRO_TERMS_STATIC, false);
     }
     else
     {
+        //PRODUCT_POLICY 3.7.3, theo thứ tự TRƯỚC nút mua: câu định vị nguyên văn → quyền lợi đang chạy thật (Q1, Q2 trên
+        //web; TsuTramon chưa có chủ đề Pro) → điều khoản kỳ hạn 7.5 + Chính sách thanh toán + Điều khoản → ô xác nhận
+        //KHÔNG chọn sẵn; nút mua bị vô hiệu tới khi đánh dấu. Thanh toán chỉ trên trang Pro của hệ sinh thái (3.7.5).
         const CProAccount::Status s = theApp.m_pro_account.GetStatus();
         SetWindowText(CCommon::LoadText(IDS_PRO_SCREEN_CAPTION));
         SetDlgItemText(IDC_SIGNIN_TITLE_STATIC, CCommon::LoadText(IDS_PRO_SCREEN_TITLE));
         SetDlgItemText(IDC_SIGNIN_VALUE_STATIC, CCommon::LoadText(IDS_PRO_SCREEN_VALUE));
+        SetDlgItemText(IDC_PRO_BENEFITS_STATIC, CCommon::LoadText(IDS_PRO_SCREEN_BENEFITS));
+        SetDlgItemText(IDC_PRO_TERMS_STATIC, CCommon::LoadText(IDS_PRO_SCREEN_TERMS));
+        m_terms_link.SetURL(FORK_TSUMIND_PAYMENT_POLICY_URL);
+        m_privacy_link.SetURL(FORK_TSUMIND_TERMS_URL);
+        SetDlgItemText(IDC_SIGNIN_TERMS_LINK, CCommon::LoadText(IDS_PRO_SCREEN_PAYMENT_LINK));
+        SetDlgItemText(IDC_SIGNIN_PRIVACY_LINK, CCommon::LoadText(IDS_SIGNIN_TERMS_LINK));
+        SetDlgItemText(IDC_SIGNIN_TERMS_CHECK, CCommon::LoadText(IDS_PRO_SCREEN_CONFIRM));
+        CheckDlgButton(IDC_SIGNIN_TERMS_CHECK, BST_UNCHECKED);      //3.7.3 mục 4: KHÔNG chọn sẵn
+        GetDlgItem(IDC_SIGNIN_BUTTON1)->EnableWindow(FALSE);
         SetDlgItemText(IDC_SIGNIN_STATUS_STATIC, ProStatusText(s, static_cast<int64_t>(_time64(nullptr))));
         SetDlgItemText(IDC_SIGNIN_BUTTON1, CCommon::LoadText(IDS_PRO_SCREEN_BUY));
         SetDlgItemText(IDC_SIGNIN_BUTTON2, CCommon::LoadText(IDS_PRO_SCREEN_DONATE));
@@ -113,9 +128,8 @@ BOOL CSignInDlg::OnInitDialog()
         ShowDlgCtrl(IDC_SIGNIN_STATUS_STATIC, s.signed_in || s.has_entitlement);
         //Nút đăng nhập chỉ khi chưa đăng nhập và không bật Chế độ ngoại tuyến hoàn toàn
         ShowDlgCtrl(IDC_SIGNIN_BUTTON3, !s.signed_in && !theApp.m_general_data.offline_mode);
-        for (UINT id : { IDC_SIGNIN_LAST_STATIC, IDC_SIGNIN_TERMS_CHECK, IDC_SIGNIN_TERMS_LINK, IDC_SIGNIN_PRIVACY_LINK,
-                         IDC_SIGNIN_MORE_STATIC, IDC_SIGNIN_PASSKEY_BUTTON, IDC_SIGNIN_QR_BUTTON, IDC_SIGNIN_OR_STATIC,
-                         IDC_SIGNIN_GUEST_NOTE_STATIC })
+        for (UINT id : { IDC_SIGNIN_LAST_STATIC, IDC_SIGNIN_MORE_STATIC, IDC_SIGNIN_PASSKEY_BUTTON, IDC_SIGNIN_QR_BUTTON,
+                         IDC_SIGNIN_OR_STATIC, IDC_SIGNIN_GUEST_NOTE_STATIC })
             ShowDlgCtrl(id, false);
     }
 
@@ -132,12 +146,13 @@ void CSignInDlg::ShowDlgCtrl(UINT id, bool show)
         p->ShowWindow(show ? SW_SHOW : SW_HIDE);
 }
 
-// Xếp dọc các điều khiển đang hiện theo thứ tự 13.2, khung rộng tối đa 400 px, đệm 32 px; chiều cao chữ nhiều dòng
-// đo theo phông thật nên bản dịch dài không bị cắt.
+// Xếp dọc các điều khiển đang hiện theo thứ tự 13.2 (màn Pro: thứ tự 3.7.3), khung rộng tối đa 400 px, đệm 32 px;
+// chiều cao chữ nhiều dòng đo theo phông thật nên bản dịch dài không bị cắt.
 void CSignInDlg::LayoutControls()
 {
     const int margin = DPI(32);
-    const int width = DPI(400) - 2 * margin;
+    //Màn Pro rộng hơn (520 px) vì nội dung bắt buộc 3.7.3 dài: giữ chiều cao vừa màn 1080p ở tỉ lệ 150%
+    const int width = DPI(m_mode == Mode::Pro ? 520 : 400) - 2 * margin;
     const int button_h = DPI(40);
     int y = margin;
 
@@ -187,36 +202,57 @@ void CSignInDlg::LayoutControls()
         y += button_h;
     };
 
-    const int logo = DPI(48);
-    place(IDC_SIGNIN_LOGO_STATIC, margin, logo, logo);
-    y += logo;
-    stack_text(IDC_SIGNIN_TITLE_STATIC, DPI(12));
-    stack_text(IDC_SIGNIN_VALUE_STATIC, DPI(6));
-    stack_text(IDC_SIGNIN_STATUS_STATIC, DPI(10));
-    y += DPI(14);
-    stack_button(IDC_SIGNIN_BUTTON1, DPI(10));
-    stack_button(IDC_SIGNIN_BUTTON2, DPI(10));
-    stack_button(IDC_SIGNIN_BUTTON3, DPI(10));
-    if (visible(IDC_SIGNIN_TERMS_CHECK))
-    {
-        y += DPI(16);
-        const int box = GetSystemMetrics(SM_CXMENUCHECK) + DPI(6);
+    const int box = GetSystemMetrics(SM_CXMENUCHECK) + DPI(6);
+    auto stack_check = [&](int gap) {
+        y += gap;
         const int h = text_height(IDC_SIGNIN_TERMS_CHECK, width - box);
         place(IDC_SIGNIN_TERMS_CHECK, margin, width, h);
-        y += h + DPI(4);
-        //Hai liên kết trên một dòng, thẳng hàng với chữ của ô đánh dấu
+        y += h;
+    };
+    //Hai liên kết trên một dòng (màn đăng nhập: thẳng hàng với chữ của ô đánh dấu; màn Pro: ngay dưới điều khoản)
+    auto stack_links = [&](int indent, int gap) {
+        y += gap;
         const int link_h = text_height(IDC_SIGNIN_TERMS_LINK, width);
         CClientDC dc(this);
         CFont* old = dc.SelectObject(GetFont());
         CString t1, t2;
         GetDlgItemText(IDC_SIGNIN_TERMS_LINK, t1);
         GetDlgItemText(IDC_SIGNIN_PRIVACY_LINK, t2);
-        const int w1 = dc.GetTextExtent(t1).cx + DPI(4);
-        const int w2 = dc.GetTextExtent(t2).cx + DPI(4);
+        const int w1 = (std::min)(static_cast<int>(dc.GetTextExtent(t1).cx) + DPI(4), width - indent);
+        const int w2 = (std::min)(static_cast<int>(dc.GetTextExtent(t2).cx) + DPI(4), width - indent);
         dc.SelectObject(old);
-        place(IDC_SIGNIN_TERMS_LINK, margin + box, w1, link_h);
-        place(IDC_SIGNIN_PRIVACY_LINK, margin + box + w1 + DPI(16), w2, link_h);
+        place(IDC_SIGNIN_TERMS_LINK, margin + indent, w1, link_h);
+        int x2 = margin + indent + w1 + DPI(16);
+        if (indent + w1 + DPI(16) + w2 > width)        //bản dịch dài: liên kết thứ hai xuống dòng
+        {
+            y += link_h + DPI(2);
+            x2 = margin + indent;
+        }
+        place(IDC_SIGNIN_PRIVACY_LINK, x2, w2, link_h);
         y += link_h;
+    };
+
+    const int logo = DPI(48);
+    place(IDC_SIGNIN_LOGO_STATIC, margin, logo, logo);
+    y += logo;
+    stack_text(IDC_SIGNIN_TITLE_STATIC, DPI(12));
+    stack_text(IDC_SIGNIN_VALUE_STATIC, DPI(6));
+    stack_text(IDC_SIGNIN_STATUS_STATIC, DPI(10));
+    if (m_mode == Mode::Pro)
+    {
+        stack_text(IDC_PRO_BENEFITS_STATIC, DPI(12));
+        stack_text(IDC_PRO_TERMS_STATIC, DPI(12));
+        stack_links(0, DPI(4));
+        stack_check(DPI(14));
+    }
+    y += DPI(14);
+    stack_button(IDC_SIGNIN_BUTTON1, DPI(10));
+    stack_button(IDC_SIGNIN_BUTTON2, DPI(10));
+    stack_button(IDC_SIGNIN_BUTTON3, DPI(10));
+    if (m_mode == Mode::SignIn)
+    {
+        stack_check(DPI(16));
+        stack_links(box, DPI(4));
     }
     if (visible(IDC_SIGNIN_MORE_STATIC))
     {
@@ -331,9 +367,10 @@ void CSignInDlg::OnBnClickedButton1()
 {
     if (m_mode == Mode::SignIn)
         StartSignIn(L"google", "google");
-    else
+    else if (IsDlgButtonChecked(IDC_SIGNIN_TERMS_CHECK) == BST_CHECKED)
     {
-        //Bản tải trực tiếp/winget/Scoop: trang Pro trên web (ADR-0002 mục 2.3, PRODUCT_POLICY 7.3)
+        //Bản tải trực tiếp/winget/Scoop: trang Pro trên web (ADR-0002 mục 2.3, PRODUCT_POLICY 7.3); trang đó hỏi lại
+        //ô xác nhận 3.7.3 trước nút thanh toán
         const std::string url = ProAuth::ProPageUrl();
         OpenUrl(std::wstring(url.begin(), url.end()).c_str());
     }
@@ -369,4 +406,11 @@ void CSignInDlg::OnBnClickedQr()
 void CSignInDlg::OnBnClickedGuest()
 {
     EndDialog(IDCANCEL);
+}
+
+void CSignInDlg::OnBnClickedTermsCheck()
+{
+    //Màn Pro: nút mua chỉ bật khi đã đánh dấu ô xác nhận (3.7.3 mục 4); màn đăng nhập không đổi (13.4 hỏi lại khi bấm)
+    if (m_mode == Mode::Pro)
+        GetDlgItem(IDC_SIGNIN_BUTTON1)->EnableWindow(IsDlgButtonChecked(IDC_SIGNIN_TERMS_CHECK) == BST_CHECKED);
 }
