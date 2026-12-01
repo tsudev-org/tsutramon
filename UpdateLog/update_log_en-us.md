@@ -13,6 +13,9 @@ Releases 26.11.1201-1202 were called **tsudev-trafficmonitor** and earlier ones 
 * `tsudev_*` skins are renamed `tsumind_*`; if you use a skin under its old name, TsuTramon switches to the new name and keeps your settings. The **tsumind_VongMang** skin has a new avatar with the TsuMIND owl mark.
 * The executable name, data folder `%AppData%\tsutramon` and autostart are unchanged; installed versions keep updating as usual.
 
+### Export traffic history to CSV
+* The **Historical Traffic Statistics** dialog has an **Export CSV...** button: it saves your whole daily traffic history to a CSV file (date, upload, download, total, in KB) for Excel, LibreOffice or Google Sheets. Free and fully local: the file is written only where you choose and is not sent anywhere.
+
 ### TsuMIND Pro and donations
 * The **TsuMIND Pro** screen states it plainly: TsuTramon is free and open source; TsuMIND Pro is a voluntary plan to support the author. It lists the benefits that actually exist, the renewal terms and links to the Payment policy and Terms; the buy button is enabled only after you tick the (unticked by default) consent box.
 * The TsuMIND Pro renewal and expiry dialogs use the new wording.

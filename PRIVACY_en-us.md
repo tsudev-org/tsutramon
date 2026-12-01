@@ -10,7 +10,8 @@ policy of the TsuMIND ecosystem: [tsumind.com/privacy](https://tsumind.com/priva
 
 * **Not signed in to a TsuMIND account** (the default): the app sends **none of your data** over the network. Settings and
   traffic history stay on your computer (`%AppData%\tsutramon` or the program folder). No telemetry, no ads, no
-  identifiers sent anywhere.
+  identifiers sent anywhere. The **Export CSV...** button (traffic statistics) only writes a file where you choose on
+  your computer; nothing is sent.
 * **Full offline mode** (Options → TsuMIND account): the app **makes no connections on its own** - no update check, no
   public IP lookup, no TsuMIND Pro sign-in or refresh. Third-party plugins manage their own connections.
 * **Signed in to a TsuMIND account** (optional, only for TsuMIND Pro): the app talks only to `tsudev.com` to verify the

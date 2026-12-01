@@ -5,6 +5,8 @@
 #include "TsuTramon.h"
 #include "HistoryTrafficDlg.h"
 #include "afxdialogex.h"
+#include "HistoryCsv.h"
+#include <fstream>
 
 
 // Hộp thoại CHistoryTrafficDlg
@@ -52,6 +54,7 @@ BEGIN_MESSAGE_MAP(CHistoryTrafficDlg, CBaseDialog)
     ON_WM_GETMINMAXINFO()
     ON_NOTIFY(TCN_SELCHANGE, IDC_TAB1, &CHistoryTrafficDlg::OnTcnSelchangeTab1)
     ON_WM_SIZE()
+    ON_BN_CLICKED(IDC_HISTORY_EXPORT_CSV_BUTTON, &CHistoryTrafficDlg::OnBnClickedExportCsv)
 END_MESSAGE_MAP()
 
 
@@ -140,4 +143,54 @@ void CHistoryTrafficDlg::OnSize(UINT nType, int cx, int cy)
     {
         SetTabWndSize();
     }
+}
+
+
+// Xuất lịch sử lưu lượng ra CSV (P10): chạy hoàn toàn trên máy, người dùng chọn nơi lưu.
+// Logic định dạng ở HistoryCsv.h (có test); ở đây chỉ hỏi đường dẫn và ghi tệp.
+void CHistoryTrafficDlg::OnBnClickedExportCsv()
+{
+    std::vector<HistoryCsv::Row> rows;
+    rows.reserve(m_history_traffics.size());
+    for (const HistoryTraffic& h : m_history_traffics)
+    {
+        HistoryCsv::Row row;
+        row.year = h.year;
+        row.month = h.month;
+        row.day = h.day;
+        row.up_kb = h.up_kBytes;
+        row.down_kb = h.down_kBytes;
+        row.mixed = h.mixed;
+        rows.push_back(row);
+    }
+    HistoryCsv::Header header;
+    header.date = CCommon::UnicodeToStr(CCommon::LoadText(IDS_HISTORY_CSV_HEADER_DATE), true);
+    header.upload = CCommon::UnicodeToStr(CCommon::LoadText(IDS_HISTORY_CSV_HEADER_UPLOAD), true);
+    header.download = CCommon::UnicodeToStr(CCommon::LoadText(IDS_HISTORY_CSV_HEADER_DOWNLOAD), true);
+    header.total = CCommon::UnicodeToStr(CCommon::LoadText(IDS_HISTORY_CSV_HEADER_TOTAL), true);
+
+    SYSTEMTIME now{};
+    GetLocalTime(&now);
+    const CString default_name(HistoryCsv::DefaultFileName(now.wYear, now.wMonth, now.wDay).c_str());
+    CFileDialog dlg(FALSE, _T("csv"), default_name, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR,
+        CCommon::LoadText(IDS_HISTORY_CSV_FILTER), this);
+    if (dlg.DoModal() != IDOK)
+        return;
+    const CString path = dlg.GetPathName();
+
+    const HistoryCsv::Result result = HistoryCsv::Build(std::move(rows), header);
+    bool ok = false;
+    {
+        std::ofstream file(path.GetString(), std::ios::binary | std::ios::trunc);
+        if (file)
+        {
+            file.write(result.content.data(), static_cast<std::streamsize>(result.content.size()));
+            file.close();
+            ok = !file.fail();
+        }
+    }
+    if (ok)
+        MessageBox(CCommon::LoadTextFormat(IDS_HISTORY_CSV_SAVED, { static_cast<int>(result.rows_written), path }), nullptr, MB_ICONINFORMATION | MB_OK);
+    else
+        MessageBox(CCommon::LoadTextFormat(IDS_HISTORY_CSV_SAVE_FAILED, { path }), nullptr, MB_ICONERROR | MB_OK);
 }

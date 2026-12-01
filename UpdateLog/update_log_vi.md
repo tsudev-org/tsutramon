@@ -13,6 +13,9 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 * Các skin `tsudev_*` đổi tên thành `tsumind_*`; nếu bạn đang dùng skin tên cũ, TsuTramon tự chuyển sang skin tên mới và giữ nguyên tuỳ chỉnh. Skin **tsumind_VongMang** có ảnh đại diện mới mang dấu cú TsuMIND.
 * Tên tệp chạy, thư mục dữ liệu `%AppData%\tsutramon` và tự khởi động không đổi; bản đã cài vẫn tự cập nhật bình thường.
 
+### Xuất lịch sử lưu lượng ra CSV
+* Hộp thoại **Thống kê lưu lượng sử dụng** có nút **Xuất CSV...**: lưu toàn bộ lịch sử lưu lượng theo ngày ra tệp CSV (ngày, tải lên, tải xuống, tổng, đơn vị KB) để mở bằng Excel, LibreOffice hoặc Google Trang tính. Miễn phí, chạy hoàn toàn trên máy: tệp chỉ được ghi vào nơi bạn chọn, không gửi đi đâu.
+
 ### TsuMIND Pro và Ủng hộ
 * Màn **TsuMIND Pro** nói rõ: TsuTramon miễn phí, mã nguồn mở; TsuMIND Pro là gói tự nguyện để ủng hộ tác giả. Màn liệt kê đúng quyền lợi đang có, điều khoản gia hạn và liên kết Chính sách thanh toán, Điều khoản; nút mua chỉ bấm được sau khi bạn đánh dấu ô đồng ý (không chọn sẵn).
 * Hộp thoại nhắc gia hạn và báo hết kỳ TsuMIND Pro viết lại theo nội dung mới.

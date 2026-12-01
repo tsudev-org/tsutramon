@@ -382,6 +382,9 @@
     <ClInclude Include="EdgeDock.h">
       <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
     </ClInclude>
+    <ClInclude Include="HistoryCsv.h">
+      <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
+    </ClInclude>
     <ClInclude Include="ProAuth.h">
       <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
     </ClInclude>
