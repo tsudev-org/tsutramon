@@ -158,7 +158,7 @@ void CTsuTramonApp::LoadConfig()
     m_general_data.check_update_when_start = ini.GetBool(_T("general"), _T("check_update_when_start"), true);
     m_general_data.offline_mode = ini.GetBool(L"general", L"offline_mode", false);
 
-    //Tài khoản tsudev (P9): mã cài đặt ngẫu nhiên 128 bit sinh ở lần chạy đầu, lưu cùng cấu hình (AUTH_AND_ACCOUNT 14.3)
+    //Tài khoản TsuMIND (P9): mã cài đặt ngẫu nhiên 128 bit sinh ở lần chạy đầu, lưu cùng cấu hình (AUTH_AND_ACCOUNT 14.3)
     {
         const std::wstring id_w = ini.GetString(L"tsudev_account", L"installation_id", L"");
         std::string id;
@@ -219,10 +219,11 @@ void CTsuTramonApp::LoadConfig()
     if (m_cfg_data.m_skin_name.substr(0, 8) == L".\\skins\\")       //Nếu tên skin đọc được có ".\\skins\\" ở đầu thì xóa đi. (Để tương thích với phiên bản trước)
         m_cfg_data.m_skin_name = m_cfg_data.m_skin_name.substr(7);
     CSkinManager::SkinNameNormalize(m_cfg_data.m_skin_name);
+    m_cfg_data.m_skin_name = LegacyNames::MigrateSkinName(m_cfg_data.m_skin_name);     //TM7: skin tsudev_* -> tsumind_* (TMNC-EXCEPTION: tên cũ để di trú)
 
     m_cfg_data.skin_auto_adapt = ini.GetBool(L"skins", L"skin_auto_adapt", false);
-    m_cfg_data.skin_name_dark_mode = ini.GetString(L"skins", L"skin_name_dark_mode", L"");
-    m_cfg_data.skin_name_light_mode = ini.GetString(L"skins", L"skin_name_light_mode", L"");
+    m_cfg_data.skin_name_dark_mode = LegacyNames::MigrateSkinName(ini.GetString(L"skins", L"skin_name_dark_mode", L""));
+    m_cfg_data.skin_name_light_mode = LegacyNames::MigrateSkinName(ini.GetString(L"skins", L"skin_name_light_mode", L""));
 
     m_cfg_data.m_notify_icon_selected = ini.GetInt(_T("config"), _T("notify_icon_selected"), (m_win_version.IsWindows7() || m_win_version.IsWindows8Or8point1() ? 2 : m_cfg_data.m_dft_notify_icon));       //Win7/8/8.1 mặc định dùng biểu tượng vùng thông báo màu xanh, vì sau khi ẩn biểu tượng vùng thông báo thì biểu tượng trắng sẽ khó nhìn; các hệ thống khác mặc định dùng biểu tượng trắng
     m_cfg_data.m_notify_icon_auto_adapt = ini.GetBool(_T("config"), _T("notify_icon_auto_adapt"), true);
@@ -1227,7 +1228,7 @@ BOOL CTsuTramonApp::InitInstance()
                 }
                 if (exist_handel != NULL)
                 {
-                    //Hiện hộp thoại “Tsu Tramon đang chạy”
+                    //Hiện hộp thoại “TsuTramon đang chạy”
                     CAppAlreadyRuningDlg dlg(exist_handel);
                     dlg.DoModal();
                 }
@@ -1568,7 +1569,7 @@ const wchar_t* CTsuTramonApp::DocUrl(const wchar_t* vi_url, const wchar_t* en_ur
 
 void CTsuTramonApp::OnHelp()
 {
-    //Bản Việt hóa: mục Hướng dẫn trên website tramon.tsudev.com; ngôn ngữ khác dùng README tiếng Anh
+    //Bản Việt hóa: mục Hướng dẫn trên website tramon.tsumind.com; ngôn ngữ khác dùng README tiếng Anh
     ShellExecute(NULL, _T("open"), DocUrl(FORK_WIKI_URL, FORK_WIKI_EN_URL), NULL, NULL, SW_SHOW);
 }
 
@@ -1589,7 +1590,7 @@ void CTsuTramonApp::OnUpdateLog()
 
 int CTsuTramonApp::ExitInstance()
 {
-    //Dừng luồng tài khoản tsudev (chờ tối đa 2 giây nếu đang giữa một lượt HTTPS)
+    //Dừng luồng tài khoản TsuMIND (chờ tối đa 2 giây nếu đang giữa một lượt HTTPS)
     m_pro_account.Shutdown();
 
     // Giải phóng GDI+
@@ -1717,7 +1718,7 @@ const wchar_t* CTsuTramonApp::GetStringRes(const wchar_t* key, const wchar_t* se
     return m_str_table.LoadText(key, section).c_str();
 }
 
-void CTsuTramonApp::SignOutTsudevAccount()
+void CTsuTramonApp::SignOutTsuMindAccount()
 {
     m_pro_account.SignOutAndClear();
     //Mã cài đặt cũ mất cùng dữ liệu cục bộ; mã mới chỉ được gửi đi khi đăng nhập lại (AUTH_AND_ACCOUNT 14.3)

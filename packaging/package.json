@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "tsutramon",
   "winget": "tsudev.TrafficMonitor",
-  "homepage": "https://tramon.tsudev.com",
+  "homepage": "https://tramon.tsumind.com",
   "license": "LicenseRef-Anti-996",
   "description": {
     "vi": "Theo dõi tốc độ mạng, CPU, RAM trên thanh tác vụ Windows - bản Việt hóa, gia cố bảo mật của TrafficMonitor (dự án gốc)",

@@ -80,7 +80,7 @@ using std::ofstream;
 
 #define WM_EDGE_HANDLE_ACTION (WM_USER+1013)        //Tay nắm mũi tên ở mép màn hình được bấm/kéo (wParam: EdgeHandleAction, lParam: độ dịch khi kéo)
 
-#define WM_PRO_ACCOUNT_CHANGED (WM_USER+1014)       //Trạng thái tài khoản tsudev / TsuDEV Pro đổi (luồng nền CProAccount gửi)
+#define WM_PRO_ACCOUNT_CHANGED (WM_USER+1014)       //Trạng thái tài khoản TsuMIND / TsuMIND Pro đổi (luồng nền CProAccount gửi)
 
 #define WM_NEXT_USER_MSG (WM_USER+1015)
 
@@ -104,13 +104,13 @@ using std::ofstream;
 #define MAX_INSERT_TO_TASKBAR_CNT 200     //Số lần tối đa thử nhúng vào thanh tác vụ
 #define WARN_INSERT_TO_TASKBAR_CNT 20     //Số lần thử nhúng vào thanh tác vụ thì cảnh báo
 
-//Định danh theo thế hệ tên (Tsu Tramon và các tên cũ) nằm ở LegacyNames.h - nguồn duy nhất, có test.
+//Định danh theo thế hệ tên (TsuTramon và các tên cũ) nằm ở LegacyNames.h - nguồn duy nhất, có test.
 #include "LegacyNames.h"
-#define APP_NAME _T("Tsu Tramon")      //Tên hiển thị (tiêu đề cửa sổ, hộp thoại)
+#define APP_NAME _T("TsuTramon")      //Tên hiển thị (tiêu đề cửa sổ, hộp thoại)
 #define AUTORUN_VALUE_NAME LegacyNames::kCurrent.run_value     //Tên giá trị Run trong Registry
 #define TASKBAR_WINDOW_NAME _T("TsuTramon-TaskbarWindow")
 #define APP_CLASS_NAME _T("TsuTramon_r7XZaS4p") //Tên lớp cửa sổ chính, PHẢI trùng CLASS của IDD_TSUTRAMON_DIALOG trong .rc
-#define VERSION L"26.11.2502"   //Khuôn {YY}.{M}.{DD}{NN} theo VERSIONING.md của tsudev (từ 26.11.0901, trước đó 1.91)
+#define VERSION L"26.11.2502"   //Khuôn {YY}.{M}.{DD}{NN} theo VERSIONING.md của TsuMIND (từ 26.11.0901, trước đó 1.91)
 #define COPYRITE_YEAR L"2026"
 
 #define MAX_NOTIFY_ICON 6       //Số lượng biểu tượng vùng thông báo có thể chọn

@@ -1,4 +1,4 @@
-// Dữ liệu trang /ung-ho/: kênh ủng hộ (src/data/ung-ho.json). Chép từ bản tham chiếu tsudev-files/website/src/lib/ung-ho.ts
+// Dữ liệu trang /ung-ho/: kênh ủng hộ (src/data/ung-ho.json). Chép từ bản tham chiếu tsufiles/website/src/lib/ung-ho.ts
 // (phiếu 20261112-01), bỏ phần nhà tài trợ. Sai dữ liệu thì dừng build.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -42,8 +42,8 @@ function kiemVietQr(q: VietQr): void {
     throw new Error(`VietQR chuyển tới ${nhan.get('00')}/${nhan.get('01')}, khác ${bin}/${soTaiKhoan} đã khai`);
 }
 
-// Tên/miền của dự án gốc và các kênh tài trợ cũ: không bao giờ được xuất hiện ở trang ủng hộ của tsudev.
-const CAM = /zhongyang|alipay|wechat|weixin|paypal\.me|ko-fi|patreon|afdian|github\.com\/sponsors\/(?!tsudev)/i;
+// Tên/miền của dự án gốc và các kênh tài trợ cũ: không bao giờ được xuất hiện ở trang ủng hộ của TsuMIND.
+const CAM = /zhongyang|alipay|wechat|weixin|paypal\.me|ko-fi|patreon|afdian|github\.com\/sponsors\/(?!TsuMIND)/i;
 const THU_MUC_QR = join(process.cwd(), 'public');
 
 /** Kênh hợp lệ: có tên, mô tả và ít nhất một trong url/chiTiet/anhQr. Sai thì dừng build (không lặng lẽ bỏ qua). */

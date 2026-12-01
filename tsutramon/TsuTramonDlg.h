@@ -158,7 +158,7 @@ protected:
     void CheckWindowPos(bool screen_changed = false);          //Kiểm tra vị trí cửa sổ; nếu cửa sổ nằm ngoài màn hình thì di chuyển để toàn bộ cửa sổ nằm trong màn hình và trả về vị trí mới
     void GetScreenSize();           //Lấy kích thước màn hình
 
-    // ---- Nhắc gia hạn / báo hết kỳ TsuDEV Pro (PRODUCT_POLICY 7.6; logic: ProRenewal.h; nguồn: JWS của CProAccount) ----
+    // ---- Nhắc gia hạn / báo hết kỳ TsuMIND Pro (PRODUCT_POLICY 7.6; logic: ProRenewal.h; nguồn: JWS của CProAccount) ----
     ProRenewal::Tracker m_pro_tracker;
     bool m_pro_renewal_pending{ false };    //Cần đánh giá lại khi rảnh (không hộp thoại nào đang mở)
     bool m_pro_notice_showing{ false };

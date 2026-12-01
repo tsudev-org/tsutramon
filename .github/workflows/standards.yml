@@ -1,5 +1,5 @@
-# Cổng kiểm quy ước tsudev (SECURITY_BASELINE mục 4.3, GITIGNORE_POLICY mục 7, BRAND_ASSETS mục 12.2).
-name: Chuẩn tsudev
+# Cổng kiểm quy ước TsuMIND (SECURITY_BASELINE mục 4.3, GITIGNORE_POLICY mục 7, BRAND_ASSETS mục 12.2).
+name: Chuẩn TsuMIND
 
 on:
   push:
@@ -21,6 +21,20 @@ jobs:
         run: bash scripts/sync-standards.sh --check
       - name: check-standards.sh
         run: bash scripts/check-standards.sh
+      # Phiếu TM7 mục B7: chặn tên cũ TsuDEV/tsudev (ngoại lệ ở allowlist-legacy.txt hoặc TMNC-EXCEPTION tại chỗ).
+      - name: Cổng tên TsuMIND (check-naming, nghiêm)
+        run: NAMING_LEGACY=full NAMING_STRICT=1 bash .standards/scripts/check-naming.sh
+      # git grep -I coi tệp UTF-16 là nhị phân nên check-naming bỏ qua .rc (UTF-16 LE, AGENTS.md B.5): quét riêng.
+      - name: Cổng tên TsuMIND trong tệp .rc UTF-16
+        run: |
+          set -euo pipefail
+          bad=0
+          while IFS= read -r f; do
+            if iconv -f UTF-16 -t UTF-8 "$f" | grep -n -i -E 'tsu ?dev|Tsu Tramon' | grep -v 'TMNC-EXCEPTION'; then
+              echo "::error file=$f::còn tên cũ TsuDEV/Tsu Tramon"; bad=1   # TMNC-EXCEPTION: thông báo lỗi
+            fi
+          done < <(git ls-files '*.rc' | while IFS= read -r f; do head -c2 "$f" | od -An -tx1 | grep -q 'ff fe' && echo "$f"; done)
+          exit $bad
       - name: Tài sản nhận diện bắt buộc
         run: |
           set -e

@@ -4,7 +4,7 @@ Một ảnh gốc, một script, mọi logo/icon/favicon sinh ra từ đó. **Kh
 
 | Tệp | Là gì |
 | --- | --- |
-| `source/logo-tsutramon.png` | **Ảnh gốc** (1254x1254, nền đen). Nguồn duy nhất. |
+| `source/logo-tsutramon.png` | **Ảnh gốc** (1040x1040, nền đen) = huy hiệu TsuMIND `tsumind-emblem.png` của bộ quy ước (TM7, 01/12/2026) ghép lên nền đen. Nguồn duy nhất. |
 | `brand.json` | Cấu hình: tham số tách nền, ô cắt dấu hiệu thu gọn, màu nền đặc |
 | `fonts/BeVietnamPro-*.ttf` | Phông vẽ chữ lên og-image và ảnh hộp thoại Giới thiệu (SIL OFL 1.1, `fonts/OFL.txt`) |
 | `logo-tsutramon.{png,webp,avif}` | Logo đầy đủ, **nền trong suốt**, 1024x1024 (sinh ra) |
@@ -17,7 +17,7 @@ python3 -m venv .venv && .venv/bin/pip install "pillow>=11.3" numpy scipy
 .venv/bin/python tools/brand/build_brand.py            # ~2 phút (nén PNG/AVIF mức cao)
 .venv/bin/python tools/brand/build_brand.py --check    # chỉ kiểm, không ghi
 # Skin mang logo và dấu hiệu nhỏ trên skin đồ thị (cần phông Segoe UI cho ảnh xem trước):
-cd tools/skin_assets && ../../.venv/bin/python make_skins.py --font /mnt/c/Windows/Fonts/segoeui.ttf --only tsudev_Logo \
+cd tools/skin_assets && ../../.venv/bin/python make_skins.py --font /mnt/c/Windows/Fonts/segoeui.ttf --only tsumind_Logo \
   && ../../.venv/bin/python make_skins_dothi.py --font /mnt/c/Windows/Fonts/segoeui.ttf
 ```
 
@@ -30,7 +30,8 @@ trắng/đen đơn sắc, cú tròn viền xanh lơ - các kiểu trong "Đổi 
 ## Đổi logo
 
 1. Thay `source/logo-tsutramon.png` (vuông, cạnh >= 1024 px, nền đen đặc hoặc trong suốt).
-2. Mở ảnh, đo lại `mark_box` / `mark_small_box` trong `brand.json` (ô vuông quanh mặt cú, không dính chữ).
+2. Mở ảnh, đo lại `mark_box` / `mark_small_box` trong `brand.json` (ô vuông quanh mặt cú, không dính chữ). Cú giữ nguyên hình,
+   chỉ đổi cỡ/vị trí ⇒ tìm ô mới bằng tương quan chéo với ô cũ (TM7: hệ số 0,94, tương quan 0,955).
 3. Chạy các lệnh ở trên, xem lại icon ở 16/32/48 px và og-image, rồi commit cả ảnh gốc lẫn sản phẩm.
 
 ## Vì sao không có SVG

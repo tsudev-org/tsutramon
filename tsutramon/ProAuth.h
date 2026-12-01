@@ -1,7 +1,7 @@
 ﻿#pragma once
-// Logic thuần đăng nhập tài khoản tsudev (OIDC + PKCE) và kiểm JWS quyền lợi TsuDEV Pro cho Tsu Tramon
-// (P9; tsudev-standards AUTH_AND_ACCOUNT mục 4, 14.2-14.3; PRODUCT_POLICY mục 7.4; ADR-0002 mục 2.4-2.5).
-// Chuyển từ bản C# đã chạy của Tsu Swico (src/Tsudev.Audit.Core/Pro) - cùng hợp đồng, cùng mã lỗi.
+// Logic thuần đăng nhập tài khoản TsuMIND (OIDC + PKCE) và kiểm JWS quyền lợi TsuMIND Pro cho TsuTramon
+// (P9; tsumind-standards AUTH_AND_ACCOUNT mục 4, 14.2-14.3; PRODUCT_POLICY mục 7.4; ADR-0002 mục 2.4-2.5).
+// Chuyển từ bản C# đã chạy của Tsu Swico (src/Tsudev.Audit.Core/Pro) - cùng hợp đồng, cùng mã lỗi. TMNC-EXCEPTION: đường dẫn repo khác
 //
 // KHÔNG phụ thuộc MFC. Phần thuần (JSON, base64url, URL, đối chiếu claim) build được trên mọi nền tảng để kiểm thử
 // (tests/ProAuthTests.cpp, g++/clang + ASan/UBSan); phần mật mã (SHA-256, số ngẫu nhiên, ECDSA P-256) dùng BCrypt
@@ -41,13 +41,13 @@ namespace ProAuth
     // Hợp đồng chung - chép NGUYÊN VĂN từ PRODUCT_POLICY 7.4, AUTH_AND_ACCOUNT 14.3 và discovery của tsudev.com;
     // URL khai ở ForkConfig.h (tools/check_urls.py canh).
     // ---------------------------------------------------------------------------------------------------------
-    inline constexpr const char* kIssuer = FORK_TSUDEV_OIDC_ISSUER;
-    inline constexpr const char* kAuthorizationEndpoint = FORK_TSUDEV_OIDC_AUTHORIZE_URL;
-    inline constexpr const char* kTokenEndpoint = FORK_TSUDEV_OIDC_TOKEN_URL;
-    inline constexpr const char* kRevocationEndpoint = FORK_TSUDEV_OIDC_REVOKE_URL;
-    inline constexpr const char* kJwksUrl = FORK_TSUDEV_OIDC_JWKS_URL;
-    inline constexpr const char* kEntitlementsUrl = FORK_TSUDEV_ENTITLEMENTS_URL;
-    // Client OIDC native của Tsu Tramon (phiếu tsudev 20261125-DK3; /oidc/auth trả 303 từ 25/11/2026).
+    inline constexpr const char* kIssuer = FORK_TSUMIND_OIDC_ISSUER;
+    inline constexpr const char* kAuthorizationEndpoint = FORK_TSUMIND_OIDC_AUTHORIZE_URL;
+    inline constexpr const char* kTokenEndpoint = FORK_TSUMIND_OIDC_TOKEN_URL;
+    inline constexpr const char* kRevocationEndpoint = FORK_TSUMIND_OIDC_REVOKE_URL;
+    inline constexpr const char* kJwksUrl = FORK_TSUMIND_OIDC_JWKS_URL;
+    inline constexpr const char* kEntitlementsUrl = FORK_TSUMIND_ENTITLEMENTS_URL;
+    // Client OIDC native của TsuTramon (phiếu TsuMIND 20261125-DK3; /oidc/auth trả 303 từ 25/11/2026).
     // Cũng là aud của JWS quyền lợi và tham số app của trang Pro.
     inline constexpr const char* kClientId = "tsutramon";
     // offline_access để có refresh token; oidc-provider bỏ offline_access nếu thiếu prompt=consent.
@@ -69,7 +69,7 @@ namespace ProAuth
     inline constexpr int64_t kClockSkew = 5 * 60;                           // lệch đồng hồ chấp nhận cho id_token
     inline constexpr size_t kMaxTokenSize = 16 * 1024;                      // JWS/id_token/JWKS dài hơn => từ chối
 
-    inline std::string ProPageUrl() { return std::string(FORK_TSUDEV_PRO_URL_PREFIX) + kClientId; }
+    inline std::string ProPageUrl() { return std::string(FORK_TSUMIND_PRO_URL_PREFIX) + kClientId; }
 
     // ---------------------------------------------------------------------------------------------------------
     // base64url (RFC 4648 mục 5), KHÔNG đệm. Giải mã chặt: ký tự ngoài bảng, '=' hay độ dài % 4 == 1 => lỗi.
@@ -430,7 +430,7 @@ namespace ProAuth
     // redirect_uri so khớp chuỗi tuyệt đối phía máy chủ (AUTH mục 4): http://127.0.0.1:<cổng>/callback
     inline std::string RedirectUri(unsigned port)
     {
-        return FORK_TSUDEV_LOOPBACK_PREFIX + std::to_string(port) + kCallbackPath;
+        return FORK_TSUMIND_LOOPBACK_PREFIX + std::to_string(port) + kCallbackPath;
     }
 
     struct AuthorizationRequest
@@ -684,7 +684,7 @@ namespace ProAuth
         return true;
     }
 
-    // Quyền lợi TsuDEV Pro đã KIỂM CHỮ KÝ (PRODUCT_POLICY 7.4)
+    // Quyền lợi TsuMIND Pro đã KIỂM CHỮ KÝ (PRODUCT_POLICY 7.4)
     struct Entitlement
     {
         std::string sub;

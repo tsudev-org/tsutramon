@@ -1,0 +1,58 @@
+# PLAN - tsutramon (TsuTramon)
+
+Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.1-4.3). Nguồn sự thật cho phiên sau; hàng đợi việc nhỏ và
+lịch sử ở `logs/STATE.md`. Mỗi Phase một ngữ cảnh; xong Phase thì đánh `[x]`, cập nhật STATE, commit rồi dừng.
+
+## Phase TM7 - Đổi tên TsuDEV → TsuMIND (phiếu `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` + TMD1 + ACC1R)
+
+- [x] B11 URL GitHub `tsudev-org` → `tsumind-org`, bộ quy ước v10.7.0 - PR #112 (phiên điều phối)
+- [x] B0 Bộ quy ước `v10.10.0` (`tsumind-org/tsumind-standards`), `scripts/sync-standards.sh` theo bản trung tâm
+- [x] B1 Kiểm kê: 1382 dòng `tsu ?dev` (`NAMING_LEGACY=full`, 01/12/2026, gồm `logs/`) → 0 dòng ngoài allowlist/TMNC-EXCEPTION
+- [x] B2 `allowlist-legacy.txt`: lịch sử, tên thế hệ cũ, kênh cập nhật bản đã cài, định danh gắn máy chủ OIDC (TM5), tên bất khả xâm phạm
+- [x] B3 Hiển thị: `TsuMIND`, `TsuTramon` (viết liền) trong UI 20 gói ngôn ngữ, `.rc` (ProductName/CompanyName/bản quyền),
+      tài liệu, website (`og:site_name`, title `… | TsuMIND`), ảnh Giới thiệu, og-image
+- [x] B4 Định danh code: `TSUMIND_HOME_URL`, `TSUTRAMON_DONATE_URL`, `FORK_TSUMIND_*`, `IDS/TXT/IDC_*_TSUMIND*`,
+      `SignOutTsuMindAccount`, `PathIfTsuMindUrl`; skin `tsudev_*` → `tsumind_*` (`git mv`) + bước chuyển
+      `LegacyNames::MigrateSkinName` (cấu hình `skin_selected`, `skin_name_*_mode`, mục `[skin_<tên>]`; mục cũ giữ tới TM11)
+- [x] B5 Logo: ảnh gốc sản phẩm = huy hiệu TsuMIND; sinh lại icon exe/khay (≥ 3:1 ĐẠT), favicon, PWA, og-image, ảnh
+      Giới thiệu, skin `tsumind_Logo`; chân trang web dùng biểu tượng TsuMIND `symbol-32/64`
+- [x] B6 Không có `/home/devtsuitstmy` (0 dòng)
+- [x] B7 CI: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` trong `standards.yml`
+- [x] B8 Định danh app: exe/`%AppData%`/Run/tác vụ/mutex/lớp cửa sổ đã là `TsuTramon`/`tsutramon` từ P5 (không chứa
+      `tsudev`); ProductName `Tsu Tramon` → `TsuTramon` (+ `kLegacyProductNames` để vẫn nhận bản 2401-2502); khoá ký/updater không đổi
+- [x] B9 Tên miền: `tramon.tsumind.com` (Pages, phiên điều phối gắn 01/12/2026, 200) - URL app gom ở `ForkConfig.h`
+      (host tin cậy thêm tên mới, giữ cũ), website `site`/canonical/sitemap/robots/security.txt/og; `tsumind.com` cho trang
+      chủ, Điều khoản, Quyền riêng tư; deploy qua `scripts/deploy-website.sh` (`--kiem` chỉ-đọc, ghim account)
+- [x] ACC1R: tiền tố tin cậy `tsumind-org/tsutramon` đã có (#112); manifest ký vẫn ghi tiền tố `tsudev-tsudev/...` vì bản
+      <= 26.11.1202 chỉ tin tiền tố đó (`TSUMIND_MIGRATION.md` 0.6.1 điểm 6) - test âm giữ nguyên
+- [ ] Deploy website + đo `tramon.tsumind.com` (mã, chứng chỉ, header) - sau khi PR gộp
+- [ ] B13 Báo về: mục 7 phiếu TM7, mục 5 phiếu TMD1, mục 4 phiếu AM1, phiếu ACC1R; nhắn phiên điều phối
+
+Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
+
+## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
+
+- [ ] **TM5 - máy chủ đăng nhập**: mở khoá khi discovery `https://<máy chủ mới>/oidc/.well-known/openid-configuration`
+      trả `issuer` mới (01/12/2026: `tsumind.com` vẫn trả issuer `https://tsudev.com/oidc`). Việc: đổi một lượt
+      `FORK_TSUMIND_OIDC_*`, `FORK_TSUMIND_ENTITLEMENTS_URL`, `FORK_TSUMIND_PRO_URL_PREFIX`, `FORK_TSUMIND_HTTPS_ORIGIN`,
+      `ProNet::kHost`, scope `tsudev.entitlements` (nếu máy chủ đổi), và định danh cục bộ gắn phiên: mục `[tsudev_account]`
+      → `[tsumind_account]` (đọc cũ nếu mới trống), tệp đệm `tsudev_entitlement.jws`/`tsudev_jwks.json`, mục Credential
+      Manager `tsudev/tsutramon/refresh_token` (phiên cũ của issuer cũ thì đăng nhập lại); sửa test Pro*; bỏ mục 4, 7 của
+      `allowlist-legacy.txt`; PRIVACY*.md.
+- [ ] **Đo lại bằng chứng `/security/` trên host mới** (`docs/security/trust.json`: SSL Labs, Observatory) rồi bỏ
+      `^docs/security/trust.json:` khỏi allowlist.
+- [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (PR winget-pkgs mới khi #477193 `tsudev.TrafficMonitor` đã gộp; giữ ID
+      cũ), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
+      (`version_signed.xml` ký ECDSA) - không cần kênh `*.tsumind.com`, không cần bản cầu nối.
+- [ ] **Email** `security@tsudev.com` → `security@tsumind.com` (`SECURITY.md`, `security.txt`, trang `/security/`) khi TM10 báo xong.
+- [ ] **Skin `tsumind_VongMang`**: ảnh avatar `tools/skin_assets/tsumind-vong-mang.png` còn chữ "tsudev_" vẽ sẵn - chờ chủ
+      dự án cấp ảnh avatar TsuMIND (hoặc duyệt bỏ skin), rồi chạy `make_skins.py --only tsumind_VongMang`.
+- [ ] **TM11**: bỏ host `tramon.tsudev.com`/`trafficmonitor.tsudev.com` khỏi `FORK_TRUSTED_HOSTS`, bỏ đọc mục
+      `[skin_tsudev_*]`, gỡ custom domain cũ (phiên điều phối).
+
+## Hàng đợi sau TM7 (chi tiết ở `logs/STATE.md`)
+
+- BQ1 trang Bản quyền (tác giả gốc đồng tác giả, contributors, danh sách phiên bản)
+- PRO3 Pro là gói tự nguyện ủng hộ tác giả
+- P10 đồng bộ TsuMIND Sync + xuất CSV + thông báo nhiều thiết bị
+- Phát hành bản kế (mang tên TsuTramon/TsuMIND)

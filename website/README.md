@@ -1,7 +1,7 @@
-# Website tramon.tsudev.com
+# Website tramon.tsumind.com
 
 Trang sản phẩm của tsutramon: [Astro](https://astro.build) dựng trang tĩnh; JavaScript phía trình duyệt chỉ có
-`public/theme.js` (bộ chọn giao diện Sáng/Tối/Hệ thống ở chân trang, mặc định Tối, khóa `tsudev-theme` như tsudev.com;
+`public/theme.js` (bộ chọn giao diện Sáng/Tối/Hệ thống ở chân trang, mặc định Tối, khóa `tsudev-theme` như tsumind.com (TMNC-EXCEPTION: khoá chung ECOSYSTEM_IDENTITY mục 3);
 nạp chặn trong `<head>`, CSP `script-src 'self'`, không script nội tuyến),
 host trên Cloudflare Pages (dự án `tsutramon`).
 
@@ -10,7 +10,7 @@ host trên Cloudflare Pages (dự án `tsutramon`).
 * Thông tin bản phát hành (phiên bản, liên kết, SHA-256) lấy từ GitHub Releases lúc build.
 * Tài sản thương hiệu (`public/favicon*`, `apple-touch-icon.png`, `android-chrome-*`, `og-image.png`, `brand/`) sinh bằng
   `tools/brand/build_brand.py` từ ảnh gốc `assets/brand/source/`; không sửa tay. Trang dùng `<AnhThuongHieu>` (AVIF -> WebP -> PNG).
-* Font Be Vietnam Pro tự host (SIL OFL 1.1), token màu sao nguyên văn từ `tsudev-standards/tokens/tokens.css`.
+* Font Be Vietnam Pro tự host (SIL OFL 1.1), token màu sao nguyên văn từ `tsumind-standards/tokens/tokens.css`.
 * Header bảo mật (HSTS, CSP chặt, `X-Frame-Options: DENY`...) ở `public/_headers`; `security.txt` ở `public/.well-known/`.
   `scripts/check-dist.mjs` chạy sau mỗi lần build để kiểm tra title, `og:site_name`, canonical, độ dài mô tả và chặn CSS/JS nội tuyến.
 
@@ -21,9 +21,12 @@ npm run dev       # xem thử ở http://localhost:4321
 npm run build     # dựng vào dist/ và kiểm tra
 npm run check:a11y   # axe-core WCAG 2.2 AA mọi trang, Sáng + Tối (lần đầu: npx playwright install chromium)
 npm run check:theme  # bộ chọn giao diện trong Chromium, với CSP của production
-XDG_CONFIG_HOME=$HOME/.config/wrangler-tsudev npm run deploy   # build rồi đưa lên Cloudflare Pages bằng cấu hình wrangler RIÊNG của tsudev
-# (đăng nhập wrangler chung của máy có thể là tài khoản khác -> lỗi "Authentication error [code: 10000]").
-# Lần đầu: XDG_CONFIG_HOME=$HOME/.config/wrangler-tsudev npx wrangler login (tài khoản tsudev, account 9541f44e…)
+../scripts/deploy-website.sh --kiem   # chỉ đọc: đúng tài khoản Cloudflare, dự án Pages, đủ tên miền
+npm run deploy                         # = ../scripts/deploy-website.sh: kiểm như trên, build, deploy lên Pages
+# Tài khoản theo DỰ ÁN: ~/.config/tsumind/tsutramon-cloudflare.env (CLOUDFLARE_API_TOKEN, quyền Cloudflare Pages: Edit),
+# chưa có thì dùng cấu hình wrangler riêng của dự án (xem đầu scripts/deploy-website.sh). KHÔNG dùng `wrangler login` chung.
+# Dự án Pages: tsudev-trafficmonitor (giữ tên, hạ tầng đang chạy); tên miền tramon.tsumind.com + tramon.tsudev.com
+# (gắn ở Cloudflare: Pages > dự án > Custom domains; tên cũ giữ tới TM11). TMNC-EXCEPTION: tên dự án Pages/tên miền cũ.
 ```
 
 Sau mỗi lần phát hành bản mới, chạy lại `npm run deploy` để trang cập nhật phiên bản và mã SHA-256.

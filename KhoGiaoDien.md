@@ -1,20 +1,20 @@
 **Tiếng Việt | [English](./SkinGallery_en-us.md)** · [Trang chủ](./README.md) · [Hỏi đáp](./Help.md) · [Tự làm skin](./HuongDanTaoSkin.md)
 
-# Kho giao diện (skin) - Tsu Tramon
+# Kho giao diện (skin) - TsuTramon
 
 Trang này được mở từ liên kết **Tải thêm mẫu mạng** trong hộp thoại **Kho Giao diện (Skin)**.
 
 ## Skin có sẵn trong bản phát hành
 
-Mọi bản phát hành của Tsu Tramon kèm sẵn các skin dưới đây trong thư mục `skins` cạnh `TsuTramon.exe`. Ảnh dưới đây là ảnh nền chế độ hiện thêm thông số (`background_l`); chữ và số do chương trình vẽ lên khi chạy.
+Mọi bản phát hành của TsuTramon kèm sẵn các skin dưới đây trong thư mục `skins` cạnh `TsuTramon.exe`. Ảnh dưới đây là ảnh nền chế độ hiện thêm thông số (`background_l`); chữ và số do chương trình vẽ lên khi chạy.
 
 | Tên thư mục | Ảnh nền | Ghi chú |
 |---|---|---|
-| `0_tsudev_Cu` | ![](./Screenshots/skins/0_tsudev_Cu.png) | **Skin mặc định** - chú cú tsudev, nền sáng |
-| `tsudev_Logo` | ![](./Screenshots/skins/tsudev_Logo.png) | Logo Tsu Tramon, nền đen |
-| `tsudev_VongMang` | ![](./Screenshots/skins/tsudev_VongMang.png) | Biểu tượng tsudev, nền tối |
-| `tsudev_DoThi_Sang` | ![](./Screenshots/skins/tsudev_DoThi_Sang.png) | Đồ thị mạng, nền sáng; hiện thêm GPU và ổ cứng (`skin.xml`) |
-| `tsudev_DoThi_Toi` | ![](./Screenshots/skins/tsudev_DoThi_Toi.png) | Đồ thị mạng, nền tối; hiện thêm GPU và ổ cứng (`skin.xml`) |
+| `0_tsumind_Cu` | ![](./Screenshots/skins/0_tsumind_Cu.png) | **Skin mặc định** - chú cú TsuMIND, nền sáng |
+| `tsumind_Logo` | ![](./Screenshots/skins/tsumind_Logo.png) | Logo TsuTramon, nền đen |
+| `tsumind_VongMang` | ![](./Screenshots/skins/tsumind_VongMang.png) | Biểu tượng TsuMIND, nền tối |
+| `tsumind_DoThi_Sang` | ![](./Screenshots/skins/tsumind_DoThi_Sang.png) | Đồ thị mạng, nền sáng; hiện thêm GPU và ổ cứng (`skin.xml`) |
+| `tsumind_DoThi_Toi` | ![](./Screenshots/skins/tsumind_DoThi_Toi.png) | Đồ thị mạng, nền tối; hiện thêm GPU và ổ cứng (`skin.xml`) |
 | `GiaoDien03` | ![](./Screenshots/skins/GiaoDien03.png) | Nền tối |
 | `GiaoDien05` | ![](./Screenshots/skins/GiaoDien05.png) | |
 | `GiaoDien06` | ![](./Screenshots/skins/GiaoDien06.png) | Nền tối |
@@ -24,7 +24,7 @@ Mọi bản phát hành của Tsu Tramon kèm sẵn các skin dưới đây tron
 | `GiaoDien10_Doc` | ![](./Screenshots/skins/GiaoDien10_Doc.png) | Dạng dọc |
 | `GiaoDien11` | ![](./Screenshots/skins/GiaoDien11.png) | Ô màu CPU/RAM |
 
-Các skin `0_tsudev_Cu`, `tsudev_Logo`, `tsudev_VongMang`, `tsudev_DoThi_Sang`, `tsudev_DoThi_Toi` do tsudev thiết kế (nguồn ảnh và script sinh ở `tools/skin_assets/`: `make_skins.py`, `make_skins_dothi.py`). Các skin `GiaoDien*` kế thừa từ dự án gốc TrafficMonitor (xem [NOTICE.md](./NOTICE.md)). Từ V1.90-vn, bốn skin có hình nhân vật hoạt hình của bên thứ ba (`0_MacDinh`, `MacDinh2`, `GiaoDien01`, `GiaoDien02`) không còn kèm theo; máy đang dùng các skin này sẽ tự chuyển sang `0_tsudev_Cu`.
+Các skin `0_tsumind_Cu`, `tsumind_Logo`, `tsumind_VongMang`, `tsumind_DoThi_Sang`, `tsumind_DoThi_Toi` do TsuMIND thiết kế (nguồn ảnh và script sinh ở `tools/skin_assets/`: `make_skins.py`, `make_skins_dothi.py`). Các skin `GiaoDien*` kế thừa từ dự án gốc TrafficMonitor (xem [NOTICE.md](./NOTICE.md)). Từ V1.90-vn, bốn skin có hình nhân vật hoạt hình của bên thứ ba (`0_MacDinh`, `MacDinh2`, `GiaoDien01`, `GiaoDien02`) không còn kèm theo; máy đang dùng các skin này sẽ tự chuyển sang `0_tsumind_Cu`.
 
 ## Cài thêm skin
 

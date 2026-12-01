@@ -7,12 +7,12 @@ body:
       options:
         - label: I have searched for related issues in the [issues](https://github.com/tsumind-org/tsutramon/issues) list.
           required: true
-        - label: I have read the [wiki](https://github.com/tsumind-org/tsutramon#readme) page and make sure that the current version of Tsu Tramon does not provide this feature.
+        - label: I have read the [wiki](https://github.com/tsumind-org/tsutramon#readme) page and make sure that the current version of TsuTramon does not provide this feature.
           required: true
   - type: input
     attributes:
-      label: Current Tsu Tramon Version
-      description: "Right-click the Tsu Tramon tray icon, select `Help` → `About`."
+      label: Current TsuTramon Version
+      description: "Right-click the TsuTramon tray icon, select `Help` → `About`."
     validations: 
       required: true
   - type: textarea

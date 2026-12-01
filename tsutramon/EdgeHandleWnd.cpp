@@ -11,7 +11,7 @@ namespace
     constexpr double HOVER_MS = 140.0;
     constexpr double PREVIEW_ALPHA = 0.72;
 
-    // Màu lấy từ logo tsudev (xanh lơ) trên nền xanh than đậm của mặt cú.
+    // Màu lấy từ logo TsuMIND (xanh lơ) trên nền xanh than đậm của mặt cú.
     const Gdiplus::Color ACCENT(255, 63, 182, 245);
     const Gdiplus::Color BODY_TOP(240, 27, 38, 56);
     const Gdiplus::Color BODY_BOTTOM(240, 12, 18, 29);
@@ -56,7 +56,7 @@ bool CEdgeHandleWnd::Create(HWND notify_wnd)
     m_notify_wnd = notify_wnd;
     LPCTSTR cls = AfxRegisterWndClass(0, ::LoadCursor(nullptr, IDC_HAND), nullptr, nullptr);
     // Không có cửa sổ cha/chủ: cửa sổ nổi bị ẩn thì tay nắm vẫn phải hiện.
-    if (!CreateEx(WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE, cls, _T("Tsu Tramon edge handle"),
+    if (!CreateEx(WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE, cls, _T("TsuTramon edge handle"),
         WS_POPUP, 0, 0, 1, 1, nullptr, nullptr))
         return false;
     if (m_tool_tip.Create(this, TTS_ALWAYSTIP | TTS_NOPREFIX))

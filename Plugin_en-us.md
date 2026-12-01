@@ -1,32 +1,32 @@
 **[Tiếng Việt](./Plugin.md) | English** · [Home](./README_en-us.md) · [FAQ](./Help_en-us.md) · [Plugin development](./PluginDev_en-us.md)
 
-# Plugins - Tsu Tramon
+# Plugins - TsuTramon
 
 This page opens from the **Download more plug-ins** link in the **Plug-in Manage** dialog (when the interface language is not Vietnamese).
 
 A plugin is a `.dll` file that adds new display items (date and time, weather, battery, temperature...) to the main window and the taskbar window.
 
-> ⚠️ **Plugins run with the same privileges as Tsu Tramon** and can do anything the program can do. Only install plugins from sources you trust, and check the signature or hash published by the plugin author when available.
+> ⚠️ **Plugins run with the same privileges as TsuTramon** and can do anything the program can do. Only install plugins from sources you trust, and check the signature or hash published by the plugin author when available.
 
 ## Installing a plugin
 
-1. Download the plugin `.dll` built for **the same architecture** as your Tsu Tramon build (x86, x64 or ARM64EC - see **About**).
-2. Exit Tsu Tramon.
+1. Download the plugin `.dll` built for **the same architecture** as your TsuTramon build (x86, x64 or ARM64EC - see **About**).
+2. Exit TsuTramon.
 3. Copy the `.dll` into the `plugins` folder next to `TsuTramon.exe` (create the folder if it does not exist).
-4. Start Tsu Tramon again. Plugins are loaded at startup.
+4. Start TsuTramon again. Plugins are loaded at startup.
 5. Turn on the plugin's display items: right-click menu → **Show More Info**, or **Options** → **Taskbar window** → **Display settings...**.
 
 Manage plugins from **Options** → **General Settings** → **Advanced** → **Plug-in manage...**: view details, open plugin options, disable a plugin, open the plugin folder. Plugin configuration files are stored in the `plugins` folder of the configuration directory (default `%AppData%\tsutramon\plugins`).
 
 ## Where to get plugins
 
-* **Sample plugin** `PluginDemo` (date, time, custom-drawn items) is built together with Tsu Tramon from the [`PluginDemo`](./PluginDemo) folder; use it for testing and as a template for your own plugin.
-* **Third-party plugins**: Tsu Tramon keeps the plugin interface unchanged (`ITMPlugin`, API version 8), so plugins written for Tsu Tramon usually work. They are **not developed or reviewed by tsudev**; only install them if you trust where they come from, and follow new versions from the plugin author yourself (the app does not check plugin versions over the network).
+* **Sample plugin** `PluginDemo` (date, time, custom-drawn items) is built together with TsuTramon from the [`PluginDemo`](./PluginDemo) folder; use it for testing and as a template for your own plugin.
+* **Third-party plugins**: TsuTramon keeps the plugin interface unchanged (`ITMPlugin`, API version 8), so plugins written for TsuTramon usually work. They are **not developed or reviewed by TsuMIND**; only install them if you trust where they come from, and follow new versions from the plugin author yourself (the app does not check plugin versions over the network).
 * **Your own plugin**: see [Plugin development](./PluginDev_en-us.md). To have your plugin listed here, open an [issue](https://github.com/tsumind-org/tsutramon/issues) with a link to its source code.
 
 ## Temperature monitoring
 
-The released Lite edition **does not measure temperatures**, and tsudev does not publish a temperature plugin. If you need temperatures, build the full edition yourself (see the [README](./README_en-us.md#building-from-source)).
+The released Lite edition **does not measure temperatures**, and TsuMIND does not publish a temperature plugin. If you need temperatures, build the full edition yourself (see the [README](./README_en-us.md#building-from-source)).
 
 ## Troubleshooting
 

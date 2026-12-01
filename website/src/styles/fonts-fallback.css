@@ -7,7 +7,7 @@
    (1233/2048, đo canvas 0,60205); Courier New = Liberation Mono 0,6001 (1229/2048).
    Mỗi font hệ thống một họ riêng (chỉ một local()) vì size-adjust khác nhau: họ nào máy không có thì trình duyệt bỏ qua. */
 
-/* Be Vietnam Pro: lấy nguyên số đo của tsudev.com (apps/frontend-main/styles/fonts.css, scripts/sync-fonts.js) */
+/* Be Vietnam Pro: lấy nguyên số đo của tsumind.com (apps/frontend-main/styles/fonts.css, scripts/sync-fonts.js) */
 @font-face {
   font-family: 'Be Vietnam Pro Fallback';
   font-weight: 400 500;

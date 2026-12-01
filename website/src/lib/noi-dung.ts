@@ -6,7 +6,7 @@ import { Marked } from 'marked';
 const REPO = 'tsumind-org/tsutramon';
 export const REPO_URL = `https://github.com/${REPO}`;
 // Chứng thực build ghi tên repo LÚC build: bản đến hết 26.11.2401 build trước khi đổi tên repo (24/11/2026),
-// bản 26.11.2402-26.11.2502 build trước khi đổi tên org tsudev-org -> tsumind-org (30/11/2026, D-18).
+// bản 26.11.2402-26.11.2502 build trước khi đổi tên org thành tsumind-org (30/11/2026, D-18; TMNC-EXCEPTION: tên cũ tsudev-org).
 export const repoChungThuc = (phienBan: string): string => {
   const [y, m, d] = phienBan.split('.').map(Number);
   const so = y * 1e6 + m * 1e4 + d;
@@ -14,7 +14,7 @@ export const repoChungThuc = (phienBan: string): string => {
   if (so <= 26 * 1e6 + 11 * 1e4 + 2502) return 'tsudev-org/tsutramon'; // TMNC-EXCEPTION: danh tính ký lịch sử
   return REPO;
 };
-export const SITE = 'https://tramon.tsudev.com';
+export const SITE = 'https://tramon.tsumind.com';
 
 // Gốc repo: build chạy trong thư mục website/ (npm run build), nên gốc là thư mục cha.
 const GOC = normalize(join(process.cwd(), '..'));
@@ -61,7 +61,7 @@ function viTriLienKet(href: string, tepMd: string): string {
   return `${REPO_URL}/${loai}/main/${encodeURI(tuyetDoi)}${neo ? '#' + neo : ''}`;
 }
 
-/** Liên kết ngoài = http(s) tới host khác trang này (so hostname, không so chuỗi đầu: "tramon.tsudev.com.evil.example" là ngoài). */
+/** Liên kết ngoài = http(s) tới host khác trang này (so hostname, không so chuỗi đầu: "tramon.tsumind.com.evil.example" là ngoài). */
 function laNgoai(href: string): boolean {
   if (!/^https?:/i.test(href)) return false;
   try {

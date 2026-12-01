@@ -90,7 +90,7 @@ public:
     CDllFunctions m_dll_functions;
     CStrTable m_str_table;
 
-    //Tài khoản tsudev / TsuDEV Pro (P9; ADR-0002). Luồng nền chỉ gọi mạng khi đã đăng nhập và không ngoại tuyến.
+    //Tài khoản TsuMIND / TsuMIND Pro (P9; ADR-0002). Luồng nền chỉ gọi mạng khi đã đăng nhập và không ngoại tuyến.
     CProAccount m_pro_account;
     std::string m_installation_id;          //Mã cài đặt 128 bit (AUTH_AND_ACCOUNT 14.3), chỉ gửi đi khi đã đăng nhập
     int64_t m_pro_notified_until{};         //Khoá tsu.pro_expired.notified_until (PRODUCT_POLICY 7.6)
@@ -123,8 +123,8 @@ public:
     void LoadGlobalConfig();
     void SaveGlobalConfig();
 
-    //Đăng xuất và xóa dữ liệu cục bộ của tài khoản tsudev (AUTH_AND_ACCOUNT 14.2-14.3): bỏ cả mã cài đặt cũ
-    void SignOutTsudevAccount();
+    //Đăng xuất và xóa dữ liệu cục bộ của tài khoản TsuMIND (AUTH_AND_ACCOUNT 14.2-14.3): bỏ cả mã cài đặt cũ
+    void SignOutTsuMindAccount();
     //Ngày theo ngôn ngữ giao diện: DD/MM/YYYY (vi), "November 25, 2026" (ngôn ngữ khác - chuỗi Pro dự phòng tiếng Anh)
     CString FormatProDate(int64_t unix_time) const;
 

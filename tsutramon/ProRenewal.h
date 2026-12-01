@@ -1,5 +1,5 @@
 ﻿#pragma once
-// Logic thuần nhắc gia hạn TsuDEV Pro và báo hết kỳ (tsudev-standards PRODUCT_POLICY mục 7.6, phiếu 20261120-PRO2,
+// Logic thuần nhắc gia hạn TsuMIND Pro và báo hết kỳ (tsumind-standards PRODUCT_POLICY mục 7.6, phiếu 20261120-PRO2,
 // ADR-0002). KHÔNG phụ thuộc MFC/Win32 để kiểm thử được trên mọi nền tảng (tests/ProRenewalTests.cpp).
 //
 // Bản hiện tại CHƯA có đăng nhập/JWS quyền lợi (ADR-0002): ứng dụng luôn ở bản miễn phí nên Evaluate() luôn trả
@@ -31,8 +31,8 @@ namespace ProRenewal
     enum class Kind
     {
         None,
-        Renew,      // "Gia hạn TsuDEV Pro" - days_left, until
-        Expired,    // "TsuDEV Pro đã hết hạn" - delete_at
+        Renew,      // "Gia hạn TsuMIND Pro" - days_left, until
+        Expired,    // "TsuMIND Pro đã hết hạn" - delete_at
     };
 
     struct Decision

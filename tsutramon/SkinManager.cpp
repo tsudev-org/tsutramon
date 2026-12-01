@@ -24,9 +24,14 @@ void CSkinManager::Init()
         //Tải thiết lập riêng của tất cả skin
         CSettingsHelper ini;
         std::vector<std::wstring> skin_data_app_names = ini.GetAllAppName(SKIN_SETTINGS_PREFIX);
-        for (const std::wstring& skin_name : skin_data_app_names)
+        for (const std::wstring& section_skin_name : skin_data_app_names)
         {
-            std::wstring app_name = SKIN_SETTINGS_PREFIX + skin_name;
+            std::wstring app_name = SKIN_SETTINGS_PREFIX + section_skin_name;
+            //TM7: mục [skin_tsudev_*] của bản cũ nạp vào skin tsumind_* - chỉ khi chưa có mục tên mới (tên mới thắng) TMNC-EXCEPTION: tên cũ để di trú
+            const std::wstring skin_name = LegacyNames::MigrateSkinName(section_skin_name);
+            if (skin_name != section_skin_name
+                && std::find(skin_data_app_names.begin(), skin_data_app_names.end(), skin_name) != skin_data_app_names.end())
+                continue;
             //Kiểm tra skin có tồn tại không
             if (std::find(m_skins.begin(), m_skins.end(), skin_name) != m_skins.end())
             {
@@ -136,8 +141,8 @@ void CSkinManager::Save()
     {
         //Kiểm tra cấu hình skin có tồn tại không
         auto iter = m_skin_setting_data_map.find(skin_name);
-        //Nếu cấu hình skin không tồn tại thì xóa khỏi tệp ini
-        if (iter == m_skin_setting_data_map.end())
+        //Nếu cấu hình skin không tồn tại thì xóa khỏi tệp ini (giữ mục tên skin cũ trước TM7 tới TM11 để hạ cấp không mất cài đặt)
+        if (iter == m_skin_setting_data_map.end() && !LegacyNames::IsRenamedSkin(skin_name))
         {
             ini.RemoveSection(SKIN_SETTINGS_PREFIX + skin_name);
         }

@@ -1,4 +1,4 @@
-// Kiểm tra bản build: mọi trang có title đúng khuôn, og:site_name = tsudev, canonical, description 120-160 ký tự,
+// Kiểm tra bản build: mọi trang có title đúng khuôn, og:site_name = TsuMIND, canonical, description 120-160 ký tự,
 // không CSS nội tuyến (CSP), script duy nhất là /theme.js nạp chặn trong <head> trước stylesheet và được CSP cho phép,
 // bộ chọn giao diện Sáng/Tối/Hệ thống là radiogroup ở chân trang, mặc định Tối; liên kết mở tab mới có rel đủ.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -17,9 +17,9 @@ function duyet(thuMuc) {
 function kiemTra(tep, html) {
   const ten = tep.slice(dist.length);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
-  if (!/(^| - )Tsu Tramon \| tsudev$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
-  if (!html.includes('<meta property="og:site_name" content="tsudev">')) loi.push(`${ten}: thiếu og:site_name tsudev`);
-  if (!/<link rel="canonical" href="https:\/\/tramon\.tsudev\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
+  if (!/(^| - )TsuTramon \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
+  if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
+  if (!/<link rel="canonical" href="https:\/\/tramon\.tsumind\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const dai = [...mota.replace(/&[a-z#0-9]+;/g, 'x')].length;
   if (dai < 120 || dai > 160) loi.push(`${ten}: description ${dai} ký tự (cần 120-160)`);
@@ -44,9 +44,9 @@ duyet(dist);
 const sec = existsSync(join(dist, 'security/index.html')) ? readFileSync(join(dist, 'security/index.html'), 'utf8') : '';
 if (!sec.includes('id="bao-lo-hong"') || !sec.includes('mailto:security@tsudev.com')) loi.push('/security/: thiếu mục Báo lỗ hổng hoặc security@tsudev.com');
 const kiemChung = [...sec.matchAll(/<a href="([^"]+)"[^>]*>Kiểm chứng ↗<\/a>/g)].map((m) => m[1]);
-if (kiemChung.length < 3 || kiemChung.some((u) => !u.startsWith('https://') || new URL(u.replaceAll('&amp;', '&')).hostname === 'tramon.tsudev.com')) loi.push(`/security/: liên kết Kiểm chứng sai: ${kiemChung.join(' ')}`);
+if (kiemChung.length < 3 || kiemChung.some((u) => !u.startsWith('https://') || new URL(u.replaceAll('&amp;', '&')).hostname === 'tramon.tsumind.com')) loi.push(`/security/: liên kết Kiểm chứng sai: ${kiemChung.join(' ')}`);
 const stxt = readFileSync(join(dist, '.well-known/security.txt'), 'utf8');
-if (!stxt.includes('Contact: mailto:security@tsudev.com') || !stxt.includes('Policy: https://tramon.tsudev.com/security/')) loi.push('security.txt: thiếu Contact security@tsudev.com hoặc Policy /security/');
+if (!stxt.includes('Contact: mailto:security@tsudev.com') || !stxt.includes('Policy: https://tramon.tsumind.com/security/')) loi.push('security.txt: thiếu Contact security@tsudev.com hoặc Policy /security/');
 // CSP của production (public/_headers -> dist/_headers): cho phép script cùng nguồn, không 'unsafe-inline'/'unsafe-eval'
 const csp = readFileSync(join(dist, '_headers'), 'utf8').match(/Content-Security-Policy:\s*(.+)/)?.[1] ?? '';
 const scriptSrc = csp.split(';').map((x) => x.trim()).find((x) => x.startsWith('script-src ')) ?? '';

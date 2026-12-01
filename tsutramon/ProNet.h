@@ -1,5 +1,5 @@
 ﻿#pragma once
-// Tầng nền tảng (Windows) của đăng nhập tsudev cho Tsu Tramon (P9 phần 2): HTTPS tới tsudev.com, cổng quay về loopback,
+// Tầng nền tảng (Windows) của đăng nhập TsuMIND cho TsuTramon (P9 phần 2): HTTPS tới tsudev.com, cổng quay về loopback,
 // kho bí mật của hệ điều hành. Logic thuần (URL, JSON, JWS) ở ProAuth.h. KHÔNG phụ thuộc MFC; kiểm thử ở
 // tests/ProNetTests.cpp (không gọi mạng ra ngoài - chỉ 127.0.0.1 và Credential Manager của tài khoản chạy test).
 //
@@ -45,11 +45,11 @@ namespace ProNet
         return w;
     }
 
-    // Đích hợp lệ: FORK_TSUDEV_HTTPS_ORIGIN + <đường dẫn> (không cổng lạ, không thông tin đăng nhập trong URL, không máy chủ khác).
+    // Đích hợp lệ: FORK_TSUMIND_HTTPS_ORIGIN + <đường dẫn> (không cổng lạ, không thông tin đăng nhập trong URL, không máy chủ khác).
     // Trả phần đường dẫn + truy vấn, rỗng nếu không hợp lệ.
-    inline std::string PathIfTsudevUrl(const std::string& url)
+    inline std::string PathIfTsuMindUrl(const std::string& url)
     {
-        static const std::string prefix = FORK_TSUDEV_HTTPS_ORIGIN;
+        static const std::string prefix = FORK_TSUMIND_HTTPS_ORIGIN;
         if (url.compare(0, prefix.size(), prefix) != 0)
             return std::string();
         std::string path = url.substr(prefix.size() - 1);
@@ -72,7 +72,7 @@ namespace ProNet
                                    const std::string& body, const std::wstring& user_agent = L"TsuTramon")
     {
         HttpResult r;
-        const std::string path = PathIfTsudevUrl(url);
+        const std::string path = PathIfTsuMindUrl(url);
         if (path.empty())
         {
             r.error = L"URL không thuộc máy chủ tsudev.com";
@@ -226,9 +226,9 @@ namespace ProNet
         static std::string DefaultPage(bool ok)
         {
             // Trang tĩnh, không script, không tài nguyên ngoài (CSP chặn hết). UTF-8.
-            const char* msg = ok ? "\xC4\x90\xC3\xA3 \xC4\x91\xC4\x83ng nh\xE1\xBA\xADp. B\xE1\xBA\xA1n c\xC3\xB3 th\xE1\xBB\x83 \xC4\x91\xC3\xB3ng th\xE1\xBA\xBB n\xC3\xA0y v\xC3\xA0 quay l\xE1\xBA\xA1i Tsu Tramon."
-                                 : "\xC4\x90\xC4\x83ng nh\xE1\xBA\xADp ch\xC6\xB0\x61 ho\xC3\xA0n t\xE1\xBA\xA5t. Quay l\xE1\xBA\xA1i Tsu Tramon \xC4\x91\xE1\xBB\x83 th\xE1\xBB\xAD l\xE1\xBA\xA1i.";
-            return std::string("<!doctype html><html lang=\"vi\"><meta charset=\"utf-8\"><title>Tsu Tramon</title>"
+            const char* msg = ok ? "\xC4\x90\xC3\xA3 \xC4\x91\xC4\x83ng nh\xE1\xBA\xADp. B\xE1\xBA\xA1n c\xC3\xB3 th\xE1\xBB\x83 \xC4\x91\xC3\xB3ng th\xE1\xBA\xBB n\xC3\xA0y v\xC3\xA0 quay l\xE1\xBA\xA1i TsuTramon."
+                                 : "\xC4\x90\xC4\x83ng nh\xE1\xBA\xADp ch\xC6\xB0\x61 ho\xC3\xA0n t\xE1\xBA\xA5t. Quay l\xE1\xBA\xA1i TsuTramon \xC4\x91\xE1\xBB\x83 th\xE1\xBB\xAD l\xE1\xBA\xA1i.";
+            return std::string("<!doctype html><html lang=\"vi\"><meta charset=\"utf-8\"><title>TsuTramon</title>"
                 "<body style=\"font-family:system-ui,sans-serif;padding:3rem;max-width:36rem;margin:auto\"><p>") + msg + "</p></body></html>";
         }
 

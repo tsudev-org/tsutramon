@@ -19,7 +19,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Phiên bản, CHANGELOG | `.standards/docs/VERSIONING.md` |
 | Giao diện và token (website) | `.standards/docs/DESIGN_SYSTEM.md` |
 | Logo, favicon, icon ứng dụng | `.standards/docs/BRAND_ASSETS.md` |
-| tsudev.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
+| tsumind.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
 | Cấu trúc thư mục | `.standards/docs/PROJECT_STRUCTURE.md` |
 | Chọn ngôn ngữ, framework | `.standards/docs/LANGUAGE_SELECTION.md` |
 | Kiểm thử và chất lượng mã | `.standards/docs/TESTING_QUALITY.md` |
@@ -35,7 +35,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 - **Hình trạng**: A (ứng dụng đơn), giữ bố cục thư mục của mã kế thừa - xem B.4.
 - **Stack**: C++17/20, MFC, Win32, MSBuild (VS 2022 v143); website Astro + Cloudflare Pages. Chi tiết: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 - **Mức phân loại dữ liệu cao nhất**: D1 (cấu hình và lịch sử lưu lượng cục bộ trên máy người dùng; không gửi đi đâu).
-- **Người liên hệ khi có sự cố**: tsudev (repo thuộc Organization `tsudev-org`, quản trị: `tsudev-tsudev`).
+- **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (repo thuộc Organization `tsumind-org`, quản trị qua team `@tsumind-org/chu-so-huu`).
 
 ### B.2. Chạy trong 5 phút
 
@@ -57,7 +57,7 @@ cd website && npm ci && npm run build
 | `tsutramon/ForkConfig.h` | Nơi duy nhất khai URL của ứng dụng (`tools/check_urls.py` canh) |
 | `assets/brand/source/` | Ảnh gốc logo (nguồn duy nhất của mọi logo/icon/favicon); đổi logo: xem `assets/brand/README.md` |
 | `assets/brand/*.{png,webp,avif}`, `tsutramon/res/tsutramon.ico`, `notifyicon*.ico` (icon khay), `about_background_hd.bmp`, `website/public/` (favicon, icon PWA, og-image, `brand/`) | Sản phẩm sinh từ `tools/brand/build_brand.py`, không sửa tay |
-| `tsutramon/skins/0_tsudev_Cu`, `tsudev_*` | Sinh từ `tools/skin_assets/*.py`, không sửa tay |
+| `tsutramon/skins/0_tsumind_Cu`, `tsumind_*` | Sinh từ `tools/skin_assets/*.py`, không sửa tay |
 | `tools/keys/update_signing_pub.pem` | Khóa công khai; khóa bí mật chỉ ở secret `UPDATE_SIGNING_KEY` (environment `release`) |
 
 ### B.4. Điểm lệch chuẩn đã biết
@@ -68,7 +68,7 @@ cd website && npm ci && npm run build
 | TESTING_QUALITY: test tự động C++ phủ logic thuần của kênh cập nhật (`tests/UpdateSecurityTests.cpp`), tự tải gói + kiểm SHA-256 (`tests/UpdateDownloadTests.cpp`, tải gói phát hành thật) và phân tích XML (`tests/XmlParsingTests.cpp`, mọi skin.xml thật), di trú tên (`tests/LegacyNamesTests.cpp`), thu vào mép (`tests/EdgeDockTests.cpp`), nhắc gia hạn Pro (`tests/ProRenewalTests.cpp`), đăng nhập OIDC/PKCE + JWS quyền lợi ES256 (`tests/ProAuthTests.cpp`, ký thật bằng BCrypt), tương phản icon khay (`tools/check_tray_icons.py`) - kèm ASan và 3 harness fuzz (`tests/fuzz/`); chưa phủ giao diện MFC | Mã giao diện MFC kế thừa khó tách để test; CI còn build `/WX` có chọn lọc + CodeQL + kiểm Việt hóa/URL/chữ bị cắt + build tái lập (build 2 lần, so SHA-256) | Logic thuần mới tách vào header không phụ thuộc MFC (như `UpdateSecurity.h`, `UpdateDownload.h`, `XmlParsing.h`, `ProAuth.h`) và thêm test vào `tests/` (job "Kiểm thử C++" trong build.yml) |
 | VERSIONING: gói phát hành là `.zip` chạy ngay (không `-setup.exe`), kiến trúc `arm64ec` | Ứng dụng di động (portable), không có bộ cài; build là ARM64EC | Ghi ở README mục Tải về |
 | LANGUAGE_SELECTION: C++/MFC | Kế thừa | Không đổi |
-| BRAND_ASSETS mục 1, 7: logo, icon, favicon KHÔNG lấy từ dấu hiệu cú chung của repo `tsudev` mà từ logo sản phẩm riêng `assets/brand/source/logo-tsutramon.png` (có chữ "tsudev"); icon <= 40 px dùng mặt cú cắt từ chính logo này (không chữ) | Chủ dự án chọn logo riêng cho sản phẩm (12/11/2026) | Đã gửi phiếu đề xuất cho `tsudev-standards` cho phép logo riêng từng sản phẩm; dây chuyền: `tools/brand/build_brand.py` |
+| BRAND_ASSETS mục 15-16: logo sản phẩm `assets/brand/source/logo-tsutramon.png` là **huy hiệu TsuMIND** (chép từ `tsumind-standards` `assets/brand/tsumind/source/master/tsumind-emblem.png`, nền đen; TM7 01/12/2026, trước đó logo cú có chữ "tsudev" - TMNC-EXCEPTION), sinh lại mọi icon/favicon/og bằng `tools/brand/build_brand.py`; icon <= 40 px dùng mặt cú cắt từ chính logo (không chữ) | Giữ dây chuyền một-ảnh-gốc riêng của sản phẩm (icon khay nhiều kiểu, ảnh hộp Giới thiệu, skin Logo) thay vì chép `dist/` chung | Huy hiệu TsuMIND đổi ⇒ chép lại master, đo lại `mark_box`/`mark_small_box` (`assets/brand/README.md`) |
 
 ### B.5. Việc riêng của repo cần biết trước khi sửa
 

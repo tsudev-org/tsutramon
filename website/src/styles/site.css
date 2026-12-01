@@ -1,4 +1,4 @@
-/* Giao diện tramon.tsudev.com - token chuẩn (.standards/tokens/tokens.css) + bản sắc sản phẩm
+/* Giao diện tramon.tsumind.com - token chuẩn (.standards/tokens/tokens.css) + bản sắc sản phẩm
    (.standards/tokens/products.css, data-product="trafficmonitor": vàng chanh đèn LED, bo góc mem, tiêu đề JetBrains Mono). Ngôn ngữ thiết kế kiểu Supabase theo phiếu logs/handover/20261110-05 mục 4: MỘT nền liền mạch từ
    header tới footer (không dải nền khác màu, không viền ngang cắt trang), màu nhấn chỉ ở điểm nhấn, không chuyển động nền.
    Chế độ màu do public/theme.js đặt vào data-theme; CSS không hỏi hệ điều hành. */
@@ -205,7 +205,7 @@ pre {
 .bang__ghi-chu { margin: 0.3rem 0 0; font-weight: 400; font-size: 0.85rem; color: var(--text-muted); }
 .giay-phep { white-space: pre-wrap; font-size: 0.85rem; }
 
-/* Chân trang: cùng nền trang; hàng cuối "© tsudev" + bộ chọn giao diện */
+/* Chân trang: cùng nền trang; hàng cuối "© TsuMIND" + bộ chọn giao diện */
 .chan-trang { position: relative; isolation: isolate; padding: 3rem 0 2rem; margin-top: 2rem; }
 /* Hoạ tiết tĩnh chân trang: lưới chấm sắc nhấn rất nhạt (<= 15%), đậm dần xuống đáy, cùng một nền liền mạch */
 .chan-trang::before {
@@ -258,7 +258,7 @@ pre {
   .dau-trang nav { margin-left: -0.7rem; }
 }
 
-/* Trang Ủng hộ (theo tsudev-files): thẻ kênh; ảnh QR luôn nền trắng + vùng lặng để máy quét đọc được ở chế độ Tối */
+/* Trang Ủng hộ (theo tsufiles): thẻ kênh; ảnh QR luôn nền trắng + vùng lặng để máy quét đọc được ở chế độ Tối */
 .kenh-ung-ho { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
 .kenh-ung-ho > li { display: flex; flex-direction: column; gap: 0.4rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface); }
 .kenh-ung-ho__chi-tiet { display: flex; flex-direction: column; font-variant-numeric: tabular-nums; color: var(--text-secondary); }

@@ -13,7 +13,7 @@ function kiemLienKet(url: string, noi: string): void {
   const u = new URL(url);
   if (u.protocol !== 'https:') throw new Error(`trust.json: ${noi} phải là liên kết https: ${url}`);
   // Trang kết quả phải do bên thứ ba lưu trữ, không trỏ về chính website này
-  if (u.hostname === 'tramon.tsudev.com') throw new Error(`trust.json: ${noi} không được trỏ về chính website: ${url}`);
+  if (u.hostname === 'tramon.tsumind.com') throw new Error(`trust.json: ${noi} không được trỏ về chính website: ${url}`);
 }
 
 const duLieu = JSON.parse(docTep('docs/security/trust.json')) as { cap_nhat: string; bang_chung: BangChung[]; chua_co: ChuaCo[] };

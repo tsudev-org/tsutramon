@@ -1,6 +1,6 @@
-# CHANGELOG - Tsu Tramon
+# CHANGELOG - TsuTramon
 
-Từ 26.11.2401 phần mềm mang tên Tsu Tramon; trước đó là tsudev-trafficmonitor (26.11.1201-1202) và TrafficMonitor-VN (các dòng cũ giữ nguyên).
+Từ bản sau 26.11.2502 tên viết liền TsuTramon, thuộc hệ sinh thái TsuMIND (trước là TsuDEV); từ 26.11.2401 phần mềm mang tên Tsu Tramon; trước đó là tsudev-trafficmonitor (26.11.1201-1202) và TrafficMonitor-VN (các dòng cũ giữ nguyên).
 
 Mỗi bản phát hành một dòng, mới nhất trên cùng. Chi tiết: [UpdateLog/update_log_vi.md](./UpdateLog/update_log_vi.md) ([English](./UpdateLog/update_log_en-us.md)).
 

@@ -2,12 +2,12 @@
 # tạo SHA256SUMS.txt, chứng thực nguồn gốc build (provenance) và tạo GitHub Release.
 #
 # Quy trình phát hành:
-#   Phiên bản theo khuôn {YY}.{M}.{DD}{NN} (VERSIONING.md của tsudev), ví dụ thẻ v26.11.2401, gói
+#   Phiên bản theo khuôn {YY}.{M}.{DD}{NN} (VERSIONING.md của TsuMIND), ví dụ thẻ v26.11.2401, gói
 #   tsutramon_26.11.2401_windows-x64.zip + bản sao tên cũ tsudev-trafficmonitor_26.11.2401_x64_Lite.zip (ADR-0001 mục 3.2,
 #   cho Scoop/liên kết cũ; bỏ khi kênh gói đã chuyển). Manifest trỏ tệp tên mới, tiền tố repo cũ (mục 3.1).
 #   1. Cập nhật VERSION trong tsutramon/stdafx.h và version_utf8.info (liên kết tải cho bản cũ V1.86/V1.87,
 #      nội dung cập nhật - cũng được đưa vào version_signed.xml có chữ ký mà bản V1.88+ đọc).
-#   2. git tag -s v<phiên bản> -m "Tsu Tramon <phiên bản>" && git push origin v<phiên bản>
+#   2. git tag -s v<phiên bản> -m "TsuTramon <phiên bản>" && git push origin v<phiên bản>
 name: Release
 
 on:
@@ -126,7 +126,7 @@ jobs:
     name: Tạo GitHub Release
     needs: build
     runs-on: ubuntu-latest
-    environment: release   # cần tsudev-tsudev duyệt trước khi tạo Release (thiết lập ở Settings → Environments)
+    environment: release   # cần chủ dự án duyệt trước khi tạo Release (thiết lập ở Settings → Environments)
     permissions:
       contents: write
     steps:
@@ -154,7 +154,7 @@ jobs:
           set -euo pipefail
           test -n "$UPDATE_SIGNING_KEY" || { echo "Thiếu secret UPDATE_SIGNING_KEY"; exit 1; }
           # Liên kết tải trong manifest LUÔN theo owner cũ tsudev-tsudev: bản đã cài (<= 26.11.0902) chỉ tin tiền tố này;
-          # repo đã chuyển sang tsudev-org nên GitHub chuyển hướng URL cũ. Không đổi sang $GITHUB_REPOSITORY.
+          # repo đã chuyển sang Organization nên GitHub chuyển hướng URL cũ. Không đổi sang $GITHUB_REPOSITORY.
           python3 -I tools/version_manifest.py build --tag "$TAG" --dist dist --repo "tsudev-tsudev/tsudev-trafficmonitor" > dist/version_signed.xml
           umask 077
           key="$RUNNER_TEMP/update_key.pem"
@@ -171,7 +171,7 @@ jobs:
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           # VERSIONING 2.2: tiêu đề "{Tên sản phẩm} {phiên bản}"; thẻ cũ giữ tiêu đề cũ
-          case "$TAG" in v*) TITLE="Tsu Tramon ${TAG#v}" ;; *) TITLE="tsudev-trafficmonitor $TAG" ;; esac
+          case "$TAG" in v*) TITLE="TsuTramon ${TAG#v}" ;; *) TITLE="tsudev-trafficmonitor $TAG" ;; esac
           gh release create "$TAG" dist/*.zip dist/*.spdx.json dist/SHA256SUMS.txt dist/version_signed.xml dist/version_signed.xml.sig \
             --repo "$GITHUB_REPOSITORY" \
             --title "$TITLE" \
