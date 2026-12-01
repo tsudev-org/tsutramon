@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261201-TK1
 - **Từ**: phiên `tsugamelabs/tsudev-game-kit` (tsudev-game-kit-3a), theo hướng chủ dự án chốt 01/12/2026 - **Đến**: phiên repo `tsutramon`
 - **Thời điểm**: 01/12/2026
-- **Trạng thái**: XONG phần repo 02/12/2026 (phiên tsutramon-41, PR #133) - còn 👤 secret CI + thu hồi token dự án (mục 6). ADR-0003 ĐÃ CHẤP NHẬN 02/12/2026 (chủ dự án merge PR #134, bộ quy ước v10.11.0). HT1: báo phiên điều phối tên tệp + hạn + tên dashboard của token mới để ghi sổ hạn (12.6 điểm 4).
+- **Trạng thái**: ĐÓNG 02/12/2026 (phiên tsutramon-41, PR #133) - 2 việc 👤 (secret CI, thu hồi token dự án) do phiên điều phối theo dõi ở STATE tsumind-standards (PR #152). ADR-0003 ĐÃ CHẤP NHẬN 02/12/2026 (chủ dự án merge PR #134, bộ quy ước v10.11.0). HT1: báo phiên điều phối tên tệp + hạn + tên dashboard của token mới để ghi sổ hạn (12.6 điểm 4).
 - **Nhánh git**: `chore/tk1-token-tang-1` (PR #133)
 
 ## 1. Bối cảnh
@@ -37,4 +37,4 @@ mà nhân số token phải xoay. Repo này đang đọc `~/.config/tsumind/tsut
   qua API, chỉ nhánh `main` (không cần người duyệt - không dữ liệu cá nhân). Không ADR repo: luồng phát hành ứng dụng không đổi.
 - Còn 👤: chủ dự án tạo token CI riêng (Account API token, Pages: Edit, <= 30 ngày) đặt secret `CLOUDFLARE_API_TOKEN` của environment
   `production`; sau đó phiên điều phối/chủ dự án thu hồi `tsutramon-cloudflare.env` + xoá dòng sổ hạn. HT1: token tầng 1 đã có trong
-  sổ hạn (`tsumind-pages-deploy-20261201`, hết hạn 31/12/2026).
+  sổ hạn (`tsumind-pages-deploy-20261201`, gia hạn tới 02/03/2027, bỏ quyền thừa - XK2; `tsutramon-cloudflare` đánh dấu "chờ thu hồi" trong sổ).
