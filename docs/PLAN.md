@@ -48,6 +48,9 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
       `https://tsumind.com/api/me/entitlements` (JWS `iss`/DPoP `htu` theo host gọi). Scope `tsudev.entitlements` giữ tới TM11
       (song song `tsumind.entitlements`) ⇒ app mới nên xin `tsumind.entitlements`. Gợi ý TM5: phiên cũ (issuer
       `tsudev.com`) refresh ở `tsudev.com/oidc/token` thay vì bắt đăng nhập lại.
+      **Ràng buộc DL1** (`TSUMIND_MIGRATION.md` 0.5.1, phiếu `20261202-DL1`): `[tsudev_account]`, `tsudev_entitlement.jws`,
+      `tsudev_jwks.json`, Credential Manager `tsudev/tsutramon/refresh_token` là định danh nơi lưu ⇒ đổi trong PR riêng (không gộp
+      đổi chữ), đọc tên cũ khi tên mới trống, chép refresh token sang đích mới (giữ đích cũ tới TM11), test nâng cấp từ 26.12.0101.
 - [x] **Đo lại bằng chứng `/security/` trên host mới** (01/12/2026): `tramon.tsumind.com` SSL Labs A+ 4/4 địa chỉ,
       Observatory A+ 140 (12/12); `trust.json` trỏ host mới, bỏ `^docs/security/trust.json:` khỏi allowlist.
 - [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (PR winget-pkgs mới khi #477193 `tsudev.TrafficMonitor` đã gộp; giữ ID
