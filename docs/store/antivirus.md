@@ -25,6 +25,7 @@ Phiếu: `logs/handover/20261122-AV1_bao-nham-antivirus.md`. Thư soạn sẵn c
 | 01/12/2026 | `v26.12.0101` | `tsutramon_26.12.0101_windows-arm64ec.zip` (+ bản sao tên cũ cùng byte) | `435872116c45d423da88a4ca2f900123aeb73a44fe26a79a9a7c16fb39c569a7` | 1+0/72 | Malwarebytes `Malware.Heuristic.2108` |
 | 01/12/2026 | `v26.12.0101` | `tsutramon_26.12.0101_windows-x64.zip` | `c3eb7ca3b9f79a53c3dfdfa78bb6a6f8b00471fc220abf5e662502654a52ac8d` | 0+0/72 | - |
 | 01/12/2026 | `v26.12.0101` | `tsutramon_26.12.0101_windows-x86.zip` | `230f76fd3ad005756aa2eaf47111ceb827decc475b9a6ecd11591bfa67c63a5a` | 0+0/72 | - |
+| 01/12/2026 23:10 | `v26.12.0101` | arm64ec (yêu cầu phân tích lại, `POST /files/<sha>/analyse`) | như trên | 1+0/65 (+2 engine lỗi, +6 không hỗ trợ loại tệp) | Malwarebytes `Malware.Heuristic.2108` |
 
 Malwarebytes `Malware.Heuristic.2108` là nhận diện heuristic chung (không phải chữ ký mẫu mã độc cụ thể), chỉ trên
 bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.
@@ -33,7 +34,7 @@ bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.
 
 | Hãng | Kênh | Ngày gửi | Mã hồ sơ / link | Trạng thái |
 | --- | --- | --- | --- | --- |
-| Malwarebytes | Ticket hỗ trợ qua chatbot https://help.malwarebytes.com/hc/en-us (diễn đàn báo nhầm trả 403 "Request not allowed from this Internet Service Provider" với nhà mạng của máy) | 24/11/2026 | Ticket **8706403** (thư xác nhận về hộp thư liên hệ của dự án) | Chờ phản hồi - cả 2 SHA-256 arm64ec (1202, 2401) |
+| Malwarebytes | Ticket hỗ trợ qua chatbot https://help.malwarebytes.com/hc/en-us (diễn đàn báo nhầm trả 403 "Request not allowed from this Internet Service Provider" với nhà mạng của máy) | 24/11/2026 | Ticket **8706403** (thư xác nhận về hộp thư liên hệ của dự án) | Chờ phản hồi - cả 2 SHA-256 arm64ec (1202, 2401); 01/12/2026 cờ vẫn còn trên 2502 và 0101 (heuristic bắt lại mọi bản arm64ec mới) |
 
 Kiểm thư soạn sẵn (mục 3.8 phiếu điều phối) ngày 24/11/2026:
 
