@@ -10,7 +10,8 @@ hệ sinh thái TsuMIND: [tsumind.com/privacy](https://tsumind.com/privacy).
 
 * **Chưa đăng nhập tài khoản TsuMIND** (mặc định): ứng dụng **không gửi dữ liệu nào của bạn** lên mạng. Cấu hình và lịch
   sử lưu lượng chỉ nằm trên máy (`%AppData%\tsutramon` hoặc thư mục chương trình). Không đo đếm (telemetry), không
-  quảng cáo, không mã định danh gửi đi.
+  quảng cáo, không mã định danh gửi đi. Nút **Xuất CSV...** (Thống kê lưu lượng) chỉ ghi tệp vào nơi bạn chọn
+  trên máy, không gửi đi đâu.
 * **Chế độ ngoại tuyến hoàn toàn** (Cài đặt → Tài khoản TsuMIND): ứng dụng **không tự kết nối ra ngoài** - không kiểm
   tra bản cập nhật, không lấy IP công cộng, không đăng nhập hay làm mới TsuMIND Pro. Plugin bên thứ ba tự quản lý kết
   nối của chúng.

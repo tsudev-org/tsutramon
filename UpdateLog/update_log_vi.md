@@ -13,12 +13,16 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 * Các skin `tsudev_*` đổi tên thành `tsumind_*`; nếu bạn đang dùng skin tên cũ, TsuTramon tự chuyển sang skin tên mới và giữ nguyên tuỳ chỉnh. Skin **tsumind_VongMang** có ảnh đại diện mới mang dấu cú TsuMIND.
 * Tên tệp chạy, thư mục dữ liệu `%AppData%\tsutramon` và tự khởi động không đổi; bản đã cài vẫn tự cập nhật bình thường.
 
+### Xuất lịch sử lưu lượng ra CSV
+* Hộp thoại **Thống kê lưu lượng sử dụng** có nút **Xuất CSV...**: lưu toàn bộ lịch sử lưu lượng theo ngày ra tệp CSV (ngày, tải lên, tải xuống, tổng, đơn vị KB) để mở bằng Excel, LibreOffice hoặc Google Trang tính. Miễn phí, chạy hoàn toàn trên máy: tệp chỉ được ghi vào nơi bạn chọn, không gửi đi đâu.
+
 ### TsuMIND Pro và Ủng hộ
 * Màn **TsuMIND Pro** nói rõ: TsuTramon miễn phí, mã nguồn mở; TsuMIND Pro là gói tự nguyện để ủng hộ tác giả. Màn liệt kê đúng quyền lợi đang có, điều khoản gia hạn và liên kết Chính sách thanh toán, Điều khoản; nút mua chỉ bấm được sau khi bạn đánh dấu ô đồng ý (không chọn sẵn).
 * Hộp thoại nhắc gia hạn và báo hết kỳ TsuMIND Pro viết lại theo nội dung mới.
 * Nút **Ủng hộ** mở trang ủng hộ chung của TsuMIND trên tsumind.com. Đăng nhập tài khoản vẫn qua tsudev.com cho tới khi máy chủ đăng nhập chuyển sang tên mới.
 
 ### Khác
+* Sửa lỗi hộp thoại chọn tệp (nút Duyệt trong Tùy chọn) có thể làm ứng dụng không phản hồi trên Windows 11.
 * Liên kết trong ứng dụng (mã nguồn, báo lỗi, tài liệu) trỏ kho mã **tsumind-org/tsutramon**. Từ bản này, chứng thực build của gói phát hành mang tên `tsumind-org/tsutramon` (xem trang [Bảo mật](https://tramon.tsumind.com/security/)).
 * Website có trang [Bản quyền](https://tramon.tsumind.com/ban-quyen/): tác giả, đồng tác giả (tác giả gốc TrafficMonitor), người đóng góp và danh sách phiên bản.
 
