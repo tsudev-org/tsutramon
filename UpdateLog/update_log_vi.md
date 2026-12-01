@@ -5,6 +5,23 @@
 Thay đổi của từng bản phát hành Tsu Tramon do tsudev thực hiện, mới nhất trên cùng. Tóm tắt mỗi bản một dòng: [CHANGELOG.md](../CHANGELOG.md).
 Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước đó mang tên **TrafficMonitor-VN**; nội dung của chúng bên dưới giữ nguyên như lúc phát hành.
 
+## Bản kế tiếp (chưa phát hành)
+
+### Tên mới: TsuTramon thuộc TsuMIND
+* Tên viết liền **TsuTramon**, thuộc hệ sinh thái **TsuMIND** (trước là TsuDEV): logo, icon chương trình, icon khay hệ thống, ảnh hộp Giới thiệu và skin Logo dùng huy hiệu TsuMIND. Icon khay vẫn đạt độ tương phản tối thiểu 3:1 trên thanh tác vụ sáng và tối.
+* Website mới [tramon.tsumind.com](https://tramon.tsumind.com) (địa chỉ tramon.tsudev.com tự chuyển sang, giữ nguyên đường dẫn). Trang chủ, Điều khoản và Quyền riêng tư của hệ sinh thái ở tsumind.com.
+* Các skin `tsudev_*` đổi tên thành `tsumind_*`; nếu bạn đang dùng skin tên cũ, TsuTramon tự chuyển sang skin tên mới và giữ nguyên tuỳ chỉnh. Skin **tsumind_VongMang** có ảnh đại diện mới mang dấu cú TsuMIND.
+* Tên tệp chạy, thư mục dữ liệu `%AppData%\tsutramon` và tự khởi động không đổi; bản đã cài vẫn tự cập nhật bình thường.
+
+### TsuMIND Pro và Ủng hộ
+* Màn **TsuMIND Pro** nói rõ: TsuTramon miễn phí, mã nguồn mở; TsuMIND Pro là gói tự nguyện để ủng hộ tác giả. Màn liệt kê đúng quyền lợi đang có, điều khoản gia hạn và liên kết Chính sách thanh toán, Điều khoản; nút mua chỉ bấm được sau khi bạn đánh dấu ô đồng ý (không chọn sẵn).
+* Hộp thoại nhắc gia hạn và báo hết kỳ TsuMIND Pro viết lại theo nội dung mới.
+* Nút **Ủng hộ** mở trang ủng hộ chung của TsuMIND trên tsumind.com. Đăng nhập tài khoản vẫn qua tsudev.com cho tới khi máy chủ đăng nhập chuyển sang tên mới.
+
+### Khác
+* Liên kết trong ứng dụng (mã nguồn, báo lỗi, tài liệu) trỏ kho mã **tsumind-org/tsutramon**. Từ bản này, chứng thực build của gói phát hành mang tên `tsumind-org/tsutramon` (xem trang [Bảo mật](https://tramon.tsumind.com/security/)).
+* Website có trang [Bản quyền](https://tramon.tsumind.com/ban-quyen/): tác giả, đồng tác giả (tác giả gốc TrafficMonitor), người đóng góp và danh sách phiên bản.
+
 ## 26.11.2502 (25/11/2026)
 
 ### Tài khoản tsudev (tuỳ chọn)

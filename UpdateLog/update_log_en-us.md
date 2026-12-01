@@ -5,6 +5,23 @@
 Changes in each Tsu Tramon release by tsudev, newest first. One-line summary per release: [CHANGELOG.md](../CHANGELOG.md).
 Releases 26.11.1201-1202 were called **tsudev-trafficmonitor** and earlier ones **TrafficMonitor-VN**; their entries below are kept as released.
 
+## Next release (unreleased)
+
+### New name: TsuTramon, part of TsuMIND
+* The name is now written **TsuTramon**, part of the **TsuMIND** ecosystem (formerly TsuDEV): the logo, program icon, tray icon, About picture and Logo skin use the TsuMIND emblem. Tray icons still meet the 3:1 minimum contrast on light and dark taskbars.
+* New website [tramon.tsumind.com](https://tramon.tsumind.com) (tramon.tsudev.com redirects there, keeping the path). The ecosystem home page, Terms and Privacy live on tsumind.com.
+* `tsudev_*` skins are renamed `tsumind_*`; if you use a skin under its old name, TsuTramon switches to the new name and keeps your settings. The **tsumind_VongMang** skin has a new avatar with the TsuMIND owl mark.
+* The executable name, data folder `%AppData%\tsutramon` and autostart are unchanged; installed versions keep updating as usual.
+
+### TsuMIND Pro and donations
+* The **TsuMIND Pro** screen states it plainly: TsuTramon is free and open source; TsuMIND Pro is a voluntary plan to support the author. It lists the benefits that actually exist, the renewal terms and links to the Payment policy and Terms; the buy button is enabled only after you tick the (unticked by default) consent box.
+* The TsuMIND Pro renewal and expiry dialogs use the new wording.
+* The **Donate** button opens the shared TsuMIND donation page on tsumind.com. Account sign-in still goes through tsudev.com until the sign-in server moves to the new name.
+
+### Other
+* In-app links (source code, issues, documentation) point to the **tsumind-org/tsutramon** repository. From this release, build attestations of release packages carry the identity `tsumind-org/tsutramon` (see the [Security](https://tramon.tsumind.com/security/) page).
+* The website has a [Copyright](https://tramon.tsumind.com/ban-quyen/) page: author, co-author (the original TrafficMonitor author), contributors and the list of versions.
+
 ## 26.11.2502 (25/11/2026)
 
 ### tsudev account (optional)
