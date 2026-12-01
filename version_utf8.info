@@ -1,15 +1,15 @@
 ﻿<root>
-	<version>26.11.2502</version>
+	<version>26.12.0101</version>
 	<GitHub>
-		<link>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.11.2502/tsutramon_26.11.2502_windows-x86.zip</link>
-		<link_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.11.2502/tsutramon_26.11.2502_windows-x64.zip</link_x64>
-		<link_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.11.2502/tsutramon_26.11.2502_windows-arm64ec.zip</link_arm64ec>
-		<link_without_temperature>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.11.2502/tsutramon_26.11.2502_windows-x86.zip</link_without_temperature>
-		<link_without_temperature_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.11.2502/tsutramon_26.11.2502_windows-x64.zip</link_without_temperature_x64>
-		<link_without_temperature_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.11.2502/tsutramon_26.11.2502_windows-arm64ec.zip</link_without_temperature_arm64ec>
+		<link>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.0101/tsutramon_26.12.0101_windows-x86.zip</link>
+		<link_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.0101/tsutramon_26.12.0101_windows-x64.zip</link_x64>
+		<link_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.0101/tsutramon_26.12.0101_windows-arm64ec.zip</link_arm64ec>
+		<link_without_temperature>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.0101/tsutramon_26.12.0101_windows-x86.zip</link_without_temperature>
+		<link_without_temperature_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.0101/tsutramon_26.12.0101_windows-x64.zip</link_without_temperature_x64>
+		<link_without_temperature_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.0101/tsutramon_26.12.0101_windows-arm64ec.zip</link_without_temperature_arm64ec>
 	</GitHub>
 	<update_contents>
-		<contents_vi>Bản 26.11.2502: tài khoản tsudev tuỳ chọn cho TsuDEV Pro (Cài đặt > Tài khoản tsudev; đăng nhập bằng Google, GitHub, email, khoá truy cập hoặc mã QR). Chưa đăng nhập, ứng dụng không gửi dữ liệu nào của bạn. Thêm Chế độ ngoại tuyến hoàn toàn: không tự kết nối ra ngoài.</contents_vi>
-		<contents_en>Release 26.11.2502: optional tsudev account for TsuDEV Pro (Options > tsudev account; sign in with Google, GitHub, email, a passkey or a QR code). While signed out, the app sends none of your data. New full offline mode: no connections on its own.</contents_en>
+		<contents_vi>Bản 26.12.0101: tên mới TsuTramon thuộc hệ sinh thái TsuMIND (logo mới, website tramon.tsumind.com). Xuất lịch sử lưu lượng ra tệp CSV (nút Xuất CSV trong Thống kê lưu lượng). Màn TsuMIND Pro rõ ràng hơn: gói tự nguyện ủng hộ tác giả. Sửa lỗi hộp thoại chọn tệp có thể làm ứng dụng không phản hồi trên Windows 11.</contents_vi>
+		<contents_en>Release 26.12.0101: new name TsuTramon, part of the TsuMIND ecosystem (new logo, website tramon.tsumind.com). Export traffic history to a CSV file (Export CSV button in Historical Traffic Statistics). Clearer TsuMIND Pro screen: a voluntary plan to support the author. Fixed the file picker that could make the app stop responding on Windows 11.</contents_en>
 	</update_contents>
 </root>

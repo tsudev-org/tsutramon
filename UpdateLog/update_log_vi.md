@@ -5,7 +5,7 @@
 Thay đổi của từng bản phát hành Tsu Tramon do tsudev thực hiện, mới nhất trên cùng. Tóm tắt mỗi bản một dòng: [CHANGELOG.md](../CHANGELOG.md).
 Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước đó mang tên **TrafficMonitor-VN**; nội dung của chúng bên dưới giữ nguyên như lúc phát hành.
 
-## Bản kế tiếp (chưa phát hành)
+## 26.12.0101 (01/12/2026)
 
 ### Tên mới: TsuTramon thuộc TsuMIND
 * Tên viết liền **TsuTramon**, thuộc hệ sinh thái **TsuMIND** (trước là TsuDEV): logo, icon chương trình, icon khay hệ thống, ảnh hộp Giới thiệu và skin Logo dùng huy hiệu TsuMIND. Icon khay vẫn đạt độ tương phản tối thiểu 3:1 trên thanh tác vụ sáng và tối.
