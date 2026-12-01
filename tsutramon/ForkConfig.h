@@ -68,9 +68,9 @@
 
 // Hệ sinh thái TsuMIND (ECOSYSTEM_IDENTITY mục 2.3: hộp thoại Giới thiệu có liên kết tới tsumind.com)
 #define TSUMIND_HOME_URL            L"https://tsumind.com"
-// Trang Ủng hộ của sản phẩm (phiếu 20261112-01; dữ liệu website/src/data/ung-ho.json): ứng dụng chỉ mở trang,
-// không nhúng thông tin chuyển khoản - đổi kênh không cần phát hành lại ứng dụng.
-#define TSUTRAMON_DONATE_URL        L"https://tramon.tsumind.com/ung-ho/"
+// Ủng hộ: chỉ trang của hệ sinh thái nhận tiền (PRODUCT_POLICY 3.7.5, phiếu PRO3) - ứng dụng chỉ mở trang, không nhúng
+// thông tin chuyển khoản. Bản <= 26.11.2502 mở tramon.tsumind.com/ung-ho/, trang đó nay chỉ dẫn sang đây.
+#define TSUTRAMON_DONATE_URL        L"https://tsumind.com/ung-ho?app=tsutramon"
 #define FORK_PRODUCT_URL            L"https://tramon.tsumind.com"
 
 // Ghi công thư viện bên thứ ba (hộp thoại Giới thiệu)
@@ -103,3 +103,5 @@
 // Chuỗi rộng vì hiện trên giao diện (tsumind.com trả 200, đo 01/12/2026).
 #define FORK_TSUMIND_TERMS_URL           L"https://tsumind.com/terms"
 #define FORK_TSUMIND_PRIVACY_URL         L"https://tsumind.com/privacy"
+// Chính sách thanh toán, hoàn tiền và khiếu nại (PRODUCT_POLICY 3.7.3 mục 3: liên kết trên màn TsuMIND Pro)
+#define FORK_TSUMIND_PAYMENT_POLICY_URL  L"https://tsumind.com/chinh-sach-thanh-toan"

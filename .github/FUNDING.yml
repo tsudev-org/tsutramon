@@ -1,2 +1,3 @@
-# Kênh ủng hộ duy nhất (trang do website/src/data/ung-ho.json sinh ra, phiếu logs/handover/20261112-01). Không thêm kênh khác.
+# Kênh ủng hộ: trang /ung-ho/ của sản phẩm chỉ dẫn sang tsumind.com/ung-ho (PRODUCT_POLICY 3.7.5 - chỉ trang của hệ
+# sinh thái nhận tiền; phiếu PRO3). Không thêm kênh khác.
 custom: ["https://tramon.tsumind.com/ung-ho/"]

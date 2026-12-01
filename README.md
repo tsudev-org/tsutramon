@@ -11,7 +11,9 @@
 
 Theo dõi tốc độ mạng, CPU, RAM trên Windows - bản Việt hóa và gia cố bảo mật của TrafficMonitor.
 
-Một sản phẩm của [TsuMIND](https://tsumind.com). Trang sản phẩm: [tramon.tsumind.com](https://tramon.tsumind.com). Hạng sản phẩm **C** (chạy ngoại tuyến, không tài khoản; mạng chỉ dùng để kiểm tra bản cập nhật và tra IP công cộng khi người dùng bấm).
+Một sản phẩm của [TsuMIND](https://tsumind.com). Trang sản phẩm: [tramon.tsumind.com](https://tramon.tsumind.com). Hạng sản phẩm **C** (chạy ngoại tuyến, không cần tài khoản; mạng chỉ dùng để kiểm tra bản cập nhật, tra IP công cộng khi người dùng bấm và - nếu người dùng tự đăng nhập tài khoản TsuMIND tuỳ chọn - kiểm tra TsuMIND Pro).
+
+**Miễn phí, mã nguồn mở; TsuMIND Pro là tuỳ chọn để ủng hộ tác giả.** Mọi tính năng của TsuTramon dùng được không cần tài khoản, không quảng cáo. [TsuMIND Pro](https://tsumind.com/pro?app=tsutramon) là gói dịch vụ không bắt buộc (kỳ 1 năm, không tự gia hạn) chỉ thêm huy hiệu và giao diện Pro cho tài khoản; muốn ủng hộ không cần tài khoản: [tramon.tsumind.com/ung-ho](https://tramon.tsumind.com/ung-ho/).
 
 **TsuTramon** là bản Việt hóa và gia cố bảo mật của TrafficMonitor - phần mềm giám sát tốc độ mạng, mức sử dụng CPU/RAM/GPU/ổ cứng trên Windows với cửa sổ nổi và hiển thị trực tiếp trên thanh tác vụ (Taskbar).
 

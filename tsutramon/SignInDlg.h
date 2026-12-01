@@ -8,6 +8,8 @@
 // "Thêm tuỳ chọn đăng nhập" (khoá truy cập, mã QR - cả hai do trang tsudev.com làm, CROSS_DEVICE_LOGIN mục 2);
 // "Dùng ngay, không cần tài khoản" (chế độ khách, mục 14). Mọi lối vào mở trình duyệt hệ thống (mục 4):
 // mật khẩu, khoá truy cập và mã QR chỉ có ở trang tsudev.com, không bao giờ trong TsuTramon.
+// Màn Pro (PRODUCT_POLICY 3.7.3, PRO3): câu định vị → quyền lợi → điều khoản + liên kết → ô xác nhận KHÔNG chọn sẵn,
+// nút mua vô hiệu tới khi đánh dấu.
 // Bố cục tính lúc chạy (xếp dọc các điều khiển đang hiện), nên hai màn dùng chung một mẫu hộp thoại.
 
 class CSignInDlg : public CBaseDialog
@@ -56,4 +58,5 @@ public:
     afx_msg void OnBnClickedPasskey();
     afx_msg void OnBnClickedQr();
     afx_msg void OnBnClickedGuest();
+    afx_msg void OnBnClickedTermsCheck();
 };
