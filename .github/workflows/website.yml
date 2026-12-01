@@ -1,5 +1,5 @@
 # Build website (tramon.tsumind.com) và kiểm tra nhận diện/CSP cho mỗi PR có thay đổi liên quan.
-# Deploy lên Cloudflare Pages do chủ repo chạy: cd website && npm ci && npm run deploy (xem website/README.md).
+# Xanh trên main ⇒ workflow "Website deploy" (website-deploy.yml) đưa đúng commit đó lên Cloudflare Pages.
 name: Website
 
 on:

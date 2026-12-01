@@ -1,31 +1,40 @@
 #!/usr/bin/env bash
-# deploy-website.sh - đưa website/ (tramon.tsumind.com) lên Cloudflare Pages bằng thông tin tài khoản RIÊNG của dự án.
+# deploy-website.sh - đưa website/ (tramon.tsumind.com) lên Cloudflare Pages.
 #
 #   scripts/deploy-website.sh --kiem   chỉ đọc: đúng tài khoản, dự án Pages tồn tại, có đủ tên miền; không ghi gì
 #   scripts/deploy-website.sh          kiểm như trên, build (npm run build) rồi deploy nhánh main
 #
-# Thông tin tài khoản (quy tắc "Token triển khai theo DỰ ÁN", ~/.claude/CLAUDE.md, 30/11/2026), theo thứ tự:
-#   1. ~/.config/tsumind/tsutramon-cloudflare.env (KEY=VALUE, quyền 600): CLOUDFLARE_API_TOKEN với quyền
-#      "Account > Cloudflare Pages: Edit" trên đúng tài khoản dưới đây. Chủ dự án tạo; agent không tự tạo/xoay.
-#   2. Thư mục cấu hình wrangler riêng của dự án ~/.config/wrangler-tsudev (TMNC-EXCEPTION; đăng nhập OAuth tách khỏi phiên wrangler
-#      chung của máy - phiên chung có thể đang ở tài khoản khác). TMNC-EXCEPTION: tên thư mục cục bộ có sẵn.
-# KHÔNG `wrangler login/logout` trên phiên chung. Không in giá trị token.
+# Thông tin xác thực theo tầng (SECURITY_BASELINE mục 12.6, ADR-0003 bộ quy ước, phiếu TK1):
+#   - Tầng 0 (đích chuẩn): CI - workflow website-deploy.yml, environment `production`, secret CLOUDFLARE_API_TOKEN của
+#     repo này; script nhận token qua biến môi trường khi chạy trong GitHub Actions.
+#   - Tầng 1 (máy agent, xem trước/khẩn cấp): ~/.config/tsumind/cloudflare-tsumind-pages.env (KEY=VALUE, 600):
+#     CLOUDFLARE_API_TOKEN (Account API token, "Cloudflare Pages: Edit") + CLOUDFLARE_ACCOUNT_ID.
+#   - Tầng 2 (token riêng dự án): KHÔNG dùng - website chỉ là Pages, Cloudflare không cô lập Pages theo dự án
+#     (12.6 ý 1); không có R2/zone riêng/dữ liệu cá nhân.
+# Agent không tự tạo/xoay token. KHÔNG `wrangler login/logout`, không dựa vào phiên đăng nhập chung. Không in giá trị token.
 set -euo pipefail
 
-ACCOUNT_ID=9541f44e84433a32b013ec31bae14848     # ghim: sai tài khoản thì wrangler báo lỗi thay vì ghi nhầm
+ACCOUNT_ID=9541f44e84433a32b013ec31bae14848     # ghim: tài khoản của token khác giá trị này thì dừng
 PROJECT=tsudev-trafficmonitor                   # TMNC-EXCEPTION: tên dự án Pages giữ nguyên (hạ tầng đang chạy, D-07)
 DOMAINS=(tramon.tsumind.com tramon.tsudev.com)  # TMNC-EXCEPTION: tên miền cũ giữ song song tới TM11
+TIER1_FILE="$HOME/.config/tsumind/cloudflare-tsumind-pages.env"
 
 cd "$(git rev-parse --show-toplevel)/website"
-TOKEN_FILE="$HOME/.config/tsumind/tsutramon-cloudflare.env"
-if [[ -f "$TOKEN_FILE" ]]; then
-  set -a; . "$TOKEN_FILE"; set +a
-  echo "Tài khoản: token dự án ($TOKEN_FILE)"
-elif [[ -d "$HOME/.config/wrangler-tsudev" ]]; then   # TMNC-EXCEPTION
-  export XDG_CONFIG_HOME="$HOME/.config/wrangler-tsudev"   # TMNC-EXCEPTION: thư mục cục bộ có sẵn
-  echo "Tài khoản: cấu hình wrangler riêng của dự án (chưa có $TOKEN_FILE)"
+if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
+  [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]] || { echo "CI: thiếu secret CLOUDFLARE_API_TOKEN (environment production)." >&2; exit 1; }
+  echo "Tài khoản: tầng 0 - secret của environment production (CI)"
+elif [[ -f "$TIER1_FILE" ]]; then
+  unset CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+  set -a; . "$TIER1_FILE"; set +a
+  [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]] || { echo "$TIER1_FILE thiếu CLOUDFLARE_API_TOKEN." >&2; exit 1; }
+  echo "Tài khoản: tầng 1 ($TIER1_FILE)"
 else
-  echo "Thiếu thông tin tài khoản: tạo $TOKEN_FILE (CLOUDFLARE_API_TOKEN, quyền Cloudflare Pages: Edit)." >&2
+  echo "Thiếu token tầng 1 $TIER1_FILE (chủ dự án tạo theo ADR-0003: Account API token, Cloudflare Pages: Edit)." >&2
+  exit 1
+fi
+# Tệp/secret có khai tài khoản thì phải trùng giá trị ghim (12.6 ý 2).
+if [[ -n "${CLOUDFLARE_ACCOUNT_ID:-}" && "$CLOUDFLARE_ACCOUNT_ID" != "$ACCOUNT_ID" ]]; then
+  echo "Tài khoản của token khác tài khoản ghim của repo - dừng, không deploy." >&2
   exit 1
 fi
 export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT_ID"
