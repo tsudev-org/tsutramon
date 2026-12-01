@@ -1,6 +1,6 @@
 # STATE.md - Trạng thái project
 
-> **Phiên kế tiếp:** đọc phiếu `logs/handover/20261125-05_ban-giao-sau-phat-hanh-2502.md` TRƯỚC (đã phát hành Tsu Tramon `v26.11.2502` có tài khoản tsudev + màn 13.2; thư mục cục bộ đổi thành `~/projects/tsutramon`; việc kế: BQ1 trang Bản quyền, PRO3 Pro tự nguyện, theo dõi VT/winget/TM1, P10). Repo `tsudev-org/tsutramon`. Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
+> **Phiên kế tiếp:** đọc `docs/PLAN.md` TRƯỚC - Phase TM7 (đổi tên TsuDEV → TsuMIND, PR #114) XONG 01/12/2026; phần chờ ở Phase TM7b (mở khoá theo điều kiện), rồi hàng đợi BQ1 → PRO3 → P10 → phát hành bản kế mang tên TsuTramon. Repo `tsumind-org/tsutramon`. Deploy website: `scripts/deploy-website.sh` (`--kiem` chỉ-đọc trước). Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `.standards/docs/AGENT_PROTOCOL.md`.
@@ -29,7 +29,15 @@
 - [ ] Theo dõi PR winget-pkgs #477193 (`tsudev.TrafficMonitor` 26.11.1001, chờ Microsoft duyệt): phiếu `logs/handover/20261112-03_nhac-theo-doi-winget.md` - kiểm mỗi phiên.
 - 👤 Chủ dự án: thay khoá VirusTotal đã lộ (phiếu SEC1 mục 4).
 - [x] Gửi báo nhầm Malwarebytes: ticket **8706403** (24/11, qua chatbot help.malwarebytes.com; diễn đàn chặn ISP 403). [ ] Đo lại VT 27/11-01/12 (`docs/store/antivirus.md` mục 3); hết cờ ⇒ ĐÓNG AV1.
-- Deploy website: `XDG_CONFIG_HOME=$HOME/.config/wrangler-tsudev npm run deploy` (24/11/2026 đã deploy #80; nếu báo "Cannot find native binding" thì chạy lại `npm ci`).
+- Deploy website: `scripts/deploy-website.sh` (nạp token dự án nếu có, ghim account + dự án Pages + 2 tên miền; `--kiem` chỉ-đọc). Báo "Cannot find native binding" ⇒ `cd website && npm ci`.
+- 👤 Chủ dự án: tạo `~/.config/tsumind/tsutramon-cloudflare.env` (`CLOUDFLARE_API_TOKEN`, quyền `Account > Cloudflare Pages: Edit` trên account `9541f44e…`, hạn 30-90 ngày); tới lúc đó script dùng thư mục wrangler riêng của dự án.
+- 👤 Chủ dự án - **PR chờ ý kiến** (tài khoản ngoài máy, AM1 mục 3; 01/12/2026):
+
+  | PR | Tác giả | Thay đổi / tệp nhạy cảm | Check | Rủi ro | Gợi ý |
+  | --- | --- | --- | --- | --- | --- |
+  | #107, #110 | Dependabot | `scorecard.yml`: `ossf/scorecard-action` 2.5.0→2.6.0, `codeql-action/upload-sarif` 4.39.3→4.39.5 (ghim sha) | 16/16 xanh, BEHIND | thấp (minor/patch) | merge được (update-branch trước) |
+  | #108, #109 | Dependabot | `codeql.yml`: chỉ `analyze` HOẶC chỉ `init` lên 4.39.5 | 4 đỏ | init/analyze lệch phiên bản ⇒ đỏ | đóng cả hai; agent mở một PR nâng `init`+`analyze`+`upload-sarif` cùng 4.39.5 |
+  | #111 | Dependabot | `website/package*.json` (lockfile): astro 7.4.13, knip 6.47.0, wrangler 4.166.0 | 17/17 xanh, BEHIND | thấp (patch/minor, devDeps + build) | merge được (update-branch trước) |
 
 ## Đang thực hiện
 
@@ -37,6 +45,8 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026 - **TM7 đổi tên TsuDEV → TsuMIND + TMD1 `tramon.tsumind.com`**: PR #114 (squash `8c956dc`) - tự merge theo ADR-0002, mọi check xanh (17/17). Bộ quy ước v10.10.0; cổng tên nghiêm + quét `.rc` UTF-16 trong CI; hiển thị TsuMIND/TsuTramon; logo huy hiệu TsuMIND (icon/khay/favicon/og/Giới thiệu/skin Logo); skin `tsumind_*` + `MigrateSkinName` (105 phép kiểm); máy chủ OIDC giữ `tsudev.com` tới TM5. Deploy website 12:27, đo cả hai host 200 + header + chứng chỉ ĐẠT. Phiếu TM7/TMD1/AM1/ACC1R điền kết quả; phiếu TM7U (check-naming mù UTF-16) gửi `tsumind-standards`. AKB: 3 bài học LES-20261201-1216-*.
 
 - 25/11/2026 - **Chuẩn hoá tên + P9 phần 4 + phát hành 26.11.2502**: #102 đổi tên trong repo (thư mục mã `tsutramon/`, `tsutramon.sln`/`_Lite.sln`/`.vcxproj`/`.rc`, lớp `CTsuTramonApp`/`CTsuTramonDlg`, macro `TSUTRAMON_*`, plugin `ITsuTramon` + 2 bí danh, logo `*-tsutramon.*` + `_redirects` 301, ADR-0001 mục 5 bổ sung - giữ mọi chuỗi tương thích); #103 màn đăng nhập/TsuDEV Pro khung 13.2 + 13.4 + `idp_hint` (thử thật Windows ĐẠT); #104 nhật ký/hỏi đáp/`PRIVACY.md` + trang `/quyen-rieng-tu/`; #105 + thẻ ký `v26.11.2502`: VT arm64ec 1/74 Malwarebytes ⇒ chủ dự án chấp nhận, công bố Latest; SHA256SUMS 6/6, attestation 3/3, chữ ký manifest ĐẠT; website deploy + quét 12 tổ hợp production OK; thử Windows 2501 tự thấy + tải 2502, SHA khớp. Thư mục cục bộ `~/projects/tsudev-trafficmonitor` → `~/projects/tsutramon` (AKB giữ slug `tsudev-trafficmonitor`, `akb link-project`). Theo dõi: winget #477193 OPEN, scoop-bucket chưa có `tsutramon.json`, VT chưa tới 27/11.
 - 25/11/2026 - **P9 phần 3** (#99, #100): `CProAccount` (luồng nền một hàng lệnh, epoch chống kết quả cũ sau đăng xuất, đệm JWS/JWKS kiểm lại chữ ký, làm mới 15 giây sau khởi động rồi 12 giờ, `invalid_grant` ⇒ chế độ khách, thu hồi RFC 7009) + `tests/ProAccountTests.cpp` (68 phép kiểm, thường + ASan); thẻ Tùy chọn "Tài khoản tsudev", công tắc Chế độ ngoại tuyến hoàn toàn (chặn `CCommon::GetURL`, `CheckUpdate`, ipify, `CProAccount`), mã cài đặt `[tsudev_account]`, hộp thoại 7.6 (TaskDialog) nối `ProRenewal::Tracker`; ADR-0002 kiểm kê thêm tsudev.com. Thử thật Windows (build CI, sao lưu/khôi phục 1202): đăng nhập thật bằng tài khoản chủ dự án, làm mới, khởi động lại, đăng xuất, ngoại tuyến chặn cập nhật - ĐẠT. Theo dõi đầu phiên: winget #477193 vẫn OPEN; scoop-bucket chưa có gói `tsutramon`; VT chưa tới ngày 27/11.

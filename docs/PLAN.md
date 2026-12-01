@@ -3,7 +3,7 @@
 Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.1-4.3). Nguồn sự thật cho phiên sau; hàng đợi việc nhỏ và
 lịch sử ở `logs/STATE.md`. Mỗi Phase một ngữ cảnh; xong Phase thì đánh `[x]`, cập nhật STATE, commit rồi dừng.
 
-## Phase TM7 - Đổi tên TsuDEV → TsuMIND (phiếu `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` + TMD1 + ACC1R)
+## Phase TM7 - [XONG 01/12/2026] Đổi tên TsuDEV → TsuMIND (phiếu `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` + TMD1 + ACC1R)
 
 - [x] B11 URL GitHub `tsudev-org` → `tsumind-org`, bộ quy ước v10.7.0 - PR #112 (phiên điều phối)
 - [x] B0 Bộ quy ước `v10.10.0` (`tsumind-org/tsumind-standards`), `scripts/sync-standards.sh` theo bản trung tâm
@@ -25,8 +25,8 @@ lịch sử ở `logs/STATE.md`. Mỗi Phase một ngữ cảnh; xong Phase thì
       chủ, Điều khoản, Quyền riêng tư; deploy qua `scripts/deploy-website.sh` (`--kiem` chỉ-đọc, ghim account)
 - [x] ACC1R: tiền tố tin cậy `tsumind-org/tsutramon` đã có (#112); manifest ký vẫn ghi tiền tố `tsudev-tsudev/...` vì bản
       <= 26.11.1202 chỉ tin tiền tố đó (`TSUMIND_MIGRATION.md` 0.6.1 điểm 6) - test âm giữ nguyên
-- [ ] Deploy website + đo `tramon.tsumind.com` (mã, chứng chỉ, header) - sau khi PR gộp
-- [ ] B13 Báo về: mục 7 phiếu TM7, mục 5 phiếu TMD1, mục 4 phiếu AM1, phiếu ACC1R; nhắn phiên điều phối
+- [x] Deploy website + đo `tramon.tsumind.com` (01/12/2026, `8c956dc`): 200 như host cũ, chứng chỉ đúng tên, đủ header bảo mật
+- [x] B13 Báo về: mục 7 phiếu TM7, mục 5 phiếu TMD1 (miễn trừ 301: không có trên `tramon.*`), mục 4 AM1, ACC1R; nhắn phiên điều phối
 
 Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 
@@ -47,6 +47,8 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 - [ ] **Email** `security@tsudev.com` → `security@tsumind.com` (`SECURITY.md`, `security.txt`, trang `/security/`) khi TM10 báo xong.
 - [ ] **Skin `tsumind_VongMang`**: ảnh avatar `tools/skin_assets/tsumind-vong-mang.png` còn chữ "tsudev_" vẽ sẵn - chờ chủ
       dự án cấp ảnh avatar TsuMIND (hoặc duyệt bỏ skin), rồi chạy `make_skins.py --only tsumind_VongMang`.
+- [ ] 👤 Token Cloudflare riêng của dự án `~/.config/tsumind/tsutramon-cloudflare.env` (`CLOUDFLARE_API_TOKEN`, quyền
+      `Account > Cloudflare Pages: Edit`, hạn 30-90 ngày) - tạm dùng thư mục wrangler riêng của dự án.
 - [ ] **TM11**: bỏ host `tramon.tsudev.com`/`trafficmonitor.tsudev.com` khỏi `FORK_TRUSTED_HOSTS`, bỏ đọc mục
       `[skin_tsudev_*]`, gỡ custom domain cũ (phiên điều phối).
 

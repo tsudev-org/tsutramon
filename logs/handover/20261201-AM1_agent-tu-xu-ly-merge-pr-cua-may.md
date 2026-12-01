@@ -38,4 +38,5 @@ force-push nhánh mặc định; tắt/sửa check hay test cho xanh giả.
 
 ## 4. Kết quả (phiên repo điền)
 
--
+- 01/12/2026: đã áp. PR #114 (của máy) tự merge sau 17/17 check xanh + CLEAN, đã bình luận. PR Dependabot #107-#111: không merge,
+  thống kê cho chủ dự án (STATE mục "PR chờ chủ dự án").

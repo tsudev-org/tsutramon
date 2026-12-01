@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261130-TM7-tsutramon
 - **Từ**: phiên điều phối `tsudev-standards` (lane B `TM-B-phieu-repo`, phiếu gốc `20261130-TM7R`) - **Đến**: phiên agent của repo `tsutramon`
 - **Thời điểm**: 02:41 30/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG 01/12/2026 (phần chờ: `docs/PLAN.md` Phase TM7b)
 - **Phiên bản phiếu**: 3 (30/11/2026, theo D-14..D-18; thay bản 1-2 cùng ngày)
 - **Nhánh git**: tự tạo `chore/tm7-doi-ten-tsumind` từ `main` (một PR riêng, không trộn tính năng)
 
@@ -118,19 +118,28 @@ Phân loại repo: **sản phẩm (fork TrafficMonitor)**.
 
 ## 6. Tiêu chí nghiệm thu
 
-- [ ] Build + test + lint của repo xanh; không đổi hành vi (trừ chuỗi hiển thị), cài đặt người dùng cũ vẫn đọc được.
-- [ ] `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` thoát 0 (mọi dòng còn lại nằm trong
+- [x] Build + test + lint của repo xanh; không đổi hành vi (trừ chuỗi hiển thị), cài đặt người dùng cũ vẫn đọc được.
+- [x] `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` thoát 0 (mọi dòng còn lại nằm trong
       `allowlist-legacy.txt` hoặc có `TMNC-EXCEPTION`); `./scripts/check-standards.sh` + `sync-standards.sh --check` đạt.
-- [ ] Ảnh chụp UI/OG image/favicon hiện logo và chữ TsuMIND (đính kèm PR nếu repo có giao diện).
-- [ ] Một PR riêng `chore(brand): đổi tên TsuDEV → TsuMIND (TM7)`, mô tả: ánh xạ đã áp, số dòng trước/sau, ngoại lệ, phần chờ.
-- [ ] Định danh app/gói mới đã áp (B8), bước chuyển dữ liệu có test; khoá ký/updater không đổi (so `git diff` keystore/khoá công khai = rỗng).
-- [ ] Không còn URL `tsudev.com` rải rác: chỉ một chỗ cấu hình (B9) + ngoại lệ song song có `TMNC-EXCEPTION`.
-- [ ] Mục 7 phiếu này đã điền; `docs/PLAN.md` có Phase TM7b cho phần chờ (B9-B11 nếu chưa mở khoá).
+- [x] Ảnh chụp UI/OG image/favicon hiện logo và chữ TsuMIND (đính kèm PR nếu repo có giao diện).
+- [x] Một PR riêng `chore(brand): đổi tên TsuDEV → TsuMIND (TM7)`, mô tả: ánh xạ đã áp, số dòng trước/sau, ngoại lệ, phần chờ.
+- [x] Định danh app/gói mới đã áp (B8), bước chuyển dữ liệu có test; khoá ký/updater không đổi (so `git diff` keystore/khoá công khai = rỗng).
+- [x] Không còn URL `tsudev.com` rải rác: chỉ một chỗ cấu hình (B9) + ngoại lệ song song có `TMNC-EXCEPTION`.
+- [x] Mục 7 phiếu này đã điền; `docs/PLAN.md` có Phase TM7b cho phần chờ (B9-B11 nếu chưa mở khoá).
 
 ## 7. Kết quả xử lý (agent repo `tsutramon` điền)
 
 - B11 (30/11/2026, phiên điều phối projects-40): URL `tsudev-org` -> `tsumind-org` - tsutramon#112 (đã merge; ForkConfig owner + PREFIX_NEW, test âm tên cũ, 3 bậc danh tính ký). Dòng còn lại là chủ đích (lịch sử, danh tính ký bản cũ, tên cũ bất khả xâm phạm). Các mục B khác: phiên repo tự làm.
--
+- B0-B9 + B7 (01/12/2026, phiên repo `tsutramon`): PR #114 (squash `8c956dc`, 17/17 check xanh, tự merge ADR-0002). Bộ quy ước v10.10.0.
+  `NAMING_LEGACY=full`: 1382 dòng → 0 ngoài `allowlist-legacy.txt`/`TMNC-EXCEPTION`; `NAMING_STRICT=1` + quét riêng `.rc` UTF-16 vào CI
+  (check-naming mù với UTF-16 - phiếu `20261201-TM7U` gửi `tsumind-standards`). Hiển thị TsuMIND/TsuTramon (20 gói ngôn ngữ, `.rc`,
+  tài liệu, website, ảnh); logo = huy hiệu TsuMIND, sinh lại icon exe/khay (≥ 3:1), favicon, og-image, ảnh Giới thiệu, skin Logo.
+  Skin `tsudev_*` → `tsumind_*` + `LegacyNames::MigrateSkinName` (test 105 phép kiểm). B8: exe/AppData/mutex đã là `tsutramon` từ P5,
+  ProductName → `TsuTramon` (vẫn nhận "Tsu Tramon"). Khoá ký/updater: `git diff` `tools/keys/` + `FORK_UPDATE_PUBLIC_KEY_HEX` rỗng.
+  B9: URL gom ở `ForkConfig.h`; website `tramon.tsumind.com` deploy 01/12 (`scripts/deploy-website.sh`, ghim account, `--kiem`).
+- Chờ (Phase TM7b): máy chủ OIDC vẫn issuer `https://tsudev.com/oidc` ⇒ host/scope/`[tsudev_account]`/tệp đệm/Credential đổi ở TM5;
+  B10 winget `tsumind.TsuTramon` + Scoop; email `security@tsumind.com` (TM10); ảnh avatar skin VongMang còn chữ "tsudev_" (👤);
+  đo lại `/security/` trên host mới; TM11 bỏ host cũ.
 
 ---
 
