@@ -4,7 +4,7 @@
   "tacGia": {
     "ten": "TsuMIND",
     "repo": "tsumind-org/tsutramon",
-    "commit": 100
+    "commit": 111
   },
   "dongTacGia": {
     "repo": "zhongyang219/TrafficMonitor",
@@ -339,10 +339,17 @@
   ],
   "phienBan": [
     {
+      "tag": "v26.12.0101",
+      "ngay": "01/12/2026",
+      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/v26.12.0101",
+      "moiNhat": true,
+      "thuNghiem": false
+    },
+    {
       "tag": "v26.11.2502",
       "ngay": "25/11/2026",
       "url": "https://github.com/tsumind-org/tsutramon/releases/tag/v26.11.2502",
-      "moiNhat": true,
+      "moiNhat": false,
       "thuNghiem": false
     },
     {

@@ -22,6 +22,9 @@ Phiếu: `logs/handover/20261122-AV1_bao-nham-antivirus.md`. Thư soạn sẵn c
 | 25/11/2026 | `v26.11.2502` | `tsutramon_26.11.2502_windows-arm64ec.zip` (+ bản sao tên cũ cùng byte) | `f19872732301decbe991a5abb7a7bf34b01439f68fa7574179dae99a2a2c4832` | 1+0/74 | Malwarebytes `Malware.Heuristic.2108` |
 | 25/11/2026 | `v26.11.2502` | `tsutramon_26.11.2502_windows-x64.zip` | `65d4222c31bb540a2d857f9e0c4960f0478ff5048ef2eb3e2e9ce6ba85bbd899` | 0+0/74 | - |
 | 25/11/2026 | `v26.11.2502` | `tsutramon_26.11.2502_windows-x86.zip` | `bea246ca36ce206e6f7f64f6e1352dfeb32a48aa7b27b19e36452ba6619889ad` | 0+0/74 | - |
+| 01/12/2026 | `v26.12.0101` | `tsutramon_26.12.0101_windows-arm64ec.zip` (+ bản sao tên cũ cùng byte) | `435872116c45d423da88a4ca2f900123aeb73a44fe26a79a9a7c16fb39c569a7` | 1+0/72 | Malwarebytes `Malware.Heuristic.2108` |
+| 01/12/2026 | `v26.12.0101` | `tsutramon_26.12.0101_windows-x64.zip` | `c3eb7ca3b9f79a53c3dfdfa78bb6a6f8b00471fc220abf5e662502654a52ac8d` | 0+0/72 | - |
+| 01/12/2026 | `v26.12.0101` | `tsutramon_26.12.0101_windows-x86.zip` | `230f76fd3ad005756aa2eaf47111ceb827decc475b9a6ecd11591bfa67c63a5a` | 0+0/72 | - |
 
 Malwarebytes `Malware.Heuristic.2108` là nhận diện heuristic chung (không phải chữ ký mẫu mã độc cụ thể), chỉ trên
 bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.

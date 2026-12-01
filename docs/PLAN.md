@@ -58,4 +58,4 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 - [x] BQ1 trang Bản quyền (tác giả gốc đồng tác giả, contributors, danh sách phiên bản) - XONG 01/12/2026, PR #119
 - [x] PRO3 Pro là gói tự nguyện ủng hộ tác giả - XONG 01/12/2026 (màn Pro 3.7.3, hộp thoại 7.6 bỏ Q3, `/ung-ho/` bỏ QR, README)
 - [x] P10 **xuất lịch sử CSV** (PR #127, 01/12/2026) (miễn phí, chạy hoàn toàn trên máy) - chủ dự án chốt 01/12/2026: CHỈ xuất CSV; bỏ đồng bộ TsuMIND Sync và thông báo nhiều thiết bị 7.3 (Q3 đã bỏ khỏi Pro)
-- Phát hành bản kế (mang tên TsuTramon/TsuMIND)
+- [x] Phát hành bản kế (mang tên TsuTramon/TsuMIND) - **TsuTramon 26.12.0101** (01/12/2026, PR #128, thẻ ký `v26.12.0101`)
