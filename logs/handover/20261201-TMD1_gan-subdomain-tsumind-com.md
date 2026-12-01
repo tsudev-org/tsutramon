@@ -2,7 +2,7 @@
 
 - **Từ:** phiên `tsuswico` (01/12/2026, theo yêu cầu trực tiếp của chủ dự án)
 - **Tới:** phiên agent của repo `tsutramon`
-- **Trạng thái:** MỞ
+- **Trạng thái:** XONG 01/12/2026
 - **Phiếu chủ (điều phối):** `~/projects/tsudev-standards/tsudev-standards/logs/handover/20261201-TMD1_hoan-thien-ten-mien-tsumind-com-va-subdomain-toan-he.md` - phiên `tsudev-standards` theo dõi, gắn chuyển hướng 301 và Access.
 - **Liên quan:** phiếu `20261130-TM7_doi-ten-tsudev-tsumind.md` của repo này (mục B9), `.standards/docs/TSUMIND_MIGRATION.md`
   mục 3.1 + 4 (Giai đoạn A8: P1-T39, P1-T40) + 5 (Phase 5, 9).
@@ -31,24 +31,24 @@ Lưu ý riêng:
 > Nếu đã gắn: bỏ bước gắn, nhưng **BẮT BUỘC** thêm dòng custom domain mới vào wrangler/cấu hình Pages của repo TRƯỚC lần deploy kế
 > (deploy từ cấu hình cũ có thể gỡ domain vừa gắn), rồi làm tiếp các bước còn lại.
 
-- [ ] **Gắn song song** tên miền mới cạnh tên cũ (KHÔNG xoá tên cũ):
+- [x] **Gắn song song** tên miền mới cạnh tên cũ (KHÔNG xoá tên cũ):
   - Worker: thêm `{ "pattern": "<host>.tsumind.com", "custom_domain": true }` vào `routes` cạnh dòng cũ trong wrangler (wrangler tự tạo
     DNS + chứng chỉ; zone `tsumind.com` cùng tài khoản Cloudflare - đã đo).
   - Pages: thêm custom domain `<host>.tsumind.com` vào dự án Pages (API `pages/projects/<tên>/domains` hoặc dashboard); ghi tên dự án
     Pages + cách gắn vào tài liệu triển khai của repo để lần sau không phải dò.
   - R2: *Bucket → Settings → Custom Domains*.
-- [ ] **Deploy bằng token của dự án** (`~/.config/tsumind/<repo>-cloudflare.env`, `KEY=VALUE`, 600) qua script deploy có bước kiểm chỉ-đọc.
+- [x] **Deploy bằng token của dự án** (`~/.config/tsumind/<repo>-cloudflare.env`, `KEY=VALUE`, 600) qua script deploy có bước kiểm chỉ-đọc.
   KHÔNG `wrangler login`/`logout`, không dùng phiên OAuth chung. Chưa có token/thiếu quyền ⇒ ghi việc 👤 vào `logs/STATE.md` với đúng
   quyền cần (`Workers Scripts:Edit` + `Workers Routes:Edit` trên zone `tsumind.com`, hoặc `Cloudflare Pages:Edit`) rồi làm phần mã trước.
-- [ ] **Kiểm (P1-T40):** `curl -sI https://<host>.tsumind.com` trả **cùng mã** với host cũ, chứng chỉ khớp tên, có header bảo mật
+- [x] **Kiểm (P1-T40):** `curl -sI https://<host>.tsumind.com` trả **cùng mã** với host cũ, chứng chỉ khớp tên, có header bảo mật
   (HSTS do zone quyết - không tự thêm `preload`); nội dung trang giống host cũ.
-- [ ] **Ứng dụng nhận cả hai tên** (giữ tên cũ tới TM11, gắn `TMNC-EXCEPTION`): CSP, CORS, OAuth redirect, danh sách host tin cậy,
+- [x] **Ứng dụng nhận cả hai tên** (giữ tên cũ tới TM11, gắn `TMNC-EXCEPTION`): CSP, CORS, OAuth redirect, danh sách host tin cậy,
   origin WebSocket/WebAuthn nếu có.
-- [ ] **Bật B9** (phiếu TM7 của repo): canonical, `og:url`, `sitemap.xml`, `robots.txt`, link trong app/README/manifest đổi sang host mới
+- [x] **Bật B9** (phiếu TM7 của repo): canonical, `og:url`, `sitemap.xml`, `robots.txt`, link trong app/README/manifest đổi sang host mới
   qua MỘT chỗ cấu hình. Tên cũ vẫn phục vụ được.
-- [ ] **Danh sách miễn trừ 301**: liệt kê mọi tiền tố đường mà bản app ĐÃ CÀI còn gọi vào host cũ (updater, API, tải tệp, kho gói).
+- [x] **Danh sách miễn trừ 301**: liệt kê mọi tiền tố đường mà bản app ĐÃ CÀI còn gọi vào host cũ (updater, API, tải tệp, kho gói).
   Phiên điều phối dùng danh sách này khi bật 301 `tsudev.com` → `tsumind.com` (TM10). Không có thì ghi "không có".
-- [ ] Điền mục 5, nhắn phiên `tsudev-standards` (ListAgents → SendMessage; không có phiên thì để phiếu, phiên điều phối đo định kỳ).
+- [x] Điền mục 5, nhắn phiên `tsudev-standards` (ListAgents → SendMessage; không có phiên thì để phiếu, phiên điều phối đo định kỳ).
 
 ## 3. KHÔNG được làm
 
@@ -59,14 +59,31 @@ Lưu ý riêng:
 
 ## 4. Tiêu chí nghiệm thu
 
-- [ ] Mọi host mục 1: `curl -sI https://<host>.tsumind.com` = mã như host cũ, chứng chỉ hợp lệ - dán bảng đo vào mục 5.
-- [ ] Host cũ `*.tsudev.com` vẫn chạy như trước.
-- [ ] Build/test/cổng kiểm của repo xanh; `check-naming.sh` không báo tên mới sai.
-- [ ] Mục B9 phiếu TM7 đánh dấu xong (hoặc ghi lý do chờ); danh sách miễn trừ 301 đã gửi.
+- [x] Mọi host mục 1: `curl -sI https://<host>.tsumind.com` = mã như host cũ, chứng chỉ hợp lệ - dán bảng đo vào mục 5.
+- [x] Host cũ `*.tsudev.com` vẫn chạy như trước.
+- [x] Build/test/cổng kiểm của repo xanh; `check-naming.sh` không báo tên mới sai.
+- [x] Mục B9 phiếu TM7 đánh dấu xong (hoặc ghi lý do chờ); danh sách miễn trừ 301 đã gửi.
 
 ## 5. Kết quả xử lý (agent repo `tsutramon` điền)
 
--
+- 01/12/2026: domain đã được phiên điều phối gắn (6b). Cấu hình repo: `scripts/deploy-website.sh` ghim account + dự án Pages
+  `tsudev-trafficmonitor` + kiểm CẢ HAI tên miền đã gắn trước khi deploy (`--kiem` chỉ-đọc). Pages gắn domain ở dự án (không ở
+  wrangler.toml) nên deploy không gỡ được domain. Token dự án `~/.config/tsumind/tsutramon-cloudflare.env` CHƯA có ⇒ script dùng
+  thư mục wrangler riêng của dự án; 👤 chủ dự án tạo token (quyền `Account > Cloudflare Pages: Edit`) - ghi ở STATE.
+- B9 bật (PR #114): canonical/og/sitemap/robots/security.txt → `tramon.tsumind.com`; app nhận cả hai host (`FORK_TRUSTED_HOSTS`).
+- Deploy `8c956dc` (12:27 01/12/2026). Đo:
+
+  | Host | Mã `/` | Chứng chỉ (CN, hết hạn) | HSTS | CSP | nosniff | Referrer | canonical |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | `tramon.tsumind.com` | 200 | `tramon.tsumind.com`, 01/03/2027 | có | có | có | có | `https://tramon.tsumind.com/` |
+  | `tramon.tsudev.com` | 200 | `tramon.tsudev.com`, 22/02/2027 | có | có | có | có | `https://tramon.tsumind.com/` |
+
+  `/brand/logo-tsudev-trafficmonitor.png` 301 (giữ), `/.well-known/security.txt` 200.
+- **Danh sách miễn trừ 301: không có.** Updater mọi bản đã cài gọi GitHub (`github.com/.../releases/latest/download/version_signed.xml`,
+  link tải Releases) và `raw.githubusercontent.com/.../version_utf8.info` - không gọi host `*.tsudev.com`. App chỉ mở trình duyệt tới
+  `tramon.tsudev.com` (trang chủ/hướng dẫn) - 301 sang `tramon.tsumind.com` cùng đường dẫn là đúng. Riêng `tsudev.com/oidc/*`,
+  `tsudev.com/api/*` (đăng nhập, quyền lợi Pro - bản 26.11.2502 đã cài gọi trực tiếp bằng WinHTTP, POST): KHÔNG được 301
+  (POST + PKCE không theo chuyển hướng) cho tới khi máy chủ OIDC chuyển (TM5) - thuộc phiếu của repo `tsumind`.
 
 ## Ghi chú phiên điều phối (01/12/2026, TMD1)
 
