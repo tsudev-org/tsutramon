@@ -45,9 +45,9 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
       cũ), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
       (`version_signed.xml` ký ECDSA) - không cần kênh `*.tsumind.com`, không cần bản cầu nối.
 - [ ] **Email** `security@tsudev.com` → `security@tsumind.com` (`SECURITY.md`, `security.txt`, trang `/security/`) khi TM10 báo xong.
-- [ ] **Skin `tsumind_VongMang`**: ảnh avatar `tools/skin_assets/tsumind-vong-mang.png` còn chữ "tsudev_" vẽ sẵn - chờ chủ
-      dự án cấp ảnh avatar TsuMIND (hoặc duyệt bỏ skin), rồi chạy `make_skins.py --only tsumind_VongMang`.
-- [ ] 👤 Token Cloudflare riêng của dự án `~/.config/tsumind/tsutramon-cloudflare.env` (`CLOUDFLARE_API_TOKEN`, quyền
+- [x] **Skin `tsumind_VongMang`** (01/12/2026, chủ dự án ủy quyền): avatar mới = vòng mạng cũ + dấu cú TsuMIND
+      (`tools/skin_assets/make_vong_mang_avatar.py`), không còn chữ "tsudev_"; sinh lại skin.
+- [x] 👤 Token Cloudflare riêng của dự án (chủ dự án tạo 01/12/2026, quyền 600, `--kiem` ĐẠT): `~/.config/tsumind/tsutramon-cloudflare.env` (`CLOUDFLARE_API_TOKEN`, quyền
       `Account > Cloudflare Pages: Edit`, hạn 30-90 ngày) - tạm dùng thư mục wrangler riêng của dự án.
 - [ ] **TM11**: bỏ host `tramon.tsudev.com`/`trafficmonitor.tsudev.com` khỏi `FORK_TRUSTED_HOSTS`, bỏ đọc mục
       `[skin_tsudev_*]`, gỡ custom domain cũ (phiên điều phối).
