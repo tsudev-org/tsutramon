@@ -5,20 +5,20 @@
 CFileDialogEx::CFileDialogEx(BOOL bOpenFileDialog, LPCWSTR lpszDefExt, LPCWSTR lpszFilter)
     : pFileDialog(nullptr), m_bOpenFileDialog(bOpenFileDialog)
 {
-    // Tạo thực thể IFileDialog
-    HRESULT hr = CoCreateInstance(CLSID_FileOpenDialog, NULL, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&pFileDialog));
+    // Tạo thực thể IFileDialog (hộp thoại Mở hoặc Lưu kiểu Windows Vista trở lên)
+    CoCreateInstance(bOpenFileDialog ? CLSID_FileOpenDialog : CLSID_FileSaveDialog, NULL, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&pFileDialog));
 
     if (pFileDialog)
     {
         // Thiết lập tùy chọn hộp thoại
         DWORD dwOptions;
         pFileDialog->GetOptions(&dwOptions);
-        pFileDialog->SetOptions(dwOptions | FOS_FORCEFILESYSTEM);  // Chỉ các mục của hệ thống tệp
-
+        dwOptions |= FOS_FORCEFILESYSTEM;   // Chỉ các mục của hệ thống tệp
         if (bOpenFileDialog)
-        {
-            pFileDialog->SetOptions(dwOptions | FOS_FILEMUSTEXIST); // Khi mở tệp thì tệp phải tồn tại
-        }
+            dwOptions |= FOS_FILEMUSTEXIST;     // Khi mở tệp thì tệp phải tồn tại
+        else
+            dwOptions |= FOS_OVERWRITEPROMPT | FOS_PATHMUSTEXIST | FOS_NOCHANGEDIR;     // Lưu: hỏi trước khi ghi đè
+        pFileDialog->SetOptions(dwOptions);
 
         // Thiết lập phần mở rộng mặc định
         if (lpszDefExt)
@@ -46,6 +46,12 @@ CFileDialogEx::~CFileDialogEx()
     {
         pFileDialog->Release();
     }
+}
+
+void CFileDialogEx::SetFileName(LPCWSTR lpszFileName)
+{
+    if (pFileDialog && lpszFileName)
+        pFileDialog->SetFileName(lpszFileName);
 }
 
 int CFileDialogEx::DoModal(HWND hWndOwner)

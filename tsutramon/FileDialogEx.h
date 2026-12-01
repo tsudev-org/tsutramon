@@ -5,6 +5,9 @@ public:
     CFileDialogEx(BOOL bOpenFileDialog, LPCWSTR lpszDefExt = NULL, LPCWSTR lpszFilter = NULL);
     ~CFileDialogEx();
 
+    // Tên tệp gợi ý (hộp thoại Lưu)
+    void SetFileName(LPCWSTR lpszFileName);
+
     // Hiển thị hộp thoại
     int DoModal(HWND hWndOwner = NULL);
 

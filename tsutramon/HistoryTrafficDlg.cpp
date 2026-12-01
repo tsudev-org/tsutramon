@@ -6,6 +6,7 @@
 #include "HistoryTrafficDlg.h"
 #include "afxdialogex.h"
 #include "HistoryCsv.h"
+#include "FileDialogEx.h"
 #include <fstream>
 
 
@@ -172,11 +173,14 @@ void CHistoryTrafficDlg::OnBnClickedExportCsv()
     SYSTEMTIME now{};
     GetLocalTime(&now);
     const CString default_name(HistoryCsv::DefaultFileName(now.wYear, now.wMonth, now.wDay).c_str());
-    CFileDialog dlg(FALSE, _T("csv"), default_name, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR,
-        CCommon::LoadText(IDS_HISTORY_CSV_FILTER), this);
-    if (dlg.DoModal() != IDOK)
+    // CFileDialogEx (IFileDialog) thay CFileDialog: CFileDialog của MFC rơi về hộp thoại kiểu Windows XP trong ứng dụng này
+    CFileDialogEx dlg(FALSE, L"csv", CCommon::LoadText(IDS_HISTORY_CSV_FILTER));
+    dlg.SetFileName(default_name);
+    if (dlg.DoModal(GetSafeHwnd()) != 1)
         return;
-    const CString path = dlg.GetPathName();
+    const CString path(dlg.GetPathName().c_str());
+    if (path.IsEmpty())
+        return;
 
     const HistoryCsv::Result result = HistoryCsv::Build(std::move(rows), header);
     bool ok = false;
