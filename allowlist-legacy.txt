@@ -44,10 +44,9 @@
 [^:]*:[0-9]*:.*tsudev/tsutramon/refresh_token
 ^\(tsutramon/\(Pro\(Net\|Auth\|Account\)\|SignInDlg\)\.\(h\|cpp\)\|PRIVACY\(_en-us\)\?\.md\):[0-9]*:.*tsudev\.com
 ^tsutramon/language/[^:]*:[0-9]*:IDS_\(ACCOUNT\|SIGNIN\|PRO\|OFFLINE\)[A-Z_]* = .*tsudev\.com
-# 8. Tên tệp ADR lịch sử, winget ID chờ B10 (TM7b), bằng chứng đo trên host cũ (đo lại trên host mới ở TM7b)
+# 8. Tên tệp ADR lịch sử, winget ID chờ B10 (TM7b)
 [^:]*:[0-9]*:.*0002-tsudev-pro-ban-mien-phi-cuc-bo
 [^:]*:[0-9]*:.*tsudev\.TrafficMonitor
-^docs/security/trust.json:
 ^tools/check_urls.py:
 # 9. Kế hoạch mô tả việc đổi tên; dữ liệu sinh lúc build từ catalog chính thức của kho gói (tên bucket do catalog quy định)
 ^docs/PLAN.md:

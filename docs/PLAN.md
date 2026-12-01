@@ -33,14 +33,15 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
 - [ ] **TM5 - máy chủ đăng nhập**: mở khoá khi discovery `https://<máy chủ mới>/oidc/.well-known/openid-configuration`
-      trả `issuer` mới (01/12/2026: `tsumind.com` vẫn trả issuer `https://tsudev.com/oidc`). Việc: đổi một lượt
+      trả `issuer` mới (01/12/2026 18:20: `tsumind.com` vẫn trả issuer `https://tsudev.com/oidc`; scope
+      `tsumind.entitlements` đã có song song `tsudev.entitlements`). Việc: đổi một lượt
       `FORK_TSUMIND_OIDC_*`, `FORK_TSUMIND_ENTITLEMENTS_URL`, `FORK_TSUMIND_PRO_URL_PREFIX`, `FORK_TSUMIND_HTTPS_ORIGIN`,
       `ProNet::kHost`, scope `tsudev.entitlements` (nếu máy chủ đổi), và định danh cục bộ gắn phiên: mục `[tsudev_account]`
       → `[tsumind_account]` (đọc cũ nếu mới trống), tệp đệm `tsudev_entitlement.jws`/`tsudev_jwks.json`, mục Credential
       Manager `tsudev/tsutramon/refresh_token` (phiên cũ của issuer cũ thì đăng nhập lại); sửa test Pro*; bỏ mục 4, 7 của
       `allowlist-legacy.txt`; PRIVACY*.md.
-- [ ] **Đo lại bằng chứng `/security/` trên host mới** (`docs/security/trust.json`: SSL Labs, Observatory) rồi bỏ
-      `^docs/security/trust.json:` khỏi allowlist.
+- [x] **Đo lại bằng chứng `/security/` trên host mới** (01/12/2026): `tramon.tsumind.com` SSL Labs A+ 4/4 địa chỉ,
+      Observatory A+ 140 (12/12); `trust.json` trỏ host mới, bỏ `^docs/security/trust.json:` khỏi allowlist.
 - [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (PR winget-pkgs mới khi #477193 `tsudev.TrafficMonitor` đã gộp; giữ ID
       cũ), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
       (`version_signed.xml` ký ECDSA) - không cần kênh `*.tsumind.com`, không cần bản cầu nối.
@@ -56,5 +57,5 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 
 - [x] BQ1 trang Bản quyền (tác giả gốc đồng tác giả, contributors, danh sách phiên bản) - XONG 01/12/2026, PR #119
 - [x] PRO3 Pro là gói tự nguyện ủng hộ tác giả - XONG 01/12/2026 (màn Pro 3.7.3, hộp thoại 7.6 bỏ Q3, `/ung-ho/` bỏ QR, README)
-- P10 đồng bộ TsuMIND Sync + xuất CSV + thông báo nhiều thiết bị - **xem lại phạm vi**: PRODUCT_POLICY 3.7.1 (v10.x) đã BỎ Q3 (đồng bộ khỏi quyền lợi Pro) ⇒ đồng bộ, nếu làm, là tính năng miễn phí; hỏi chủ dự án trước khi bắt đầu
+- P10 **xuất lịch sử CSV** (miễn phí, chạy hoàn toàn trên máy) - chủ dự án chốt 01/12/2026: CHỈ xuất CSV; bỏ đồng bộ TsuMIND Sync và thông báo nhiều thiết bị 7.3 (Q3 đã bỏ khỏi Pro)
 - Phát hành bản kế (mang tên TsuTramon/TsuMIND)
