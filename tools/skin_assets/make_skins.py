@@ -2,7 +2,7 @@
 """Sinh các skin của TsuMIND cho cửa sổ nổi.
 
   tsumind-cu.png        chú cú mascot TsuMIND (nền trong suốt)  -> skin mặc định  0_tsumind_Cu   (nền sáng)
-  tsumind-vong-mang.png avatar "tsudev_" với vòng mạng          -> skin           tsumind_VongMang (nền tối)  TMNC-EXCEPTION: chữ trong ảnh cũ
+  tsumind-vong-mang.png avatar cú TsuMIND trong vòng mạng        -> skin           tsumind_VongMang (nền tối)  (make_vong_mang_avatar.py)
   assets/brand/logo-tsutramon.png (logo sản phẩm, sinh bởi tools/brand/build_brand.py)
                                                                -> skin           tsumind_Logo     (nền đen)
 
