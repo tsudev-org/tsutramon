@@ -33,7 +33,7 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
 - [ ] **TM5 - máy chủ đăng nhập**: mở khoá khi discovery `https://<máy chủ mới>/oidc/.well-known/openid-configuration`
-      trả `issuer` mới (01/12/2026 18:20: `tsumind.com` vẫn trả issuer `https://tsudev.com/oidc`; scope
+      trả `issuer` mới (01/12/2026 18:20 và 23:10: `tsumind.com` vẫn trả issuer `https://tsudev.com/oidc`; scope
       `tsumind.entitlements` đã có song song `tsudev.entitlements`). Việc: đổi một lượt
       `FORK_TSUMIND_OIDC_*`, `FORK_TSUMIND_ENTITLEMENTS_URL`, `FORK_TSUMIND_PRO_URL_PREFIX`, `FORK_TSUMIND_HTTPS_ORIGIN`,
       `ProNet::kHost`, scope `tsudev.entitlements` (nếu máy chủ đổi), và định danh cục bộ gắn phiên: mục `[tsudev_account]`
@@ -45,7 +45,8 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 - [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (PR winget-pkgs mới khi #477193 `tsudev.TrafficMonitor` đã gộp; giữ ID
       cũ), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
       (`version_signed.xml` ký ECDSA) - không cần kênh `*.tsumind.com`, không cần bản cầu nối.
-- [ ] **Email** `security@tsudev.com` → `security@tsumind.com` (`SECURITY.md`, `security.txt`, trang `/security/`) khi TM10 báo xong.
+- [ ] **Email** `security@tsudev.com` → `security@tsumind.com` (`SECURITY.md`, `security.txt`, trang `/security/`) khi TM10 báo xong
+      (01/12/2026 23:10: Email Routing `tsumind.com` đã khai địa chỉ `security`, nhưng tsumind-infra chưa báo TM10 xong).
 - [x] **Skin `tsumind_VongMang`** (01/12/2026, chủ dự án ủy quyền): avatar mới = vòng mạng cũ + dấu cú TsuMIND
       (`tools/skin_assets/make_vong_mang_avatar.py`), không còn chữ "tsudev_"; sinh lại skin.
 - [x] 👤 Token Cloudflare riêng của dự án (chủ dự án tạo 01/12/2026, quyền 600, `--kiem` ĐẠT): `~/.config/tsumind/tsutramon-cloudflare.env` (`CLOUDFLARE_API_TOKEN`, quyền
