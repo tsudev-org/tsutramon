@@ -33,13 +33,7 @@
 - [x] Token Cloudflare riêng của dự án `~/.config/tsumind/tsutramon-cloudflare.env` đã có (01/12/2026; `deploy-website.sh --kiem` ĐẠT, deploy BQ1 dùng token này).
 - [ ] **TK1** (phiếu `20261201-TK1`, từ phiên tsudev-game-kit-3a): chuyển token Cloudflare sang tầng 1 + deploy production qua CI - CHƯA làm, chờ ADR-0003 bộ quy ước ĐÃ CHẤP NHẬN.
 - 👤 Chủ dự án: cảnh báo Code scanning #13 `js/http-to-file-access` (trung bình) ở `website/scripts/ban-quyen-github.mjs` - ghi ảnh đại diện tải về là chủ đích (tên tệp từ id số, ≤ 200 KB, chỉ PNG/JPEG, chỉ chạy lúc chụp số liệu; giải thích trong PR #119). Agent KHÔNG dismiss: chủ dự án chọn dismiss "won't fix" hoặc yêu cầu đổi cách.
-- 👤 Chủ dự án - **PR chờ ý kiến** (tài khoản ngoài máy, AM1 mục 3; 01/12/2026):
-
-  | PR | Tác giả | Thay đổi / tệp nhạy cảm | Check | Rủi ro | Gợi ý |
-  | --- | --- | --- | --- | --- | --- |
-  | #107, #110 | Dependabot | `scorecard.yml`: `ossf/scorecard-action` 2.5.0→2.6.0, `codeql-action/upload-sarif` 4.39.3→4.39.5 (ghim sha) | 16/16 xanh, BEHIND | thấp (minor/patch) | merge được (update-branch trước) |
-  | #108, #109 | Dependabot | `codeql.yml`: chỉ `analyze` HOẶC chỉ `init` lên 4.39.5 | 4 đỏ | init/analyze lệch phiên bản ⇒ đỏ | đóng cả hai; agent mở một PR nâng `init`+`analyze`+`upload-sarif` cùng 4.39.5 |
-  | #111 | Dependabot | `website/package*.json` (lockfile): astro 7.4.13, knip 6.47.0, wrangler 4.166.0 | 17/17 xanh, BEHIND | thấp (patch/minor, devDeps + build) | merge được (update-branch trước) |
+- [ ] PR Dependabot #116 (website: astro 7.4.13, knip 6.48.0, marked 18.3.0, wrangler 4.167.0; 17/17 xanh, BEHIND - base cũ): đã bình luận `@dependabot rebase` 01/12; bot rebase xong + CLEAN ⇒ merge (chủ dự án ủy quyền 01/12/2026). #107-#111 Dependabot tự đóng (thay bằng #117 + #116).
 
 ## Đang thực hiện
 
@@ -48,7 +42,8 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- 01/12/2026 - **BQ1 trang Bản quyền** (PR #119): `/ban-quyen/` ghi `Author: TsuMIND + 53 Contributors`, Tác giả TsuMIND + **Đồng tác giả** zhongyang219 (tác giả gốc TrafficMonitor), lưới người đóng góp repo gốc (52) + tsutramon (0), bảng 15 phiên bản; NOTICE/LICENSE giữ nguyên. Bản chụp `website/src/data/ban-quyen.json` + ảnh 80 px tự host (CSP không đổi), kiểm lúc build; `npm run chup:ban-quyen` (`--check`); workflow `ban-quyen.yml` thứ Hai hằng tuần đẩy nhánh `chore/ban-quyen-github` + mở PR (repo tắt quyền Actions tạo PR ⇒ link compare trong Summary). Lọc: bot, ImgBotApp/claude/weblate..., tài khoản chủ dự án. Tự merge theo ADR-0002 (17/17 xanh, CLEAN; squash `405f9b6`). Deploy 01/12/2026 (token dự án): `/ban-quyen/` 200 trên tramon.tsumind.com + tên miền cũ chuyển hướng, ảnh tự host, CSP không đổi; quét production 390/1280 × Sáng/Tối OK. Phiếu BQ1C gửi repo `tsumind` (thẻ app ghi tsutramon = 0, phải 53). Phiên làm trong worktree `~/projects/tsutramon-bq1` (phiên `tsutramon-fe` dùng chung thư mục chính).
+- 01/12/2026 - **BQ1 trang Bản quyền** (PR #119): `/ban-quyen/` ghi `Author: TsuMIND + 53 Contributors`, Tác giả TsuMIND + **Đồng tác giả** zhongyang219 (tác giả gốc TrafficMonitor), lưới người đóng góp repo gốc (52) + tsutramon (0), bảng 15 phiên bản; NOTICE/LICENSE giữ nguyên. Bản chụp `website/src/data/ban-quyen.json` + ảnh 80 px tự host (CSP không đổi), kiểm lúc build; `npm run chup:ban-quyen` (`--check`); workflow `ban-quyen.yml` thứ Hai hằng tuần đẩy nhánh `chore/ban-quyen-github` + mở PR (repo tắt quyền Actions tạo PR ⇒ link compare trong Summary). Lọc: bot, ImgBotApp/claude/weblate..., tài khoản chủ dự án. Phiên làm trong worktree `~/projects/tsutramon-bq1` (phiên `tsutramon-fe` dùng chung thư mục chính).
+- 01/12/2026 - **Sau TM7 (chủ dự án ủy quyền)**: #117 nâng codeql-action 4.39.5 (init+analyze+upload-sarif) + scorecard 2.6.0; #118 avatar skin `tsumind_VongMang` mang dấu cú TsuMIND (`make_vong_mang_avatar.py`) - tự merge ADR-0002, mọi check xanh. Deploy lại website bằng token dự án. 301 `tramon.tsudev.com` → `tramon.tsumind.com` (giữ đường + query, `/.well-known/` 200) do phiên điều phối áp (tsumind-infra#15); đo lại ĐẠT, app không gọi HTTP tới host này (chỉ mở trình duyệt). Bài học AKB: `update-branch --rebase` tạo commit không ký ⇒ BLOCKED.
 
 - 01/12/2026 - **TM7 đổi tên TsuDEV → TsuMIND + TMD1 `tramon.tsumind.com`**: PR #114 (squash `8c956dc`) - tự merge theo ADR-0002, mọi check xanh (17/17). Bộ quy ước v10.10.0; cổng tên nghiêm + quét `.rc` UTF-16 trong CI; hiển thị TsuMIND/TsuTramon; logo huy hiệu TsuMIND (icon/khay/favicon/og/Giới thiệu/skin Logo); skin `tsumind_*` + `MigrateSkinName` (105 phép kiểm); máy chủ OIDC giữ `tsudev.com` tới TM5. Deploy website 12:27, đo cả hai host 200 + header + chứng chỉ ĐẠT. Phiếu TM7/TMD1/AM1/ACC1R điền kết quả; phiếu TM7U (check-naming mù UTF-16) gửi `tsumind-standards`. AKB: 3 bài học LES-20261201-1216-*.
 

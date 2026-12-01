@@ -85,6 +85,9 @@ Lưu ý riêng:
   `tsudev.com/api/*` (đăng nhập, quyền lợi Pro - bản 26.11.2502 đã cài gọi trực tiếp bằng WinHTTP, POST): KHÔNG được 301
   (POST + PKCE không theo chuyển hướng) cho tới khi máy chủ OIDC chuyển (TM5) - thuộc phiếu của repo `tsumind`.
 
+- 301 `tramon.tsudev.com` → `tramon.tsumind.com` (tsumind-infra#15, phiên điều phối) đo lại 01/12/2026: `/`, `/huong-dan/?a=1` → 301
+  giữ đường + query; `/.well-known/security.txt` 200; `trafficmonitor.tsudev.com/tai-ve/` → 301 `tramon.tsumind.com/tai-ve/`. ĐẠT.
+
 ## Ghi chú phiên điều phối (01/12/2026, TMD1)
 
 - ĐÃ GẮN HỘ (6b): `tramon.tsumind.com` → Pages `tsudev-trafficmonitor` (CNAME proxied), ĐẠT P1-T40 (200). B9 làm được ngay. `trafficmonitor.tsudev.com` KHÔNG có tên mới - chỉ 301 về `tramon.tsumind.com` ở TM10.
