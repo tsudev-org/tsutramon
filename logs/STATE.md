@@ -33,7 +33,7 @@
 - [x] Token Cloudflare riêng của dự án `~/.config/tsumind/tsutramon-cloudflare.env` đã có (01/12/2026; `deploy-website.sh --kiem` ĐẠT, deploy BQ1 dùng token này).
 - [ ] **TK1** (phiếu `20261201-TK1`, từ phiên tsudev-game-kit-3a): chuyển token Cloudflare sang tầng 1 + deploy production qua CI - CHƯA làm, chờ ADR-0003 bộ quy ước ĐÃ CHẤP NHẬN.
 - 👤 Chủ dự án: cảnh báo Code scanning #13 `js/http-to-file-access` (trung bình) ở `website/scripts/ban-quyen-github.mjs` - ghi ảnh đại diện tải về là chủ đích (tên tệp từ id số, ≤ 200 KB, chỉ PNG/JPEG, chỉ chạy lúc chụp số liệu; giải thích trong PR #119). Agent KHÔNG dismiss: chủ dự án chọn dismiss "won't fix" hoặc yêu cầu đổi cách.
-- [ ] PR Dependabot #116 (website: astro 7.4.13, knip 6.48.0, marked 18.3.0, wrangler 4.167.0; 17/17 xanh, BEHIND - base cũ): đã bình luận `@dependabot rebase` 01/12; bot rebase xong + CLEAN ⇒ merge (chủ dự án ủy quyền 01/12/2026). #107-#111 Dependabot tự đóng (thay bằng #117 + #116).
+- [x] PR Dependabot #116 (website: astro 7.4.13, knip 6.48.0, marked 18.3.0, wrangler 4.167.0): merge 01/12/2026 sau `@dependabot rebase`, 17/17 xanh + CLEAN (chủ dự án ủy quyền); website deploy lại, 0 lỗi check-dist.
 
 ## Đang thực hiện
 
