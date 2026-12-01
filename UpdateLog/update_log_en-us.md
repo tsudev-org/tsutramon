@@ -5,7 +5,7 @@
 Changes in each Tsu Tramon release by tsudev, newest first. One-line summary per release: [CHANGELOG.md](../CHANGELOG.md).
 Releases 26.11.1201-1202 were called **tsudev-trafficmonitor** and earlier ones **TrafficMonitor-VN**; their entries below are kept as released.
 
-## Next release (unreleased)
+## 26.12.0101 (01/12/2026)
 
 ### New name: TsuTramon, part of TsuMIND
 * The name is now written **TsuTramon**, part of the **TsuMIND** ecosystem (formerly TsuDEV): the logo, program icon, tray icon, About picture and Logo skin use the TsuMIND emblem. Tray icons still meet the 3:1 minimum contrast on light and dark taskbars.
