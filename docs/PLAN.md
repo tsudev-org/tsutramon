@@ -40,6 +40,14 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
       → `[tsumind_account]` (đọc cũ nếu mới trống), tệp đệm `tsudev_entitlement.jws`/`tsudev_jwks.json`, mục Credential
       Manager `tsudev/tsutramon/refresh_token` (phiên cũ của issuer cũ thì đăng nhập lại); sửa test Pro*; bỏ mục 4, 7 của
       `allowlist-legacy.txt`; PRIVACY*.md.
+      Trả lời phiên tsudev (02/12/2026): issuer mới bật ở **TM5b của repo tsudev** (chưa có ngày, sẽ nhắn khi bật; backend
+      đã chạy 2 provider theo host, Worker frontend còn ghim `tsudev.com`). Issuer cũ giữ song song, không hạn tắt trong TM5
+      (`tsudev.com/oidc/*`, `/api/*` miễn 301); chung kho grant + chung JWKS ES256; token opaque không gắn `iss` ⇒ refresh
+      token cũ vẫn dùng được theo mã (chưa đo production, TM5b đo) - khuyến nghị refresh ở token endpoint của issuer đã cấp.
+      Sau TM5b: lấy `jwks_uri` từ discovery `tsumind.com/oidc` (dạng `https://tsumind.com/oidc/jwks`, khoá trùng), entitlements
+      `https://tsumind.com/api/me/entitlements` (JWS `iss`/DPoP `htu` theo host gọi). Scope `tsudev.entitlements` giữ tới TM11
+      (song song `tsumind.entitlements`) ⇒ app mới nên xin `tsumind.entitlements`. Gợi ý TM5: phiên cũ (issuer
+      `tsudev.com`) refresh ở `tsudev.com/oidc/token` thay vì bắt đăng nhập lại.
 - [x] **Đo lại bằng chứng `/security/` trên host mới** (01/12/2026): `tramon.tsumind.com` SSL Labs A+ 4/4 địa chỉ,
       Observatory A+ 140 (12/12); `trust.json` trỏ host mới, bỏ `^docs/security/trust.json:` khỏi allowlist.
 - [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (PR winget-pkgs mới khi #477193 `tsudev.TrafficMonitor` đã gộp; giữ ID
