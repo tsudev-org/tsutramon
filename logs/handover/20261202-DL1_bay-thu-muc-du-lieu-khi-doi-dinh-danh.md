@@ -1,6 +1,6 @@
 # Phiếu DL1 - Bẫy thư mục dữ liệu khi đổi định danh app (tsutramon)
 
-- **Từ**: phiên điều phối tsumind-standards, 02/12/2026 (phát hiện gốc: qulythuchi PR #100/#111) - **Trạng thái**: XONG 02/12/2026 (phiên tsutramon-41) - phần TM5 còn ràng buộc ở `docs/PLAN.md`
+- **Từ**: phiên điều phối tsumind-standards, 02/12/2026 (phát hiện gốc: qulythuchi PR #100/#111) - **Trạng thái**: ĐÓNG 02/12/2026 (phiên tsutramon-41, PR #134; điều phối đã nhận) - phần TM5 còn ràng buộc ở `docs/PLAN.md`
 - **Chuẩn**: `.standards/docs/TSUMIND_MIGRATION.md` mục 0.5.1 (bộ quy ước v10.11.0; đồng bộ `.standards/` trước)
 
 ## 1. Vấn đề
