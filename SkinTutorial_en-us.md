@@ -1,8 +1,8 @@
 **[Tiếng Việt](./HuongDanTaoSkin.md) | English** · [Home](./README_en-us.md) · [Skin gallery](./SkinGallery_en-us.md)
 
-# Skin making-up tutorial for Tsu Tramon
+# Skin making-up tutorial for TsuTramon
 
-A skin defines the background image, font, text colours and item positions of Tsu Tramon's **main window** (the floating window). The taskbar window does not use skins.
+A skin defines the background image, font, text colours and item positions of TsuTramon's **main window** (the floating window). The taskbar window does not use skins.
 
 > This guide is written from the skin loader source code (`tsutramon/SkinFile.cpp`).
 
@@ -13,7 +13,7 @@ Each skin is a subfolder of the `skins` folder (next to `TsuTramon.exe`). **The 
 ```
 TsuTramon.exe
 skins\
-  0_tsudev_Cu\
+  0_tsumind_Cu\
     background.png      ← background when "Show More Info" is OFF (small window)
     background_l.png    ← background when "Show More Info" is ON (large window)
     skin.xml            ← skin configuration file (recommended)
@@ -120,10 +120,10 @@ Defines how the preview in the **Change Skin** dialog is composed: `width`/`heig
 
 ## 3. Quick workflow
 
-1. Copy an existing skin (for example `skins\0_tsudev_Cu`) into a new folder.
+1. Copy an existing skin (for example `skins\0_tsumind_Cu`) into a new folder.
 2. Replace `background.png` and `background_l.png` with your images (keep their size, or update `width`/`height` in `skin.xml` to match).
 3. Edit `skin.xml`: author, font, colours, item positions.
-4. Open Tsu Tramon → right-click menu → **Other Functions** → **Change Skin...**, select the new skin to preview and apply it. After each edit, switch to another skin and back to reload it.
+4. Open TsuTramon → right-click menu → **Other Functions** → **Change Skin...**, select the new skin to preview and apply it. After each edit, switch to another skin and back to reload it.
 
 ## 4. Safety notes
 

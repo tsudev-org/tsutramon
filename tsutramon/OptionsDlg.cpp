@@ -73,7 +73,7 @@ BOOL COptionsDlg::OnInitDialog()
     m_tab.AddWindow(&m_tab1_dlg, CCommon::LoadText(IDS_MAIN_WINDOW_SETTINGS));
     m_tab.AddWindow(&m_tab2_dlg, CCommon::LoadText(IDS_TASKBAR_WINDOW_SETTINGS));
     m_tab.AddWindow(&m_tab3_dlg, CCommon::LoadText(IDS_GENERAL_SETTINGS));
-    m_tab.AddWindow(&m_tab4_dlg, CCommon::LoadText(IDS_TSUDEV_ACCOUNT));
+    m_tab.AddWindow(&m_tab4_dlg, CCommon::LoadText(IDS_TSUMIND_ACCOUNT));
 
     //Thêm biểu tượng cho từng thẻ
     CImageList ImageList;

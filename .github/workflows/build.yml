@@ -99,7 +99,7 @@ jobs:
           EdgeDockTests.exe || exit /b 1
           cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\EdgeDockTests.cpp /Fe:EdgeDockTestsAsan.exe || exit /b 1
           EdgeDockTestsAsan.exe
-      - name: Kiểm thử di trú tên sản phẩm Tsu Tramon (LegacyNames.h) - thường và ASan
+      - name: Kiểm thử di trú tên sản phẩm TsuTramon (LegacyNames.h) - thường và ASan
         shell: cmd
         run: |
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
@@ -108,7 +108,7 @@ jobs:
           LegacyNamesTests.exe || exit /b 1
           cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\LegacyNamesTests.cpp /Fe:LegacyNamesTestsAsan.exe || exit /b 1
           LegacyNamesTestsAsan.exe
-      - name: Kiểm thử nhắc gia hạn TsuDEV Pro (ProRenewal.h, PRODUCT_POLICY 7.6) - thường và ASan
+      - name: Kiểm thử nhắc gia hạn TsuMIND Pro (ProRenewal.h, PRODUCT_POLICY 7.6) - thường và ASan
         shell: cmd
         run: |
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
@@ -117,7 +117,7 @@ jobs:
           ProRenewalTests.exe || exit /b 1
           cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\ProRenewalTests.cpp /Fe:ProRenewalTestsAsan.exe || exit /b 1
           ProRenewalTestsAsan.exe
-      - name: Kiểm thử đăng nhập tsudev + JWS quyền lợi Pro (ProAuth.h, P9) - thường và ASan, ES256 thật bằng BCrypt
+      - name: Kiểm thử đăng nhập TsuMIND + JWS quyền lợi Pro (ProAuth.h, P9) - thường và ASan, ES256 thật bằng BCrypt
         shell: cmd
         run: |
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
@@ -135,7 +135,7 @@ jobs:
           ProNetTests.exe || exit /b 1
           cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\ProNetTests.cpp /Fe:ProNetTestsAsan.exe || exit /b 1
           ProNetTestsAsan.exe
-      - name: Kiểm thử luồng tài khoản tsudev (ProAccount.cpp - máy chủ giả, loopback thật; không gọi mạng ngoài) - thường và ASan
+      - name: Kiểm thử luồng tài khoản TsuMIND (ProAccount.cpp - máy chủ giả, loopback thật; không gọi mạng ngoài) - thường và ASan
         shell: cmd
         run: |
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i

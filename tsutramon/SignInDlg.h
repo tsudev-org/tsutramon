@@ -3,11 +3,11 @@
 #include "LinkStatic.h"
 #include "ProAccount.h"
 
-// Màn đăng nhập tài khoản tsudev và màn TsuDEV Pro/Ủng hộ theo khung chung AUTH_AND_ACCOUNT 13.2 (P9, QR1):
+// Màn đăng nhập tài khoản TsuMIND và màn TsuMIND Pro/Ủng hộ theo khung chung AUTH_AND_ACCOUNT 13.2 (P9, QR1):
 // logo 48 px, lời chào, một câu giá trị, các lối vào xếp dọc; ô đồng ý Điều khoản KHÔNG tích sẵn (13.4);
 // "Thêm tuỳ chọn đăng nhập" (khoá truy cập, mã QR - cả hai do trang tsudev.com làm, CROSS_DEVICE_LOGIN mục 2);
 // "Dùng ngay, không cần tài khoản" (chế độ khách, mục 14). Mọi lối vào mở trình duyệt hệ thống (mục 4):
-// mật khẩu, khoá truy cập và mã QR chỉ có ở trang tsudev.com, không bao giờ trong Tsu Tramon.
+// mật khẩu, khoá truy cập và mã QR chỉ có ở trang tsudev.com, không bao giờ trong TsuTramon.
 // Bố cục tính lúc chạy (xếp dọc các điều khiển đang hiện), nên hai màn dùng chung một mẫu hộp thoại.
 
 class CSignInDlg : public CBaseDialog
@@ -24,7 +24,7 @@ public:
     enum { IDD = IDD_SIGN_IN_DIALOG };
 #endif
 
-    // Dòng trạng thái TsuDEV Pro từ JWS đã kiểm chữ ký và còn hạn (PRODUCT_POLICY 7.4); dùng chung với thẻ Tài khoản
+    // Dòng trạng thái TsuMIND Pro từ JWS đã kiểm chữ ký và còn hạn (PRODUCT_POLICY 7.4); dùng chung với thẻ Tài khoản
     static CString ProStatusText(const CProAccount::Status& s, int64_t now);
 
 protected:

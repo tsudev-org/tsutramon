@@ -1,4 +1,4 @@
-/* Font tiêu đề của bản sắc trafficmonitor (tsudev-standards v5.0.0, DESIGN_SYSTEM mục 1.2: `fontDisplay` = JetBrains Mono).
+/* Font tiêu đề của bản sắc trafficmonitor (tsumind-standards v5.0.0, DESIGN_SYSTEM mục 1.2: `fontDisplay` = JetBrains Mono).
    Tự host woff2 từ @fontsource/jetbrains-mono 5.3.0 (SIL OFL 1.1, xem /fonts/OFL-JetBrainsMono.txt), MỘT độ đậm 600.
    Chữ số 0 của JetBrains Mono có chấm ở giữa; chủ dự án yêu cầu số 0 TRƠN (16/11/2026) nên riêng U+0030 lấy từ
    Chivo Mono 600 (cùng độ rộng 600/1000 em), `size-adjust` bù chiều cao chữ số (730/686). */

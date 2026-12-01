@@ -10,8 +10,8 @@
     "soft_lo": 6,
     "soft_hi": 60
   },
-  "mark_box": [367, 262, 887, 782],
-  "mark_small_box": [412, 322, 842, 752],
+  "mark_box": [276, 176, 765, 665],
+  "mark_small_box": [318, 232, 722, 636],
   "mark_radius": 0.22,
   "colors": {
     "_ghi_chu": "Màu nền đặc cho apple-touch/maskable/og-image: bg-base chế độ Tối (.standards/tokens/tokens.css). logo_accent lấy từ logo (xanh lơ); nút/hoạ tiết og-image lấy màu bản sắc từ .standards/tokens/products/trafficmonitor.json.",

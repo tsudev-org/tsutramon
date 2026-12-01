@@ -1,8 +1,8 @@
 **Tiếng Việt | [English](./SkinTutorial_en-us.md)** · [Trang chủ](./README.md) · [Kho giao diện](./KhoGiaoDien.md)
 
-# Hướng dẫn tạo skin (giao diện) cho Tsu Tramon
+# Hướng dẫn tạo skin (giao diện) cho TsuTramon
 
-Skin quyết định hình nền, phông chữ, màu chữ và vị trí các mục trên **cửa sổ nổi** (cửa sổ chính) của Tsu Tramon. Cửa sổ Taskbar không dùng skin.
+Skin quyết định hình nền, phông chữ, màu chữ và vị trí các mục trên **cửa sổ nổi** (cửa sổ chính) của TsuTramon. Cửa sổ Taskbar không dùng skin.
 
 > Tài liệu này được viết dựa trên mã nguồn đọc skin (`tsutramon/SkinFile.cpp`).
 
@@ -13,7 +13,7 @@ Mỗi skin là một thư mục con trong thư mục `skins` (nằm cạnh `TsuT
 ```
 TsuTramon.exe
 skins\
-  0_tsudev_Cu\
+  0_tsumind_Cu\
     background.png      ← nền khi "Hiện thêm thông số" TẮT (cửa sổ nhỏ)
     background_l.png    ← nền khi "Hiện thêm thông số" BẬT (cửa sổ lớn)
     skin.xml            ← tệp cấu hình skin (khuyến nghị)
@@ -120,10 +120,10 @@ Quy định cách ghép ảnh xem trước trong hộp thoại **Đổi giao di�
 
 ## 3. Quy trình tạo skin nhanh
 
-1. Sao chép một skin có sẵn (ví dụ `skins\0_tsudev_Cu`) thành thư mục mới.
+1. Sao chép một skin có sẵn (ví dụ `skins\0_tsumind_Cu`) thành thư mục mới.
 2. Thay `background.png` và `background_l.png` bằng ảnh của bạn (giữ nguyên kích thước hoặc sửa `width`/`height` trong `skin.xml` cho khớp).
 3. Sửa `skin.xml`: tác giả, phông chữ, màu, vị trí các mục.
-4. Mở Tsu Tramon → menu chuột phải → **Chức năng khác** → **Đổi giao diện...**, chọn skin mới để xem trước và áp dụng. Sau mỗi lần sửa, chọn sang skin khác rồi chọn lại để nạp lại.
+4. Mở TsuTramon → menu chuột phải → **Chức năng khác** → **Đổi giao diện...**, chọn skin mới để xem trước và áp dụng. Sau mỗi lần sửa, chọn sang skin khác rồi chọn lại để nạp lại.
 
 ## 4. Lưu ý an toàn
 

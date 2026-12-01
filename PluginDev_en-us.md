@@ -1,6 +1,6 @@
 **[Tiếng Việt](./PhatTrienPlugin.md) | English** · [Home](./README_en-us.md) · [Plugins](./Plugin_en-us.md)
 
-# Plugin development for Tsu Tramon
+# Plugin development for TsuTramon
 
 This page opens from the **Plug-in development guide** link in the **Plug-in Manage** dialog (when the interface language is not Vietnamese).
 
@@ -117,14 +117,14 @@ extern "C" __declspec(dllexport) ITMPlugin* TMPluginGetInstance() { return &g_pl
 ## 4. Testing
 
 1. Copy the DLL into the `plugins` folder next to `TsuTramon.exe` (for a build from source: `Bin\<architecture>\<configuration>\plugins`).
-2. Open Tsu Tramon → **Plug-in Manage** to check the load status, details and version.
+2. Open TsuTramon → **Plug-in Manage** to check the load status, details and version.
 3. Turn on the new item in **Show More Info** (main window) or **Display settings...** (taskbar window).
 
 ## 5. Notes
 
-* **Threads:** `DataRequired` and `OnMonitorInfo` are called on Tsu Tramon's **monitoring thread**; `GetItemValueText`, `DrawItem`/`DrawItemEx`, dialogs and menu commands are called on the **UI thread**. Data written by the first group and read by the second must be protected (a lock, or write to a copy and swap it under a lock).
+* **Threads:** `DataRequired` and `OnMonitorInfo` are called on TsuTramon's **monitoring thread**; `GetItemValueText`, `DrawItem`/`DrawItemEx`, dialogs and menu commands are called on the **UI thread**. Data written by the first group and read by the second must be protected (a lock, or write to a copy and swap it under a lock).
 * **Performance:** `DataRequired` blocks the program's monitoring loop (network speed, CPU and RAM only update after it returns). Do slow work (network, disk) on your plugin's own thread and only copy the result in `DataRequired`.
 * **Language:** use `ITsuTramon::GetLanguageId()` or `GetStringRes()` to follow the language the user selected.
 * **DPI:** scale sizes by `GetDPI()/96` when drawing yourself.
-* **Safety:** a plugin runs with the same privileges as Tsu Tramon. Do not download and run code from the network, and do not write outside the configuration folder (`GetPluginConfigDir()`) unless needed.
+* **Safety:** a plugin runs with the same privileges as TsuTramon. Do not download and run code from the network, and do not write outside the configuration folder (`GetPluginConfigDir()`) unless needed.
 * The plugin interface change history (versions 1-8) is at the end of [`include/PluginInterface.h`](./include/PluginInterface.h).

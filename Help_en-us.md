@@ -1,8 +1,8 @@
 **[Tiếng Việt](./Help.md) | English**
 
-# Tsu Tramon - Frequently Asked Questions (FAQ)
+# TsuTramon - Frequently Asked Questions (FAQ)
 
-Common questions about using Tsu Tramon. Features and basic usage are described in the [README](./README_en-us.md).
+Common questions about using TsuTramon. Features and basic usage are described in the [README](./README_en-us.md).
 
 > Menu and button names on this page are the labels of the English UI (`language/English.ini`). If you use Vietnamese, see the [Vietnamese version](./Help.md).
 
@@ -16,7 +16,7 @@ If Widgets is not shown on the taskbar, this option is greyed out.
 
 ### On Windows 11, "Taskbar window appears to the left of the taskbar" is greyed out
 
-On Windows 11 this option is only available when the taskbar is **centered**. When the taskbar is left-aligned, there is no free space on the left for Tsu Tramon.
+On Windows 11 this option is only available when the taskbar is **centered**. When the taskbar is left-aligned, there is no free space on the left for TsuTramon.
 
 ### On Windows 11, the taskbar window overlaps the taskbar icons when the taskbar is full
 
@@ -48,12 +48,12 @@ Go to **Options...** → **Taskbar Window Settings** tab, check **Specify colors
 
 There are two auto-run methods, chosen in **General Settings** → **Auto-run mode**:
 
-* **Registry**: creates a `Tsu Tramon` value under `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`. No administrator rights needed, but it does not work if the program is set to always **run as administrator**.
+* **Registry**: creates a `TsuTramon` value under `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`. No administrator rights needed, but it does not work if the program is set to always **run as administrator**.
 * **Task Scheduler (requires admin)**: creates a task in Task Scheduler (open it via `Control Panel\System and Security\Administrative Tools`). The edition with temperature monitoring needs this method because the hardware library requires elevated rights.
 
 The most common cause is that you **moved the program folder** after turning on auto run. To fix it: open **General Settings**, uncheck **Auto run when Windows starts**, click **OK**, then open it again and check it again; or click **Reset autorun**.
 
-Some antivirus/security software can block auto run - allow Tsu Tramon in that software.
+Some antivirus/security software can block auto run - allow TsuTramon in that software.
 
 When you switch between the two methods, the program removes the auto-run entry of the old method.
 
@@ -61,8 +61,8 @@ When you switch between the two methods, the program removes the auto-run entry 
 
 The program cannot write to its own folder. To fix it:
 
-1. Move the program to a writable folder (for example `D:\Tools\Tsu Tramon`); do **not** put it under `C:\Program Files` unless it runs as administrator; or
-2. Go to **General Settings** → **Configuration and data files** → choose **Save to Appdata directory**. Settings are then saved in `C:\Users\<user name>\AppData\Roaming\Tsu Tramon`.
+1. Move the program to a writable folder (for example `D:\Tools\TsuTramon`); do **not** put it under `C:\Program Files` unless it runs as administrator; or
+2. Go to **General Settings** → **Configuration and data files** → choose **Save to Appdata directory**. Settings are then saved in `C:\Users\<user name>\AppData\Roaming\TsuTramon`.
 
 If the error persists, create (or edit) `global_cfg.ini` next to `TsuTramon.exe` with:
 
@@ -77,7 +77,7 @@ When the program folder is not writable, settings are saved to AppData automatic
 
 ### Settings are lost after restarting the computer
 
-If you never saw "Unable to save settings", settings are being saved normally. The usual cause is **several copies of Tsu Tramon** on the computer, each saving settings next to its own exe. For example, you changed settings in `D:\software\tsutramon\TsuTramon.exe`, but at startup `D:\software1\tsutramon\TsuTramon.exe` runs.
+If you never saw "Unable to save settings", settings are being saved normally. The usual cause is **several copies of TsuTramon** on the computer, each saving settings next to its own exe. For example, you changed settings in `D:\software\tsutramon\TsuTramon.exe`, but at startup `D:\software1\tsutramon\TsuTramon.exe` runs.
 
 To fix it:
 
@@ -100,7 +100,7 @@ Grab the floating window, drag it **against a screen edge** (left, right, top or
 
 ### How do I turn off "Mouse Penetrate"?
 
-Right-click the Tsu Tramon icon in the **notification area** (right side of the taskbar) and uncheck **Mouse Penetrate**.
+Right-click the TsuTramon icon in the **notification area** (right side of the taskbar) and uncheck **Mouse Penetrate**.
 
 While it is on, the floating window ignores all mouse input; the notification area icon's right-click menu is the same as the floating window's. So that you never lose the menu, the notification area icon is **shown automatically** when:
 
@@ -132,7 +132,7 @@ In the full edition it is **off by default** because it can cause problems on so
 It relies on the open-source library [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor). If temperatures are missing or wrong, try running LibreHardwareMonitor itself:
 
 * If LibreHardwareMonitor cannot show them either → the problem is in the library/hardware; report it to the LibreHardwareMonitor project.
-* If the latest LibreHardwareMonitor shows them correctly → you can replace `LibreHardwareMonitorLib.dll` in the Tsu Tramon folder with the newer file. **Only download it from LibreHardwareMonitor's official page** and check its signature/hash before replacing.
+* If the latest LibreHardwareMonitor shows them correctly → you can replace `LibreHardwareMonitorLib.dll` in the TsuTramon folder with the newer file. **Only download it from LibreHardwareMonitor's official page** and check its signature/hash before replacing.
 
 > **Warning:** hardware monitoring (temperature, GPU usage) can increase CPU/RAM usage; some users have seen crashes or system hangs with it turned on. Only turn it on if you accept these risks.
 
@@ -141,40 +141,40 @@ It relies on the open-source library [LibreHardwareMonitor](https://github.com/L
 Install the latest Microsoft Visual C++ Redistributable from Microsoft:
 [Latest supported Visual C++ Redistributable downloads | Microsoft Learn](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)
 
-### Do I need a tsudev account? Does the app send my data anywhere?
+### Do I need a TsuMIND account? Does the app send my data anywhere?
 
-**No account is needed.** Tsu Tramon runs with every feature without an account. A tsudev account is only used for TsuDEV Pro (an optional paid plan of the tsudev ecosystem). While you are **not signed in**, the app sends none of your data over the network: settings and traffic history stay on your computer.
+**No account is needed.** TsuTramon runs with every feature without an account. A TsuMIND account is only used for TsuMIND Pro (an optional paid plan of the TsuMIND ecosystem). While you are **not signed in**, the app sends none of your data over the network: settings and traffic history stay on your computer.
 
 The full list of the app's network connections, when they open and what they send: [Privacy](./PRIVACY_en-us.md).
 
-### Signing in to a tsudev account
+### Signing in to a TsuMIND account
 
-1. Open **Options** → the **tsudev account** tab → click **Sign in to your tsudev account to check and renew TsuDEV Pro...**.
-2. Pick a sign-in option: **Google**, **GitHub**, **tsudev account (email)**, or under **More sign-in options**: a **passkey** or a **QR code** (scan it with a phone signed in to a tsudev account). The first time, tick the box accepting the Terms of Service and the Privacy Policy.
-3. Your default browser opens tsudev.com; sign in and click **Allow**. You have 3 minutes to finish.
-4. Back in Tsu Tramon the tab shows that you are signed in, together with your TsuDEV Pro status.
+1. Open **Options** → the **TsuMIND account** tab → click **Sign in to your TsuMIND account to check and renew TsuMIND Pro...**.
+2. Pick a sign-in option: **Google**, **GitHub**, **TsuMIND account (email)**, or under **More sign-in options**: a **passkey** or a **QR code** (scan it with a phone signed in to a TsuMIND account). The first time, tick the box accepting the Terms of Service and the Privacy Policy.
+3. Your default browser opens tsumind.com; sign in and click **Allow**. You have 3 minutes to finish.
+4. Back in TsuTramon the tab shows that you are signed in, together with your TsuMIND Pro status.
 
-The **TsuDEV Pro...** button on the same tab opens the TsuDEV Pro screen: see your status, buy or renew on tsudev.com, or support tsudev (no account needed).
+The **TsuMIND Pro...** button on the same tab opens the TsuMIND Pro screen: see your status, buy or renew on tsumind.com, or support TsuMIND (no account needed).
 
-Your password is only typed on tsudev.com, **never** into Tsu Tramon. The session is kept in Windows Credential Manager; the Pro status is digitally signed, so the app still knows it while offline.
+Your password is only typed on tsumind.com, **never** into TsuTramon. The session is kept in Windows Credential Manager; the Pro status is digitally signed, so the app still knows it while offline.
 
-**Sign out and clear local data** revokes the session on tsudev.com, then deletes the session, the saved Pro status and the installation ID from your computer. Settings and traffic history are not affected.
+**Sign out and clear local data** revokes the session on tsumind.com, then deletes the session, the saved Pro status and the installation ID from your computer. Settings and traffic history are not affected.
 
 ### What is full offline mode?
 
-A switch in **Options** → **tsudev account**. When it is on, Tsu Tramon **makes no connections on its own**: no update check, no public IP lookup (the Connection Details dialog shows it as blocked), no TsuDEV Pro sign-in or refresh. All monitoring keeps working. Links you click still open your browser; third-party plugins manage their own connections.
+A switch in **Options** → **TsuMIND account**. When it is on, TsuTramon **makes no connections on its own**: no update check, no public IP lookup (the Connection Details dialog shows it as blocked), no TsuMIND Pro sign-in or refresh. All monitoring keeps working. Links you click still open your browser; third-party plugins manage their own connections.
 
-With this mode on, **check for new releases yourself** on the [download page](https://tramon.tsudev.com/tai-ve/) so you do not miss security fixes.
+With this mode on, **check for new releases yourself** on the [download page](https://tramon.tsumind.com/tai-ve/) so you do not miss security fixes.
 
 ### Plugins
 
 How to install plugins and troubleshoot them: [Plugins](./Plugin_en-us.md); writing your own: [Plugin development](./PluginDev_en-us.md).
 
-> **Security note:** a plugin is a DLL that runs **with the same rights as Tsu Tramon**. Only install plugins from sources you trust; plugins of unknown origin may contain malware.
+> **Security note:** a plugin is a DLL that runs **with the same rights as TsuTramon**. Only install plugins from sources you trust; plugins of unknown origin may contain malware.
 
 ### How do I check that a download is genuine?
 
-Download only from [tramon.tsudev.com](https://tramon.tsudev.com/tai-ve/) or the repository's [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Compare the zip's SHA-256 with `SHA256SUMS.txt` (PowerShell: `Get-FileHash <file>.zip`); when updating from within the app (26.11.0905 and later), the app downloads the package itself and only saves it to your Downloads folder if its SHA-256 matches the signed version information; if it reports a SHA-256 mismatch, do not fetch the package another way - report it on GitHub Issues. Full steps, including build attestation: [SECURITY.md](./SECURITY.md).
+Download only from [tramon.tsumind.com](https://tramon.tsumind.com/tai-ve/) or the repository's [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Compare the zip's SHA-256 with `SHA256SUMS.txt` (PowerShell: `Get-FileHash <file>.zip`); when updating from within the app (26.11.0905 and later), the app downloads the package itself and only saves it to your Downloads folder if its SHA-256 matches the signed version information; if it reports a SHA-256 mismatch, do not fetch the package another way - report it on GitHub Issues. Full steps, including build attestation: [SECURITY.md](./SECURITY.md).
 
 ### The program crashes
 
@@ -184,6 +184,6 @@ Download only from [tramon.tsudev.com](https://tramon.tsudev.com/tai-ve/) or the
 
 ### Feedback and bug reports
 
-Please use [Tsu Tramon's GitHub Issues](https://github.com/tsumind-org/tsutramon/issues). Describe the problem, error messages and what you have tried, with screenshots and your configuration file (**General Settings** → **Open configuration file directory**) if possible. Do **not** attach sensitive information.
+Please use [TsuTramon's GitHub Issues](https://github.com/tsumind-org/tsutramon/issues). Describe the problem, error messages and what you have tried, with screenshots and your configuration file (**General Settings** → **Open configuration file directory**) if possible. Do **not** attach sensitive information.
 
 Report security vulnerabilities privately as described in [SECURITY.md](./SECURITY.md), not publicly.

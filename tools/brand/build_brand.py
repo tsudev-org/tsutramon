@@ -43,7 +43,7 @@ RES = ROOT / "tsutramon/res"
 WEB = ROOT / "website/public"
 ICO_SIZES = [16, 20, 24, 28, 32, 40, 48, 64, 128, 256]
 FAVICON_SIZES = [16, 24, 32, 48, 64, 128, 256]
-SMALL_MAX = 40          # cỡ <= 40 px dùng dấu hiệu thu gọn (chữ "tsudev" của logo không đọc được ở cỡ nhỏ)
+SMALL_MAX = 40          # cỡ <= 40 px dùng dấu hiệu thu gọn (chữ "TSUMIND" của logo không đọc được ở cỡ nhỏ)
 TINY_MAX = 20           # cỡ <= 20 px dùng ô cắt chặt hơn (mắt to hơn)
 NOTIFY_SIZES = [16, 20, 24, 28, 32, 48, 64]   # icon khay: Windows nạp cỡ 16 x DPI (100%-400%)
 
@@ -257,19 +257,19 @@ def make_about(out: Out, logo: Image.Image, c: dict) -> None:
     im.paste(m, (x0, (h - mh) // 2), m)
     d = ImageDraw.Draw(im)
     tx = x0 + mh + 16
-    d.text((tx, 42), "Tsu Tramon", font=font("Bold", 27), fill=hex_rgb(c["about_text"]), anchor="ls")
+    d.text((tx, 42), "TsuTramon", font=font("Bold", 27), fill=hex_rgb(c["about_text"]), anchor="ls")
     small = font("Regular", 15)
     by = "một sản phẩm của hệ sinh thái "
     d.text((tx, 70), by, font=small, fill=hex_rgb(c["about_text"]), anchor="ls")
     bx = tx + d.textlength(by, font=small)
     b = font("Bold", 15)
-    d.text((bx, 70), "tsu", font=b, fill=hex_rgb(c["about_text"]), anchor="ls")
-    d.text((bx + d.textlength("tsu", font=b), 70), "dev", font=b, fill=hex_rgb(c["about_accent"]), anchor="ls")
+    d.text((bx, 70), "Tsu", font=b, fill=hex_rgb(c["about_text"]), anchor="ls")
+    d.text((bx + d.textlength("Tsu", font=b), 70), "MIND", font=b, fill=hex_rgb(c["about_accent"]), anchor="ls")
     out.image(RES / "about_background_hd.bmp", im)
 
 
 def product_colors() -> dict:
-    """Màu bản sắc chế độ Tối của sản phẩm (tsudev-standards v5.0.0) - nguồn duy nhất, không chép mã màu."""
+    """Màu bản sắc chế độ Tối của sản phẩm (bộ quy ước v5.0.0) - nguồn duy nhất, không chép mã màu."""
     p = ROOT / ".standards" / "tokens" / "products" / "trafficmonitor.json"
     return json.loads(p.read_text(encoding="utf-8"))["colors"]["dark"]
 
@@ -313,17 +313,17 @@ def make_og(out: Out, logo: Image.Image, c: dict) -> None:
     og.alpha_composite(downscale(logo, ls), (80, (H - ls) // 2))
     d = ImageDraw.Draw(og)
     x = 560
-    d.text((x, 205), "Tsu Tramon", font=font("Bold", 50), fill=hex_rgb(c["text"]), anchor="ls")
+    d.text((x, 205), "TsuTramon", font=font("Bold", 50), fill=hex_rgb(c["text"]), anchor="ls")
     reg = font("Regular", 28)
     d.text((x, 262), "Theo dõi tốc độ mạng, CPU, RAM", font=reg, fill=hex_rgb(c["text2"]), anchor="ls")
     d.text((x, 302), "trên thanh tác vụ Windows - tiếng Việt,", font=reg, fill=hex_rgb(c["text2"]), anchor="ls")
     d.text((x, 342), "gia cố bảo mật, miễn phí.", font=reg, fill=hex_rgb(c["text2"]), anchor="ls")
-    url = "tramon.tsudev.com"
+    url = "tramon.tsumind.com"
     uf = font("SemiBold", 24)
     pw = round(d.textlength(url, font=uf)) + 56
     d.rounded_rectangle((x, 392, x + pw, 452), radius=30, fill=hex_rgb(pc["primary"]))
     d.text((x + pw / 2, 422), url, font=uf, fill=hex_rgb(pc["on-primary"]), anchor="mm")
-    d.text((W - 64, H - 56), "tsudev.com", font=font("SemiBold", 24), fill=hex_rgb(c["text2"]), anchor="rs")
+    d.text((W - 64, H - 56), "tsumind.com", font=font("SemiBold", 24), fill=hex_rgb(c["text2"]), anchor="rs")
     out.image(WEB / "og-image.png", og.convert("RGB"))
 
 

@@ -1,0 +1,54 @@
+# allowlist-legacy.txt - dòng được giữ tên cũ "tsudev" (phiếu TM7, .standards/docs/NAMING_CONVENTION.md mục 13).
+# Mẫu GNU grep BRE khớp "<tệp>:<số dòng>:". Dòng lẻ trong mã dùng comment TMNC-EXCEPTION tại chỗ.
+# 1. Lịch sử giữ nguyên văn
+^logs/
+^CHANGELOG.md:
+^UpdateLog/
+^docs/adr/
+^docs/store/antivirus.md:
+^\.handoff/
+# 2. Tên thế hệ cũ để di trú/chặn song song (ADR-0001 mục 3.4) và test của nó
+^tsutramon/LegacyNames.h:
+^tests/LegacyNamesTests.cpp:
+# 3. Kênh cập nhật của bản ĐÃ CÀI (tiền tố tải tsudev-tsudev/tsudev-trafficmonitor tin cậy mãi mãi, ADR-0001 mục 3.1)
+^tests/UpdateSecurityTests.cpp:
+^tests/UpdateDownloadTests.cpp:
+^tests/fixtures/
+^version_utf8.info:
+# 4. Máy chủ đăng nhập OIDC vẫn là tsudev.com tới TM5 (issuer/scope/khoá Credential Manager do máy chủ quy định)
+^tests/ProNetTests.cpp:
+^tests/ProAuthTests.cpp:
+^tests/ProAccountTests.cpp:
+^tests/fuzz/
+# 5. Tệp đồng bộ từ bộ quy ước (đổi ở trung tâm)
+^scripts/sync-standards.sh:
+^scripts/check-standards.sh:
+# 6. Tên cũ BẤT KHẢ XÂM PHẠM / định danh chưa mở khoá - khớp theo NỘI DUNG dòng (mọi tệp)
+#    repo/tệp/thẻ tên cũ (tsudev-trafficmonitor), tài khoản cũ (tsudev-tsudev), org cũ trong danh tính ký bản đã phát hành,
+#    host cũ giữ tới TM11, email @tsudev.com (TM10), máy chủ OIDC + scope (TM5), kho gói pkg (chưa có tên mới),
+#    giao diện plugin bí danh ITsudevTrafficMonitor (API plugin v8, plugin bên thứ ba biên dịch theo tên này)
+[^:]*:[0-9]*:.*tsudev-trafficmonitor
+[^:]*:[0-9]*:.*tsudev-tsudev
+[^:]*:[0-9]*:.*tsudev-org/
+[^:]*:[0-9]*:.*trafficmonitor\.tsudev\.com
+[^:]*:[0-9]*:.*security@tsudev\.com
+[^:]*:[0-9]*:.*tsudev\.com/oidc
+[^:]*:[0-9]*:.*tsudev\.entitlements
+[^:]*:[0-9]*:.*pkg\.tsudev\.com
+[^:]*:[0-9]*:.*ITsudevTrafficMonitor
+# 7. Định danh cục bộ gắn với máy chủ đăng nhập - đổi cùng TM5 (issuer mới làm phiên cũ vô hiệu, đổi một lần):
+#    mục config.ini [tsudev_account], tệp đệm JWS/JWKS, mục Credential Manager; và câu mô tả máy chủ OIDC tsudev.com
+[^:]*:[0-9]*:.*tsudev_account
+[^:]*:[0-9]*:.*tsudev_entitlement
+[^:]*:[0-9]*:.*tsudev_jwks
+[^:]*:[0-9]*:.*tsudev/tsutramon/refresh_token
+^\(tsutramon/\(Pro\(Net\|Auth\|Account\)\|SignInDlg\)\.\(h\|cpp\)\|PRIVACY\(_en-us\)\?\.md\):[0-9]*:.*tsudev\.com
+^tsutramon/language/[^:]*:[0-9]*:IDS_\(ACCOUNT\|SIGNIN\|PRO\|OFFLINE\)[A-Z_]* = .*tsudev\.com
+# 8. Tên tệp ADR lịch sử, winget ID chờ B10 (TM7b), bằng chứng đo trên host cũ (đo lại trên host mới ở TM7b)
+[^:]*:[0-9]*:.*0002-tsudev-pro-ban-mien-phi-cuc-bo
+[^:]*:[0-9]*:.*tsudev\.TrafficMonitor
+^docs/security/trust.json:
+^tools/check_urls.py:
+# 9. Kế hoạch mô tả việc đổi tên; dữ liệu sinh lúc build từ catalog chính thức của kho gói (tên bucket do catalog quy định)
+^docs/PLAN.md:
+^website/src/data/cai-bang-lenh.json:

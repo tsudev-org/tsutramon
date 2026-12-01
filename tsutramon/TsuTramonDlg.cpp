@@ -8,7 +8,7 @@
 #include "afxdialogex.h"
 #include "Test.h"
 #include "PluginManagerDlg.h"
-#pragma comment(lib, "comctl32.lib")     //TaskDialogIndirect (hộp thoại nhắc gia hạn TsuDEV Pro)
+#pragma comment(lib, "comctl32.lib")     //TaskDialogIndirect (hộp thoại nhắc gia hạn TsuMIND Pro)
 #include "SetItemOrderDlg.h"
 #include "WindowsSettingHelper.h"
 #include "PluginInfoDlg.h"
@@ -1235,7 +1235,7 @@ BOOL CTsuTramonDlg::OnInitDialog()
 
     SetTimer(TASKBAR_TIMER, 100, NULL);
 
-    //Tài khoản tsudev (P9): nạp trạng thái cục bộ; luồng nền chỉ gọi mạng khi đã đăng nhập và không ngoại tuyến
+    //Tài khoản TsuMIND (P9): nạp trạng thái cục bộ; luồng nền chỉ gọi mạng khi đã đăng nhập và không ngoại tuyến
     theApp.m_pro_account.Init(theApp.m_config_dir, theApp.m_installation_id, theApp.m_general_data.offline_mode, m_hWnd, WM_PRO_ACCOUNT_CHANGED);
     m_pro_tracker = ProRenewal::Tracker(theApp.m_pro_notified_until);
     m_pro_tracker.OnStart(static_cast<int64_t>(_time64(nullptr)));
@@ -1877,7 +1877,7 @@ void CTsuTramonDlg::OnTimer(UINT_PTR nIDEvent)
             {
                 if (last_value < setting_data.tip_value && value >= setting_data.tip_value && (m_timer_cnt - notify_time > static_cast<unsigned int>(theApp.m_notify_interval)))
                 {
-                    ShowNotifyTip(CCommon::LoadText(_T("Tsu Tramon "), IDS_NOTIFY, _T("")), tip_str);
+                    ShowNotifyTip(CCommon::LoadText(_T("TsuTramon "), IDS_NOTIFY, _T("")), tip_str);
                     notify_time = m_timer_cnt;
                 }
                 last_value = value;
@@ -1930,7 +1930,7 @@ void CTsuTramonDlg::OnTimer(UINT_PTR nIDEvent)
             if (last_today_traffic < traffic_tip_value && today_traffic >= traffic_tip_value)
             {
                 CString info = CCommon::LoadText(IDS_TODAY_TRAFFIC_EXCEED, CCommon::DataSizeToString(today_traffic));
-                ShowNotifyTip(CCommon::LoadText(_T("Tsu Tramon "), IDS_NOTIFY, _T("")), info.GetString());
+                ShowNotifyTip(CCommon::LoadText(_T("TsuTramon "), IDS_NOTIFY, _T("")), info.GetString());
             }
             last_today_traffic = today_traffic;
         }
@@ -2341,7 +2341,7 @@ BOOL CTsuTramonDlg::OnCommand(WPARAM wParam, LPARAM lParam)
     if (uMsg == ID_CMD_TEST)
     {
         CTest::TestCommand();
-        //ShowNotifyTip(CCommon::LoadText(_T("Tsu Tramon "), IDS_NOTIFY, _T("")), _T("Thông báo thử nghiệm"));
+        //ShowNotifyTip(CCommon::LoadText(_T("TsuTramon "), IDS_NOTIFY, _T("")), _T("Thông báo thử nghiệm"));
 
     }
 #endif // DEBUG
@@ -2934,7 +2934,7 @@ BOOL CTsuTramonDlg::OnQueryEndSession()
 
     if (theApp.m_debug_log)
     {
-        CCommon::WriteLog(_T("Tiến trình Tsu Tramon đã bị kết thúc, thiết lập đã được lưu."), (theApp.m_config_dir + L".\\debug.log").c_str());
+        CCommon::WriteLog(_T("Tiến trình TsuTramon đã bị kết thúc, thiết lập đã được lưu."), (theApp.m_config_dir + L".\\debug.log").c_str());
     }
 
     return TRUE;

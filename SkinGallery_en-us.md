@@ -1,20 +1,20 @@
 **[Tiếng Việt](./KhoGiaoDien.md) | English** · [Home](./README_en-us.md) · [FAQ](./Help_en-us.md) · [Skin making-up tutorial](./SkinTutorial_en-us.md)
 
-# Skin gallery - Tsu Tramon
+# Skin gallery - TsuTramon
 
 This page opens from the **Download more skins** link in the **Change Skin** dialog (when the interface language is not Vietnamese).
 
 ## Skins included in every release
 
-Every Tsu Tramon release ships the skins below in the `skins` folder next to `TsuTramon.exe`. The images are the backgrounds used when **Show More Info** is on (`background_l`); text and numbers are drawn by the program at run time.
+Every TsuTramon release ships the skins below in the `skins` folder next to `TsuTramon.exe`. The images are the backgrounds used when **Show More Info** is on (`background_l`); text and numbers are drawn by the program at run time.
 
 | Folder name | Background | Notes |
 |---|---|---|
-| `0_tsudev_Cu` | ![](./Screenshots/skins/0_tsudev_Cu.png) | **Default skin** - tsudev owl, light background |
-| `tsudev_Logo` | ![](./Screenshots/skins/tsudev_Logo.png) | Tsu Tramon logo, black background |
-| `tsudev_VongMang` | ![](./Screenshots/skins/tsudev_VongMang.png) | tsudev logo, dark background |
-| `tsudev_DoThi_Sang` | ![](./Screenshots/skins/tsudev_DoThi_Sang.png) | Network graph, light background; also shows GPU and disk (`skin.xml`) |
-| `tsudev_DoThi_Toi` | ![](./Screenshots/skins/tsudev_DoThi_Toi.png) | Network graph, dark background; also shows GPU and disk (`skin.xml`) |
+| `0_tsumind_Cu` | ![](./Screenshots/skins/0_tsumind_Cu.png) | **Default skin** - TsuMIND owl, light background |
+| `tsumind_Logo` | ![](./Screenshots/skins/tsumind_Logo.png) | TsuTramon logo, black background |
+| `tsumind_VongMang` | ![](./Screenshots/skins/tsumind_VongMang.png) | TsuMIND logo, dark background |
+| `tsumind_DoThi_Sang` | ![](./Screenshots/skins/tsumind_DoThi_Sang.png) | Network graph, light background; also shows GPU and disk (`skin.xml`) |
+| `tsumind_DoThi_Toi` | ![](./Screenshots/skins/tsumind_DoThi_Toi.png) | Network graph, dark background; also shows GPU and disk (`skin.xml`) |
 | `GiaoDien03` | ![](./Screenshots/skins/GiaoDien03.png) | Dark background |
 | `GiaoDien05` | ![](./Screenshots/skins/GiaoDien05.png) | |
 | `GiaoDien06` | ![](./Screenshots/skins/GiaoDien06.png) | Dark background |
@@ -24,7 +24,7 @@ Every Tsu Tramon release ships the skins below in the `skins` folder next to `Ts
 | `GiaoDien10_Doc` | ![](./Screenshots/skins/GiaoDien10_Doc.png) | Vertical |
 | `GiaoDien11` | ![](./Screenshots/skins/GiaoDien11.png) | Coloured CPU/RAM tiles |
 
-`0_tsudev_Cu`, `tsudev_Logo`, `tsudev_VongMang`, `tsudev_DoThi_Sang` and `tsudev_DoThi_Toi` are designed by tsudev (source images and generator scripts in `tools/skin_assets/`: `make_skins.py`, `make_skins_dothi.py`). The `GiaoDien*` skins come from the original TrafficMonitor project (see [NOTICE.md](./NOTICE.md)). Since V1.90-vn, four skins featuring third-party cartoon characters (`0_MacDinh`, `MacDinh2`, `GiaoDien01`, `GiaoDien02`) are no longer included; computers using them switch to `0_tsudev_Cu` automatically.
+`0_tsumind_Cu`, `tsumind_Logo`, `tsumind_VongMang`, `tsumind_DoThi_Sang` and `tsumind_DoThi_Toi` are designed by TsuMIND (source images and generator scripts in `tools/skin_assets/`: `make_skins.py`, `make_skins_dothi.py`). The `GiaoDien*` skins come from the original TrafficMonitor project (see [NOTICE.md](./NOTICE.md)). Since V1.90-vn, four skins featuring third-party cartoon characters (`0_MacDinh`, `MacDinh2`, `GiaoDien01`, `GiaoDien02`) are no longer included; computers using them switch to `0_tsumind_Cu` automatically.
 
 ## Installing more skins
 

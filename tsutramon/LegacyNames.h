@@ -5,7 +5,9 @@
 // Thế hệ tên:
 //   1. TrafficMonitor-VN (trước 26.11.1201): Run "TrafficMonitor", %AppData%\TrafficMonitor, tác vụ \TrafficMonitor
 //   2. tsudev-trafficmonitor (26.11.1201 - 26.11.1202): Run/%AppData%/tác vụ "tsudev-trafficmonitor"
-//   3. Tsu Tramon (hiện tại): Run "TsuTramon", %AppData%\tsutramon, tác vụ \TsuTramon, exe TsuTramon.exe
+//   3. Tsu Tramon (26.11.2401 - 26.11.2502): như thế hệ 4, chỉ khác ProductName "Tsu Tramon" (kLegacyProductNames)
+//   4. TsuTramon (hiện tại, TM7 đổi tên TsuDEV -> TsuMIND): Run "TsuTramon", %AppData%\tsutramon, tác vụ \TsuTramon,
+//      exe TsuTramon.exe; skin "tsudev_*" đổi thành "tsumind_*" (kSkinRenames)
 // Thêm thế hệ mới: đẩy thế hệ hiện tại vào ĐẦU kLegacyGenerations (mới nhất trước), rồi sửa kCurrent.
 
 #include <cstddef>
@@ -28,7 +30,7 @@ namespace LegacyNames
     inline constexpr Generation kCurrent{
         L"TsuTramon", L"tsutramon", L"\\TsuTramon",
         L"TsuTramon-1419J3XLKL1w8OZc", L"TsuTramon-e8Ahk24HP6JC8hDy",
-        L"TsuTramon_r7XZaS4p", L"Tsu Tramon", L"TsuTramon.exe" };
+        L"TsuTramon_r7XZaS4p", L"TsuTramon", L"TsuTramon.exe" };
 
     // Mới nhất trước: khi nhiều thế hệ cùng có dữ liệu thì lấy dữ liệu của bản gần nhất.
     inline constexpr Generation kLegacyGenerations[] = {
@@ -40,6 +42,24 @@ namespace LegacyNames
           L"TrafficMonitor_r7XZaS4p", L"TrafficMonitor-VN", L"TrafficMonitor.exe" },
     };
     inline constexpr std::size_t kLegacyCount = sizeof(kLegacyGenerations) / sizeof(kLegacyGenerations[0]);
+
+    // ProductName cũ chỉ khác ProductName (các định danh khác trùng thế hệ hiện tại nên không thành một Generation).
+    inline constexpr const wchar_t* kLegacyProductNames[] = { L"Tsu Tramon" };
+
+    // Skin đi kèm đổi tên ở TM7 (tên thư mục là khoá cấu hình: [config] skin_selected, [skins] skin_name_*_mode,
+    // mục [skin_<tên>]). Bản mới đọc tên cũ rồi ghi tên mới; mục [skin_<tên cũ>] giữ lại tới TM11 để hạ cấp không mất cài đặt.
+    struct SkinRename
+    {
+        const wchar_t* old_name;
+        const wchar_t* new_name;
+    };
+    inline constexpr SkinRename kSkinRenames[] = {
+        { L"0_tsudev_Cu", L"0_tsumind_Cu" },
+        { L"tsudev_DoThi_Sang", L"tsumind_DoThi_Sang" },
+        { L"tsudev_DoThi_Toi", L"tsumind_DoThi_Toi" },
+        { L"tsudev_Logo", L"tsumind_Logo" },
+        { L"tsudev_VongMang", L"tsumind_VongMang" },
+    };
 
     // So sánh không phân biệt hoa thường (chỉ chữ ASCII, đủ cho đường dẫn so với chính nó và tên sản phẩm).
     inline bool EqualsNoCase(const std::wstring& a, const std::wstring& b)
@@ -96,7 +116,29 @@ namespace LegacyNames
             if (product == g.product_name)
                 return true;
         }
+        for (const wchar_t* name : kLegacyProductNames)
+        {
+            if (product == name)
+                return true;
+        }
         return false;
+    }
+
+    // Tên skin cũ (không phân biệt hoa/thường như đường dẫn Windows) -> tên mới; tên khác giữ nguyên.
+    inline std::wstring MigrateSkinName(const std::wstring& name)
+    {
+        for (const auto& r : kSkinRenames)
+        {
+            if (EqualsNoCase(name, r.old_name))
+                return r.new_name;
+        }
+        return name;
+    }
+
+    // Tên mục [skin_<tên>] có phải tên skin cũ đã đổi (giữ lại khi lưu, không xoá tới TM11).
+    inline bool IsRenamedSkin(const std::wstring& name)
+    {
+        return MigrateSkinName(name) != name;
     }
 
     // Mục tự khởi động (Run/tác vụ) mang tên của thế hệ cũ có phải của mình để chuyển sang tên mới không.

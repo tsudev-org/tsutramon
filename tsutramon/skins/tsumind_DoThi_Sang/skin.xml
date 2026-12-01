@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
 	<skin>
-		<text_color>16117222</text_color>
+		<text_color>3812124</text_color>
 		<specify_each_item_color>0</specify_each_item_color>
-		<skin_author>tsudev</skin_author>
+		<skin_author>TsuMIND</skin_author>
 		<font name="Segoe UI" size="9" style="0"/>
 		<display_text>
 			<up>↑: </up>

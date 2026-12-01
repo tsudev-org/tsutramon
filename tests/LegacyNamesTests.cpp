@@ -49,7 +49,7 @@ static void TestBangTen()
     CHECK(std::wstring(kCurrent.run_value) == L"TsuTramon");
     CHECK(std::wstring(kCurrent.appdata_dir) == L"tsutramon");
     CHECK(std::wstring(kCurrent.exe_name) == L"TsuTramon.exe");
-    CHECK(std::wstring(kCurrent.product_name) == L"Tsu Tramon");
+    CHECK(std::wstring(kCurrent.product_name) == L"TsuTramon");
     CHECK(std::wstring(kCurrent.task_folder) == L"\\TsuTramon");
     // Đủ hai thế hệ cũ, mới nhất trước.
     CHECK(kLegacyCount == 2);
@@ -100,7 +100,8 @@ static void TestTachDuongDan()
 
 static void TestTenSanPham()
 {
-    CHECK(IsOwnProductName(L"Tsu Tramon"));
+    CHECK(IsOwnProductName(L"TsuTramon"));
+    CHECK(IsOwnProductName(L"Tsu Tramon"));             // 26.11.2401 - 26.11.2502
     CHECK(IsOwnProductName(L"tsudev-trafficmonitor"));
     CHECK(IsOwnProductName(L"TrafficMonitor-VN"));
     CHECK(!IsOwnProductName(L"TrafficMonitor"));        // dự án gốc
@@ -164,6 +165,31 @@ static void TestNguonDiTru()
     CHECK(asked.size() == 2 && asked[0] == L"tsutramon" && asked[1] == L"tsudev-trafficmonitor");
 }
 
+// TM7: skin "tsudev_*" -> "tsumind_*"; tên khác (skin người dùng, skin dự án gốc) giữ nguyên.
+static void TestDoiTenSkin()
+{
+    CHECK(MigrateSkinName(L"0_tsudev_Cu") == L"0_tsumind_Cu");
+    CHECK(MigrateSkinName(L"tsudev_DoThi_Sang") == L"tsumind_DoThi_Sang");
+    CHECK(MigrateSkinName(L"tsudev_DoThi_Toi") == L"tsumind_DoThi_Toi");
+    CHECK(MigrateSkinName(L"tsudev_Logo") == L"tsumind_Logo");
+    CHECK(MigrateSkinName(L"tsudev_VongMang") == L"tsumind_VongMang");
+    CHECK(MigrateSkinName(L"TSUDEV_LOGO") == L"tsumind_Logo");          // đường dẫn Windows không phân biệt hoa/thường
+    CHECK(MigrateSkinName(L"tsumind_Logo") == L"tsumind_Logo");         // đã là tên mới: không đổi (chạy lại an toàn)
+    CHECK(MigrateSkinName(L"xxx1") == L"xxx1");
+    CHECK(MigrateSkinName(L"tsudev_Khac") == L"tsudev_Khac");           // skin người dùng tự đặt tên: không đụng
+    CHECK(MigrateSkinName(L"") == L"");
+    CHECK(IsRenamedSkin(L"tsudev_DoThi_Toi"));
+    CHECK(!IsRenamedSkin(L"tsumind_DoThi_Toi"));
+    CHECK(!IsRenamedSkin(L"0_default_"));
+    // Mọi tên mới khác nhau và không tự đổi tiếp (không có chuỗi đổi tên).
+    for (const auto& a : kSkinRenames)
+    {
+        CHECK(MigrateSkinName(a.new_name) == a.new_name);
+        for (const auto& b : kSkinRenames)
+            CHECK(&a == &b || std::wstring(a.new_name) != b.new_name);
+    }
+}
+
 int main()
 {
     TestBangTen();
@@ -171,6 +197,7 @@ int main()
     TestTenSanPham();
     TestMucTuKhoiDong();
     TestNguonDiTru();
+    TestDoiTenSkin();
     std::cout << "LegacyNamesTests: " << g_passed << " dat, " << g_failed << " that bai\n";
     return g_failed == 0 ? 0 : 1;
 }

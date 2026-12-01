@@ -34,7 +34,7 @@
 # gọi ra ngoài.
 set -euo pipefail
 
-# D-18 (v10.7.0, 30/11/2026): org/repo đã đổi tên, mặc định là tên mới. URL cũ tsumind-org/tsumind-standards chỉ còn
+# D-18 (v10.7.0, 30/11/2026): org/repo đã đổi tên, mặc định là tên mới. URL cũ tsudev-org/tsudev-standards chỉ còn
 # chuyển hướng tới bước 5 (TSUMIND_MIGRATION.md mục 0.6) - repo con MUST nâng lên >= v10.7.0 trước bước đó.
 REPO="tsumind-org/tsumind-standards"
 REF="main"

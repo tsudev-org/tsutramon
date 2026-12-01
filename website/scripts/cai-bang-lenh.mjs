@@ -4,7 +4,7 @@
 //
 // Vì sao sinh lúc build: trang là tệp tĩnh, không gọi mạng lúc chạy; tên gói không chép tay - kho đổi tên gói thì lần
 // build sau trang tự đúng. Tải hoặc kiểm catalog lỗi ⇒ build THẤT BẠI có thông báo, KHÔNG lặng lẽ ra khối rỗng.
-// Lọc theo `homepage` = SITE (cách ghép giống `scripts/pkg-catalog-sync.js` của repo tsudev). Gói chuyển tiếp
+// Lọc theo `homepage` = SITE (cách ghép giống `scripts/pkg-catalog-sync.js` của repo TsuMIND). Gói chuyển tiếp
 // (`replacedBy`) bị bỏ: trang chỉ giới thiệu tên gói hiện hành.
 // Mã winget không có catalog (manifest nằm ở microsoft/winget-pkgs) nên đọc từ packaging/package.json của repo.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -14,10 +14,10 @@ import { fileURLToPath } from 'node:url';
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GOC = join(WEB, '..');
 const OUT = join(WEB, 'src', 'data', 'cai-bang-lenh.json');
-const SITE = 'https://tramon.tsudev.com';
+const SITE = 'https://tramon.tsumind.com';
 // Tên miền cũ (301 sang SITE, ADR-0001 mục 3.6): catalog kho gói ghi homepage cũ cho tới khi kho cập nhật - vẫn nhận.
 const SITE_CU = 'https://trafficmonitor.tsudev.com';
-// Khớp FINGERPRINT trong tsudev/scripts/pkg-catalog-sync.js - không tin vân tay tải về.
+// Khớp FINGERPRINT trong tsumind/scripts/pkg-catalog-sync.js - không tin vân tay tải về.
 const VAN_TAY_PKG = '388310F47FA8224D76C0A9C79745B6AF3EA33C74';
 const NGUON = {
   pkg: 'https://pkg.tsudev.com/catalog.json',

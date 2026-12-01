@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Sinh hai skin "đồ thị mạng" của tsudev cho cửa sổ nổi: tsudev_DoThi_Sang (nền sáng) và tsudev_DoThi_Toi (nền tối).
+"""Sinh hai skin "đồ thị mạng" của TsuMIND cho cửa sổ nổi: tsumind_DoThi_Sang (nền sáng) và tsumind_DoThi_Toi (nền tối).
 
 Nền: thẻ bo góc, lưới mờ, hai đường đồ thị tốc độ (tải xuống/tải lên) dạng vùng tô trong suốt ở nửa dưới,
 dấu hiệu thu gọn của tsutramon (mặt cú) nhỏ ở góc phải trên. PNG trong suốt ngoài thẻ.
 Cấu hình skin.xml: cửa sổ lớn 3 hàng (↑/↓, CPU/RAM, GPU/HDD), cửa sổ nhỏ 1 hàng (↑/↓).
 
 Ảnh vẽ ở tỉ lệ 1,5 so với kích thước trong skin.xml (như các skin có sẵn). Đồ thị sinh từ hàm cố định (không ngẫu nhiên)
-nên chạy lại cho cùng kết quả. Màu lấy từ token tsudev (light/dark). Cần Pillow.
+nên chạy lại cho cùng kết quả. Màu lấy từ token TsuMIND (light/dark). Cần Pillow.
 
   python3 tools/skin_assets/make_skins_dothi.py --font C:/Windows/Fonts/segoeui.ttf
 """
@@ -32,7 +32,7 @@ XML = """\ufeff<?xml version="1.0" encoding="utf-8"?>
 \t<skin>
 \t\t<text_color>{text_color}</text_color>
 \t\t<specify_each_item_color>0</specify_each_item_color>
-\t\t<skin_author>tsudev</skin_author>
+\t\t<skin_author>TsuMIND</skin_author>
 \t\t<font name="Segoe UI" size="9" style="0"/>
 \t\t<display_text>
 \t\t\t<up>↑: </up>
@@ -144,10 +144,10 @@ def main() -> None:
     a = ap.parse_args()
     logo = mark()
     # Sáng (token light): bg-surface -> bg-base, viền border-strong, chữ text-primary, đồ thị primary/info
-    build("tsudev_DoThi_Sang", "#FFFFFF", "#E3EDF8", "#9FB8D4", "#1C2B3A",
+    build("tsumind_DoThi_Sang", "#FFFFFF", "#E3EDF8", "#9FB8D4", "#1C2B3A",
           grid="#9FB8D4", down="#1F6FD1", up="#C2410C", logo_alpha=150, logo=logo, font_path=a.font)
     # Tối (token dark): bg-surface -> bg-base, viền border, chữ text-primary, đồ thị primary/cam
-    build("tsudev_DoThi_Toi", "#16263C", "#0F1B2D", "#3F5B80", "#E6EDF5",
+    build("tsumind_DoThi_Toi", "#16263C", "#0F1B2D", "#3F5B80", "#E6EDF5",
           grid="#3F5B80", down="#66A3F2", up="#FE7B2E", logo_alpha=170, logo=logo, font_path=a.font)
 
 

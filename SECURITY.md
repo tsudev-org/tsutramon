@@ -1,4 +1,4 @@
-# Chính sách bảo mật - Tsu Tramon
+# Chính sách bảo mật - TsuTramon
 
 ## Phiên bản được hỗ trợ
 
@@ -32,7 +32,7 @@ gh attestation verify tsutramon_<phiên bản>_windows-x64.zip --repo tsumind-or
 ```
 
 Chứng thực ghi tên repo tại thời điểm build (TMNC-EXCEPTION: danh tính ký lịch sử). Repo đổi tên `tsudev-trafficmonitor` →
-`tsutramon` ngày 24/11/2026 và org đổi tên `tsudev-org` → `tsumind-org` ngày 30/11/2026, nên: bản **đến hết 26.11.2401**
+`tsutramon` ngày 24/11/2026 và org đổi tên `tsudev-org` → `tsumind-org` ngày 30/11/2026, nên: bản **đến hết 26.11.2401** <!-- TMNC-EXCEPTION: tên org cũ trong danh tính ký -->
 kiểm bằng `--repo tsudev-org/tsudev-trafficmonitor`; bản **26.11.2402-26.11.2502** bằng `--repo tsudev-org/tsutramon`; các bản
 sau bằng `--repo tsumind-org/tsutramon`.
 
@@ -71,7 +71,7 @@ Get-FileHash "Bin\x64\Release (lite)\TsuTramon.exe"   # so với TsuTramon.exe t
 
 ## Chữ ký số Authenticode
 
-`TsuTramon.exe` **không** được ký Authenticode, và dự án **không có kế hoạch** ký: Tsu Tramon được xây dựng và phát triển với **chi phí 0 đồng**, trong khi mọi chứng thư ký mã được Windows tin cậy đều tốn phí; chương trình ký miễn phí cho mã nguồn mở (SignPath Foundation) chỉ nhận giấy phép được OSI phê duyệt, còn Tsu Tramon phải giữ giấy phép Anti 996 của dự án gốc.
+`TsuTramon.exe` **không** được ký Authenticode, và dự án **không có kế hoạch** ký: TsuTramon được xây dựng và phát triển với **chi phí 0 đồng**, trong khi mọi chứng thư ký mã được Windows tin cậy đều tốn phí; chương trình ký miễn phí cho mã nguồn mở (SignPath Foundation) chỉ nhận giấy phép được OSI phê duyệt, còn TsuTramon phải giữ giấy phép Anti 996 của dự án gốc.
 
 Vì vậy Windows SmartScreen có thể cảnh báo "Windows protected your PC" khi chạy lần đầu (bấm **More info** → **Run anyway** sau khi đã kiểm tra tệp). Tính toàn vẹn được bảo đảm bằng các cách miễn phí, kiểm được độc lập:
 
@@ -82,14 +82,14 @@ Vì vậy Windows SmartScreen có thể cảnh báo "Windows protected your PC" 
 
 ## Mô hình mối đe dọa và biện pháp đã áp dụng
 
-Tsu Tramon là ứng dụng desktop chạy với quyền người dùng (bản Lite) hoặc quyền Quản trị viên (bản đầy đủ có đo nhiệt độ). Các bề mặt tấn công chính và biện pháp tương ứng:
+TsuTramon là ứng dụng desktop chạy với quyền người dùng (bản Lite) hoặc quyền Quản trị viên (bản đầy đủ có đo nhiệt độ). Các bề mặt tấn công chính và biện pháp tương ứng:
 
 ### 1. Cơ chế kiểm tra cập nhật
 *Rủi ro:* tệp thông tin phiên bản bị giả mạo (tấn công chuỗi cung ứng, MITM) dẫn người dùng tới tệp độc hại.
 
 * **Thông tin phiên bản có chữ ký (từ V1.88-vn).** Mỗi bản phát hành kèm `version_signed.xml` (phiên bản, liên kết tải, **SHA-256 của từng gói**) và chữ ký `version_signed.xml.sig` (ECDSA P-256/SHA-256). Khóa bí mật chỉ nằm trong secret của environment `release` trên GitHub (job phát hành cần chủ repo duyệt); khóa công khai nhúng trong `ForkConfig.h` và có bản PEM tại [`tools/keys/update_signing_pub.pem`](./tools/keys/update_signing_pub.pem). Ứng dụng xác minh chữ ký bằng Windows CNG; chữ ký sai thì bỏ toàn bộ thông tin cập nhật. Vì vậy kể cả khi GitHub, DNS hay kết nối mạng bị giả mạo, kẻ tấn công không thể đưa phiên bản/liên kết/mã băm giả vào ứng dụng.
 * **Chống hạ cấp:** chỉ báo cập nhật khi phiên bản trong thông tin có chữ ký **lớn hơn** phiên bản đang chạy (so sánh theo số).
-* Bản V1.87-vn (trước khi có chữ ký) đọc `version_utf8.info` không chữ ký qua **HTTPS**; tệp này vẫn được duy trì cho bản đó. Bản V1.86-vn đọc thông tin cập nhật từ repo cũ `Tsu Tramon` đã gỡ (11/2026) nên không còn nhận thông báo; hãy tải bản mới tại trang Tải về.
+* Bản V1.87-vn (trước khi có chữ ký) đọc `version_utf8.info` không chữ ký qua **HTTPS**; tệp này vẫn được duy trì cho bản đó. Bản V1.86-vn đọc thông tin cập nhật từ repo cũ `TsuTramon` đã gỡ (11/2026) nên không còn nhận thông báo; hãy tải bản mới tại trang Tải về.
 * Liên kết tải phải bắt đầu **chính xác** bằng `https://github.com/tsudev-org/tsudev-trafficmonitor/releases/download/`, tên repo mới (bản 26.11.2401-26.11.2502: `https://github.com/tsudev-org/tsutramon/releases/download/`; bản sau: `https://github.com/tsumind-org/tsutramon/releases/download/`) hoặc địa chỉ cũ trước khi chuyển repo `https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/` (GitHub chuyển hướng; bản phát hành ghi liên kết theo địa chỉ cũ để bản đã cài vẫn cập nhật được), không chứa `..`, `@`, `?`, `#`, `%`, `\`, khoảng trắng hay ký tự điều khiển, và chỉ trỏ tới `.zip`/`.exe`. Liên kết được kiểm tra **hai lần** (khi phân tích và ngay trước khi mở).
 * **Tự tải và kiểm SHA-256 (từ 26.11.0905).** Chỉ sau khi người dùng đồng ý, ứng dụng tải gói ở luồng nền (hộp thoại tiến độ có nút Hủy):
   * chỉ tải liên kết đã qua bộ lọc trên và trỏ tới gói `.zip`; tên tệp lưu lấy từ liên kết, chỉ gồm `A-Z a-z 0-9 . _ -`, không phải tên thiết bị DOS;
@@ -102,7 +102,7 @@ Tsu Tramon là ứng dụng desktop chạy với quyền người dùng (bản L
 
 ### 2. Truy cập mạng
 * `CCommon::GetURL` chỉ chấp nhận URL `https://`, đặt timeout 15 giây, giới hạn phản hồi 1 MB, không dùng cache và cookie.
-* Sau khi theo chuyển hướng (redirect), URL cuối cùng phải là HTTPS và thuộc danh sách máy chủ cho phép (`FORK_TRUSTED_HOSTS` trong `ForkConfig.h`: GitHub, máy chủ tệp của GitHub, `tramon.tsudev.com`, ipify); nếu không, dữ liệu bị bỏ.
+* Sau khi theo chuyển hướng (redirect), URL cuối cùng phải là HTTPS và thuộc danh sách máy chủ cho phép (`FORK_TRUSTED_HOSTS` trong `ForkConfig.h`: GitHub, máy chủ tệp của GitHub, `tramon.tsumind.com`, ipify); nếu không, dữ liệu bị bỏ.
 * Mọi URL ứng dụng dùng chỉ khai báo trong `ForkConfig.h`; `tools/check_urls.py` chạy trong CI chặn `http://`, URL ngoài danh sách cho phép và URL viết thẳng trong mã C++.
 * Tra cứu IP công cộng chỉ chạy khi người dùng bấm trong hộp thoại **Chi tiết kết nối mạng**, dùng [ipify](https://www.ipify.org/) (mã nguồn mở, chỉ trả về địa chỉ IP); kết quả được kiểm tra định dạng trước khi hiển thị.
 * Chương trình **không gửi dữ liệu thống kê/telemetry** nào.
@@ -110,7 +110,7 @@ Tsu Tramon là ứng dụng desktop chạy với quyền người dùng (bản L
 ### 3. Nạp DLL và plugin
 * Khi khởi động: `SetDllDirectory("")` và `SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS)` - loại thư mục hiện hành và biến `PATH` khỏi thứ tự tìm DLL (chống DLL hijacking/preloading).
 * Plugin được nạp bằng đường dẫn tuyệt đối với `LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS`.
-* **Giới hạn đã biết:** plugin là mã gốc chạy cùng tiến trình và cùng quyền với Tsu Tramon; chương trình **không** xác minh chữ ký số của plugin. Chỉ cài plugin từ nguồn tin cậy. Nên đặt TrafficMonitor ở thư mục mà người dùng thường không ghi được (ví dụ `C:\Program Files\Tsu Tramon`) khi chạy bản đầy đủ với quyền Quản trị viên, để tránh phần mềm khác cài plugin trái phép.
+* **Giới hạn đã biết:** plugin là mã gốc chạy cùng tiến trình và cùng quyền với TsuTramon; chương trình **không** xác minh chữ ký số của plugin. Chỉ cài plugin từ nguồn tin cậy. Nên đặt TrafficMonitor ở thư mục mà người dùng thường không ghi được (ví dụ `C:\Program Files\TsuTramon`) khi chạy bản đầy đủ với quyền Quản trị viên, để tránh phần mềm khác cài plugin trái phép.
 
 ### 3b. Đọc tệp skin (`skin.xml`)
 *Rủi ro:* skin tải từ nguồn khác chứa XML độc hại (làm ứng dụng dừng, tốn bộ nhớ, giá trị kích thước bất thường).

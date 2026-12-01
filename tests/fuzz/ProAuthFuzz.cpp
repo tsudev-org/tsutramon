@@ -1,4 +1,4 @@
-// Fuzz bộ phân tích đầu vào không tin cậy của đăng nhập tsudev (ProAuth.h): JSON (phản hồi token/JWKS/JWS),
+// Fuzz bộ phân tích đầu vào không tin cậy của đăng nhập TsuMIND (ProAuth.h): JSON (phản hồi token/JWKS/JWS),
 // JWS compact, dòng đầu HTTP từ cổng loopback. Build (CI, build.yml):
 //   cl /std:c++17 /EHsc /utf-8 /Zi /fsanitize=address /fsanitize=fuzzer /I tsutramon tests\fuzz\ProAuthFuzz.cpp
 //   clang++ -std=c++17 -g -fsanitize=address,undefined,fuzzer -I tsutramon tests/fuzz/ProAuthFuzz.cpp

@@ -1,4 +1,4 @@
-﻿// AccountSettingsDlg.cpp: thẻ "Tài khoản tsudev" trong Tùy chọn (P9 phần 3)
+﻿// AccountSettingsDlg.cpp: thẻ "Tài khoản TsuMIND" trong Tùy chọn (P9 phần 3)
 //
 
 #include "stdafx.h"
@@ -97,7 +97,7 @@ void CAccountSettingsDlg::UpdateAccountUi(bool force)
         status += _T(" ") + error;
     SetDlgItemText(IDC_ACCOUNT_STATUS_STATIC, status);
 
-    //Dòng TsuDEV Pro: chỉ dựa vào JWS đã kiểm chữ ký và còn hạn (PRODUCT_POLICY 7.4)
+    //Dòng TsuMIND Pro: chỉ dựa vào JWS đã kiểm chữ ký và còn hạn (PRODUCT_POLICY 7.4)
     SetDlgItemText(IDC_ACCOUNT_PRO_STATIC, CSignInDlg::ProStatusText(s, now));
 
     const bool busy = s.op != CProAccount::Op::None;
@@ -147,7 +147,7 @@ void CAccountSettingsDlg::OnBnClickedRefresh()
 
 void CAccountSettingsDlg::OnBnClickedPro()
 {
-    //Màn TsuDEV Pro/Ủng hộ cùng khung 13.2: mua/gia hạn trên web (ADR-0002 mục 2.3), ủng hộ không cần tài khoản
+    //Màn TsuMIND Pro/Ủng hộ cùng khung 13.2: mua/gia hạn trên web (ADR-0002 mục 2.3), ủng hộ không cần tài khoản
     CSignInDlg dlg(CSignInDlg::Mode::Pro, this);
     if (dlg.DoModal() == IDRETRY)
     {
@@ -161,7 +161,7 @@ void CAccountSettingsDlg::OnBnClickedSignOut()
 {
     if (MessageBox(CCommon::LoadText(IDS_ACCOUNT_SIGN_OUT_CONFIRM), NULL, MB_OKCANCEL | MB_ICONQUESTION) != IDOK)
         return;
-    theApp.SignOutTsudevAccount();
+    theApp.SignOutTsuMindAccount();
     UpdateAccountUi(true);
 }
 

@@ -1,4 +1,4 @@
-// Kiểm thử tầng nền tảng của đăng nhập tsudev (tsutramon/ProNet.h, P9 phần 2). CHỈ Windows.
+// Kiểm thử tầng nền tảng của đăng nhập TsuMIND (tsutramon/ProNet.h, P9 phần 2). CHỈ Windows.
 // KHÔNG gọi mạng ra ngoài: chỉ 127.0.0.1 và Credential Manager của tài khoản chạy test (mục thử tự xoá).
 //   cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\ProNetTests.cpp /Fe:ProNetTests.exe
 
@@ -25,19 +25,19 @@ static void Check(bool cond, const char* expr, int line)
 
 static void TestUrlGuard()
 {
-    using ProNet::PathIfTsudevUrl;
-    CHECK(PathIfTsudevUrl("https://tsudev.com/oidc/token") == "/oidc/token");
-    CHECK(PathIfTsudevUrl("https://tsudev.com/api/me/entitlements") == "/api/me/entitlements");
-    CHECK(PathIfTsudevUrl("https://tsudev.com/pro?app=tsutramon") == "/pro?app=tsutramon");
-    CHECK(PathIfTsudevUrl("http://tsudev.com/oidc/token").empty());
-    CHECK(PathIfTsudevUrl("https://tsudev.com.evil.example/oidc/token").empty());
-    CHECK(PathIfTsudevUrl("https://tsudev.com@evil.example/").empty());
-    CHECK(PathIfTsudevUrl("https://tsudev.com:8443/oidc/token").empty());
-    CHECK(PathIfTsudevUrl("https://evil.example/https://tsudev.com/").empty());
-    CHECK(PathIfTsudevUrl("https://tsudev.com/a b").empty());
-    CHECK(PathIfTsudevUrl("https://tsudev.com/a\\b").empty());
-    CHECK(PathIfTsudevUrl("https://tsudev.com/a#x").empty());
-    CHECK(PathIfTsudevUrl("https://TSUDEV.com/").empty());
+    using ProNet::PathIfTsuMindUrl;
+    CHECK(PathIfTsuMindUrl("https://tsudev.com/oidc/token") == "/oidc/token");
+    CHECK(PathIfTsuMindUrl("https://tsudev.com/api/me/entitlements") == "/api/me/entitlements");
+    CHECK(PathIfTsuMindUrl("https://tsudev.com/pro?app=tsutramon") == "/pro?app=tsutramon");
+    CHECK(PathIfTsuMindUrl("http://tsudev.com/oidc/token").empty());
+    CHECK(PathIfTsuMindUrl("https://tsudev.com.evil.example/oidc/token").empty());
+    CHECK(PathIfTsuMindUrl("https://tsudev.com@evil.example/").empty());
+    CHECK(PathIfTsuMindUrl("https://tsudev.com:8443/oidc/token").empty());
+    CHECK(PathIfTsuMindUrl("https://evil.example/https://tsudev.com/").empty());
+    CHECK(PathIfTsuMindUrl("https://tsudev.com/a b").empty());
+    CHECK(PathIfTsuMindUrl("https://tsudev.com/a\\b").empty());
+    CHECK(PathIfTsuMindUrl("https://tsudev.com/a#x").empty());
+    CHECK(PathIfTsuMindUrl("https://TSUDEV.com/").empty());
     // Đích không hợp lệ => từ chối trước khi mở kết nối (không gọi mạng)
     auto r = ProNet::HttpsRequest(L"GET", "https://evil.example/oidc/jwks", L"", "");
     CHECK(!r.ok && r.status == 0 && !r.error.empty());

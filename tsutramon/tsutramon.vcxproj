@@ -190,7 +190,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <!-- Tên exe theo tên sản phẩm Tsu Tramon (ADR-0001 mục 3.4); tên dự án/thư mục mã giữ nguyên -->
+    <!-- Tên exe theo tên sản phẩm TsuTramon (ADR-0001 mục 3.4); tên dự án/thư mục mã giữ nguyên -->
     <TargetName>TsuTramon</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">

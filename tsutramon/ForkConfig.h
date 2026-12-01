@@ -8,7 +8,7 @@
 // Giấy phép: "Anti 996" License - xem tệp LICENSE ở thư mục gốc.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-// Repo GitHub của bản Việt hóa: tsumind-org/tsutramon (tên cũ tsudev-trafficmonitor, đổi 24/11/2026 - ADR-0001; tên cũ còn chuyển hướng)
+// Repo GitHub của bản Việt hóa: tsumind-org/tsutramon (TMNC-EXCEPTION: tên cũ tsudev-trafficmonitor, đổi 24/11/2026 - ADR-0001; tên cũ còn chuyển hướng)
 #define FORK_GITHUB_OWNER           L"tsumind-org"
 #define FORK_GITHUB_REPO            L"tsutramon"
 #define FORK_GITHUB_BRANCH          L"main"
@@ -20,15 +20,15 @@
 // Tiền tố bắt buộc của mọi liên kết tải bản cập nhật.
 // Bản cập nhật chỉ được chấp nhận khi liên kết tải trỏ đúng vào trang Releases của repo này,
 // nhằm ngăn tệp thông tin phiên bản bị giả mạo chuyển hướng người dùng tới tệp độc hại.
-#define FORK_RELEASE_DOWNLOAD_PREFIX L"https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/"
-// Repo chuyển sang Organization tsudev-org (11/2026); GitHub chuyển hướng URL cũ sang repo mới.
-// Chấp nhận cả hai tiền tố. release.yml vẫn ghi liên kết theo owner cũ (tsudev-tsudev) vào version_signed.xml
-// để các bản đã cài (chỉ tin tiền tố cũ) vẫn cập nhật được. KHÔNG tạo lại repo tsudev-tsudev/tsudev-trafficmonitor:
+#define FORK_RELEASE_DOWNLOAD_PREFIX L"https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/"   // TMNC-EXCEPTION: tiền tố bản <= 26.11.1202 tin, giữ mãi (ADR-0001 3.1)
+// Repo chuyển sang Organization (11/2026, tên org cũ - TMNC-EXCEPTION); GitHub chuyển hướng URL cũ sang repo mới.
+// Chấp nhận cả hai tiền tố. release.yml vẫn ghi liên kết theo owner cũ (tsudev-tsudev, TMNC-EXCEPTION) vào version_signed.xml
+// để các bản đã cài (chỉ tin tiền tố cũ) vẫn cập nhật được. KHÔNG tạo lại repo tên cũ dưới tài khoản cũ (TMNC-EXCEPTION):
 // GitHub sẽ bỏ chuyển hướng và mọi bản đã cài mất kênh cập nhật.
-#define FORK_RELEASE_DOWNLOAD_PREFIX_ORG L"https://github.com/tsudev-org/tsudev-trafficmonitor/releases/download/"
-//Tên repo sau khi đổi thành tsutramon (ADR-0001 mục 3.1, 3.8), org đổi tên tsudev-org -> tsumind-org 30/11/2026 (D-18):
-//bản 26.11.2401-26.11.2502 tin tiền tố tsudev-org/tsutramon, bản sau tin tsumind-org/tsutramon. Tiền tố này để manifest sau
-//này có thể trỏ thẳng tên mới. Manifest vẫn PHẢI ghi tiền tố tsudev-tsudev/tsudev-trafficmonitor cho bản <= 26.11.1202.
+#define FORK_RELEASE_DOWNLOAD_PREFIX_ORG L"https://github.com/tsudev-org/tsudev-trafficmonitor/releases/download/"   // TMNC-EXCEPTION: tên org/repo cũ, còn chuyển hướng
+//Tên repo sau khi đổi thành tsutramon (ADR-0001 mục 3.1, 3.8), org đổi tên thành tsumind-org 30/11/2026 (D-18):
+//bản 26.11.2401-26.11.2502 tin tiền tố org cũ + tsutramon, bản sau tin tsumind-org/tsutramon. Tiền tố này để manifest sau
+//này có thể trỏ thẳng tên mới. Manifest vẫn PHẢI ghi tiền tố FORK_RELEASE_DOWNLOAD_PREFIX cho bản <= 26.11.1202.
 #define FORK_RELEASE_DOWNLOAD_PREFIX_NEW L"https://github.com/tsumind-org/tsutramon/releases/download/"
 
 // Thông tin phiên bản CÓ CHỮ KÝ (từ V1.88-vn): release.yml tạo version_signed.xml (phiên bản, liên kết tải,
@@ -43,35 +43,35 @@
 
 // Máy chủ được phép trả dữ liệu cho GetURL sau khi theo chuyển hướng (redirect).
 // URL cuối cùng phải là HTTPS và có host nằm trong danh sách này, phân tách bằng dấu "|".
-#define FORK_TRUSTED_HOSTS          L"github.com|objects.githubusercontent.com|release-assets.githubusercontent.com|raw.githubusercontent.com|tramon.tsudev.com|trafficmonitor.tsudev.com|api.ipify.org|api6.ipify.org"
+#define FORK_TRUSTED_HOSTS          L"github.com|objects.githubusercontent.com|release-assets.githubusercontent.com|raw.githubusercontent.com|tramon.tsumind.com|tramon.tsudev.com|trafficmonitor.tsudev.com|api.ipify.org|api6.ipify.org"   // TMNC-EXCEPTION: host cũ giữ tới TM11
 // Máy chủ được phép ở MỌI bước chuyển hướng khi ứng dụng tự tải gói cập nhật (CUpdateHelper::DownloadPackage).
 // Hẹp hơn FORK_TRUSTED_HOSTS: chỉ trang Releases của GitHub và máy chủ lưu tệp đính kèm của GitHub.
 #define FORK_UPDATE_DOWNLOAD_HOSTS  L"github.com|objects.githubusercontent.com|release-assets.githubusercontent.com"
 
-// Các trang tài liệu (website tramon.tsudev.com, sinh từ các tệp .md trong repo;
+// Các trang tài liệu (website tramon.tsumind.com, sinh từ các tệp .md trong repo;
 // bản .md trên GitHub vẫn giữ làm dự phòng). Ngôn ngữ khác tiếng Việt dùng tài liệu tiếng Anh (*_EN_URL) trên GitHub,
 // chọn qua CTsuTramonApp::DocUrl().
-#define FORK_HELP_URL               L"https://tramon.tsudev.com/huong-dan/hoi-dap/"
+#define FORK_HELP_URL               L"https://tramon.tsumind.com/huong-dan/hoi-dap/"
 #define FORK_HELP_EN_URL            L"https://github.com/tsumind-org/tsutramon/blob/main/Help_en-us.md"
-#define FORK_UPDATE_LOG_URL         L"https://tramon.tsudev.com/nhat-ky/"
+#define FORK_UPDATE_LOG_URL         L"https://tramon.tsumind.com/nhat-ky/"
 #define FORK_UPDATE_LOG_EN_URL      L"https://github.com/tsumind-org/tsutramon/blob/main/UpdateLog/update_log_en-us.md"
-#define FORK_WIKI_URL               L"https://tramon.tsudev.com/huong-dan/"
+#define FORK_WIKI_URL               L"https://tramon.tsumind.com/huong-dan/"
 #define FORK_WIKI_EN_URL            L"https://github.com/tsumind-org/tsutramon/blob/main/README_en-us.md"
-#define FORK_SKIN_TUTORIAL_URL      L"https://tramon.tsudev.com/huong-dan/tu-lam-giao-dien/"
+#define FORK_SKIN_TUTORIAL_URL      L"https://tramon.tsumind.com/huong-dan/tu-lam-giao-dien/"
 #define FORK_SKIN_TUTORIAL_EN_URL   L"https://github.com/tsumind-org/tsutramon/blob/main/SkinTutorial_en-us.md"
-#define FORK_SKIN_DOWNLOAD_URL      L"https://tramon.tsudev.com/huong-dan/kho-giao-dien/"
+#define FORK_SKIN_DOWNLOAD_URL      L"https://tramon.tsumind.com/huong-dan/kho-giao-dien/"
 #define FORK_SKIN_DOWNLOAD_EN_URL   L"https://github.com/tsumind-org/tsutramon/blob/main/SkinGallery_en-us.md"
-#define FORK_PLUGIN_DOWNLOAD_URL    L"https://tramon.tsudev.com/huong-dan/plugin/"
+#define FORK_PLUGIN_DOWNLOAD_URL    L"https://tramon.tsumind.com/huong-dan/plugin/"
 #define FORK_PLUGIN_DOWNLOAD_EN_URL L"https://github.com/tsumind-org/tsutramon/blob/main/Plugin_en-us.md"
-#define FORK_PLUGIN_DEV_GUIDE_URL   L"https://tramon.tsudev.com/huong-dan/phat-trien-plugin/"
+#define FORK_PLUGIN_DEV_GUIDE_URL   L"https://tramon.tsumind.com/huong-dan/phat-trien-plugin/"
 #define FORK_PLUGIN_DEV_GUIDE_EN_URL L"https://github.com/tsumind-org/tsutramon/blob/main/PluginDev_en-us.md"
 
-// Hệ sinh thái tsudev (ECOSYSTEM_IDENTITY mục 2.3: hộp thoại Giới thiệu có liên kết tới tsudev.com)
-#define TSUDEV_HOME_URL             L"https://tsudev.com"
+// Hệ sinh thái TsuMIND (ECOSYSTEM_IDENTITY mục 2.3: hộp thoại Giới thiệu có liên kết tới tsumind.com)
+#define TSUMIND_HOME_URL            L"https://tsumind.com"
 // Trang Ủng hộ của sản phẩm (phiếu 20261112-01; dữ liệu website/src/data/ung-ho.json): ứng dụng chỉ mở trang,
 // không nhúng thông tin chuyển khoản - đổi kênh không cần phát hành lại ứng dụng.
-#define TSUDEV_DONATE_URL           L"https://tramon.tsudev.com/ung-ho/"
-#define FORK_PRODUCT_URL            L"https://tramon.tsudev.com"
+#define TSUTRAMON_DONATE_URL        L"https://tramon.tsumind.com/ung-ho/"
+#define FORK_PRODUCT_URL            L"https://tramon.tsumind.com"
 
 // Ghi công thư viện bên thứ ba (hộp thoại Giới thiệu)
 #define THIRD_PARTY_LIBREHARDWAREMONITOR_URL L"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"
@@ -83,23 +83,23 @@
 
 // Ngôn ngữ mặc định khi chưa có cấu hình (lần chạy đầu tiên).
 // Định dạng: "<BCP-47>|<DISPLAY_NAME>|<TRANSLATOR>" - phải khớp với phần [general] của language\Vietnamese.ini
-#define DEFAULT_LANGUAGE_CONFIG     L"vi-VN|Tiếng Việt|tsudev"
+#define DEFAULT_LANGUAGE_CONFIG     L"vi-VN|Tiếng Việt|TsuMIND"
 
-// Đăng nhập tài khoản tsudev và quyền lợi TsuDEV Pro (P9, ProAuth.h; AUTH_AND_ACCOUNT mục 4, PRODUCT_POLICY mục 7.4).
-// Chép từ discovery https://tsudev.com/oidc/.well-known/openid-configuration (đo 25/11/2026) và GHI CỨNG: discovery
+// Đăng nhập tài khoản TsuMIND và quyền lợi TsuMIND Pro (P9, ProAuth.h; AUTH_AND_ACCOUNT mục 4, PRODUCT_POLICY mục 7.4).
+// Chép từ discovery của máy chủ đăng nhập (đo 25/11/2026; 01/12/2026 tsumind.com vẫn trả issuer tsudev.com - TMNC-EXCEPTION) và GHI CỨNG: discovery
 // bị giả mạo không đổi được điểm cuối token/JWKS. Chuỗi hẹp (UTF-8) vì dùng trong URL/JSON, không qua giao diện.
-#define FORK_TSUDEV_OIDC_ISSUER         "https://tsudev.com/oidc"
-#define FORK_TSUDEV_OIDC_AUTHORIZE_URL  "https://tsudev.com/oidc/auth"
-#define FORK_TSUDEV_OIDC_TOKEN_URL      "https://tsudev.com/oidc/token"
-#define FORK_TSUDEV_OIDC_REVOKE_URL     "https://tsudev.com/oidc/token/revocation"
-#define FORK_TSUDEV_OIDC_JWKS_URL       "https://tsudev.com/oidc/jwks"
-#define FORK_TSUDEV_ENTITLEMENTS_URL    "https://tsudev.com/api/me/entitlements"
+#define FORK_TSUMIND_OIDC_ISSUER         "https://tsudev.com/oidc"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
+#define FORK_TSUMIND_OIDC_AUTHORIZE_URL  "https://tsudev.com/oidc/auth"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
+#define FORK_TSUMIND_OIDC_TOKEN_URL      "https://tsudev.com/oidc/token"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
+#define FORK_TSUMIND_OIDC_REVOKE_URL     "https://tsudev.com/oidc/token/revocation"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
+#define FORK_TSUMIND_OIDC_JWKS_URL       "https://tsudev.com/oidc/jwks"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
+#define FORK_TSUMIND_ENTITLEMENTS_URL    "https://tsudev.com/api/me/entitlements"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
 // Trang mua/gia hạn Pro cho bản ngoài cửa hàng (PRODUCT_POLICY 7.3 "Kênh"), nối thêm client_id
-#define FORK_TSUDEV_PRO_URL_PREFIX      "https://tsudev.com/pro?app="
+#define FORK_TSUMIND_PRO_URL_PREFIX      "https://tsudev.com/pro?app="   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
 // Cổng quay về loopback của app desktop (AUTH mục 4): http://127.0.0.1:<cổng ngẫu nhiên>/callback
-#define FORK_TSUDEV_LOOPBACK_PREFIX     "http://127.0.0.1:"
-#define FORK_TSUDEV_HTTPS_ORIGIN        "https://tsudev.com/"   // ProNet.h chỉ gọi HTTPS tới gốc này
-// Điều khoản dịch vụ và Chính sách quyền riêng tư chung của tsudev (AUTH 13.4: liên kết trên màn đăng nhập).
-// Chuỗi rộng vì hiện trên giao diện; /dieu-khoan và /quyen-rieng-tu của tsudev.com chuyển hướng 308 về đây.
-#define FORK_TSUDEV_TERMS_URL           L"https://tsudev.com/terms"
-#define FORK_TSUDEV_PRIVACY_URL         L"https://tsudev.com/privacy"
+#define FORK_TSUMIND_LOOPBACK_PREFIX     "http://127.0.0.1:"
+#define FORK_TSUMIND_HTTPS_ORIGIN        "https://tsudev.com/"   // ProNet.h chỉ gọi HTTPS tới gốc này   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
+// Điều khoản dịch vụ và Chính sách quyền riêng tư chung của TsuMIND (AUTH 13.4: liên kết trên màn đăng nhập).
+// Chuỗi rộng vì hiện trên giao diện (tsumind.com trả 200, đo 01/12/2026).
+#define FORK_TSUMIND_TERMS_URL           L"https://tsumind.com/terms"
+#define FORK_TSUMIND_PRIVACY_URL         L"https://tsumind.com/privacy"

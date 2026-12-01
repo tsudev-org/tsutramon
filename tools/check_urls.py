@@ -34,8 +34,12 @@ ALLOWED_PREFIXES = [
     # version_utf8.info), dữ liệu kiểm thử và nhật ký lịch sử. Liên kết mới dùng tsumind-org.
     "https://github.com/tsudev-tsudev/tsudev-trafficmonitor",
     "https://raw.githubusercontent.com/tsudev-org/tsudev-trafficmonitor/",
+    # Tên miền sản phẩm (TM7 B9, 01/12/2026) + hệ sinh thái TsuMIND; tên miền tsudev.com cũ giữ song song tới TM11
+    # (máy chủ đăng nhập OIDC vẫn ở tsudev.com tới TM5, email security@ tới TM10).
+    "https://tramon.tsumind.com",
+    "https://tsumind.com",
     "https://tramon.tsudev.com",
-    # Tên miền cũ (301 sang tramon.tsudev.com, ADR-0001 mục 3.6): danh sách máy chủ tin cậy của app, nhật ký lịch sử
+    # Tên miền cũ (301 sang tramon.tsumind.com, ADR-0001 mục 3.6): danh sách máy chủ tin cậy của app, nhật ký lịch sử
     "https://trafficmonitor.tsudev.com",
     # Tên repo sau khi đổi (P7): tiền tố tải bản mới tin thêm (FORK_RELEASE_DOWNLOAD_PREFIX_NEW)
     "https://github.com/tsumind-org/tsutramon",   # tên repo từ 24/11/2026 (P7); tiền tố tải bản mới tin thêm
@@ -45,7 +49,7 @@ ALLOWED_PREFIXES = [
     "https://github.com/tsudev-org/tsudev-standards",
     "https://raw.githubusercontent.com/tsumind-org/tsutramon/",
     "https://tsudev.com",
-    # Kênh cài bằng lệnh (tsudev-standards PACKAGING.md): bucket Scoop do dự án duy trì + trang Scoop
+    # Kênh cài bằng lệnh (tsumind-standards PACKAGING.md): bucket Scoop do dự án duy trì + trang Scoop
     "https://github.com/tsumind-org/scoop-bucket",
     "https://scoop.sh",
     # Khối "Cài bằng lệnh" sinh LÚC BUILD (website/scripts/cai-bang-lenh.mjs, phiếu 20261114-02): catalog chính thức
@@ -98,7 +102,7 @@ ALLOWED_HTTP = ["http://schemas.microsoft.com/developer/msbuild/2003", "http://w
 # Tệp/thư mục không kiểm tra: mã và tài liệu bên thứ ba giữ nguyên văn
 EXCLUDE = [
     re.compile(r"^LICENSE"),
-    re.compile(r"^\.standards/"),          # bản sao chỉ-đọc của bộ quy ước tsudev (không sửa)
+    re.compile(r"^\.standards/"),          # bản sao chỉ-đọc của bộ quy ước TsuMIND (không sửa)
     re.compile(r"^tsutramon/tinyxml2/"),
     re.compile(r"^OpenHardwareMonitorApi/LibreHardwareMonitorLib\.xml$"),
     re.compile(r"^tools/check_urls\.py$"),

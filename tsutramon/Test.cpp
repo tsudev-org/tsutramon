@@ -25,7 +25,7 @@ static void TestGetLicense()
 static void TestSkin()
 {
     CSkinFile skin;
-    skin.Load(L"0_tsudev_Cu");
+    skin.Load(L"0_tsumind_Cu");
     int a = 0;
 }
 
@@ -88,7 +88,7 @@ void CTest::TestCommand()
     //Hộp thoại thông điệp thử nghiệm
     CMessageDlg dlg;
     dlg.SetWindowTitle(_T("System Info"));
-    dlg.SetInfoText(_T("System Information for Tsu Tramon."));
+    dlg.SetInfoText(_T("System Information for TsuTramon."));
     dlg.SetMessageText(theApp.GetSystemInfoString().GetString());
     dlg.SetStandarnMessageIcon(CMessageDlg::SI_INFORMATION);
     dlg.DoModal();

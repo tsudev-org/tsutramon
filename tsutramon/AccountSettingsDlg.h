@@ -2,7 +2,7 @@
 #include "TabDlg.h"
 #include <cstdint>
 
-// Thẻ "Tài khoản tsudev" trong Tùy chọn (P9): đăng nhập/đăng xuất tài khoản tsudev, trạng thái TsuDEV Pro và
+// Thẻ "Tài khoản TsuMIND" trong Tùy chọn (P9): đăng nhập/đăng xuất tài khoản TsuMIND, trạng thái TsuMIND Pro và
 // công tắc Chế độ ngoại tuyến hoàn toàn (AUTH_AND_ACCOUNT 14.1-14.2). Luồng thật chạy ở CProAccount (theApp).
 
 class CAccountSettingsDlg : public CTabDlg

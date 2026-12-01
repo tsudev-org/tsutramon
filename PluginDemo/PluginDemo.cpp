@@ -83,13 +83,13 @@ const wchar_t* CPluginDemo::GetInfo(PluginInfoIndex index)
         str.LoadString(IDS_PLUGIN_DESCRIPTION);
         return str.GetString();
     case TMI_AUTHOR:
-        return L"tsudev";
+        return L"TsuMIND";
     case TMI_COPYRIGHT:
-        return L"Copyright (c) 2026 tsudev";
+        return L"Copyright (c) 2026 TsuMIND";
     case TMI_VERSION:
         return L"1.0";
     case ITMPlugin::TMI_URL:
-        return L"https://tramon.tsudev.com";
+        return L"https://tramon.tsumind.com";
         break;
     default:
         break;

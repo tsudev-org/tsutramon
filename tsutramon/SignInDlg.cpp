@@ -1,4 +1,4 @@
-﻿// SignInDlg.cpp: màn đăng nhập tài khoản tsudev và màn TsuDEV Pro/Ủng hộ (AUTH_AND_ACCOUNT 13.2, 13.4; QR1)
+﻿// SignInDlg.cpp: màn đăng nhập tài khoản TsuMIND và màn TsuMIND Pro/Ủng hộ (AUTH_AND_ACCOUNT 13.2, 13.4; QR1)
 //
 
 #include "stdafx.h"
@@ -75,8 +75,8 @@ BOOL CSignInDlg::OnInitDialog()
     if (m_logo != NULL)
         static_cast<CStatic*>(GetDlgItem(IDC_SIGNIN_LOGO_STATIC))->SetIcon(m_logo);
 
-    m_terms_link.SetURL(FORK_TSUDEV_TERMS_URL);
-    m_privacy_link.SetURL(FORK_TSUDEV_PRIVACY_URL);
+    m_terms_link.SetURL(FORK_TSUMIND_TERMS_URL);
+    m_privacy_link.SetURL(FORK_TSUMIND_PRIVACY_URL);
     SetDlgItemText(IDC_SIGNIN_TERMS_LINK, CCommon::LoadText(IDS_SIGNIN_TERMS_LINK));
     SetDlgItemText(IDC_SIGNIN_PRIVACY_LINK, CCommon::LoadText(IDS_SIGNIN_PRIVACY_LINK));
 
@@ -274,7 +274,7 @@ static HRESULT CALLBACK ConsentCallback(HWND hwnd, UINT msg, WPARAM, LPARAM lPar
     {
         //Chỉ mở đúng hai trang đã khai trong ForkConfig.h
         const std::wstring url = reinterpret_cast<LPCWSTR>(lParam);
-        if (url == FORK_TSUDEV_TERMS_URL || url == FORK_TSUDEV_PRIVACY_URL)
+        if (url == FORK_TSUMIND_TERMS_URL || url == FORK_TSUMIND_PRIVACY_URL)
             ShellExecuteW(hwnd, L"open", url.c_str(), NULL, NULL, SW_SHOWNORMAL);
     }
     return S_OK;
@@ -288,8 +288,8 @@ bool CSignInDlg::EnsureTermsAccepted()
     const int ID_AGREE = 101;
     const CString title = CCommon::LoadText(IDS_SIGNIN_CONSENT_TITLE);
     CString body = CCommon::LoadText(IDS_SIGNIN_CONSENT_BODY);
-    body += _T("\n\n<a href=\"") FORK_TSUDEV_TERMS_URL _T("\">") + CCommon::LoadText(IDS_SIGNIN_TERMS_LINK) + _T("</a>    <a href=\"")
-        FORK_TSUDEV_PRIVACY_URL _T("\">") + CCommon::LoadText(IDS_SIGNIN_PRIVACY_LINK) + _T("</a>");
+    body += _T("\n\n<a href=\"") FORK_TSUMIND_TERMS_URL _T("\">") + CCommon::LoadText(IDS_SIGNIN_TERMS_LINK) + _T("</a>    <a href=\"")
+        FORK_TSUMIND_PRIVACY_URL _T("\">") + CCommon::LoadText(IDS_SIGNIN_PRIVACY_LINK) + _T("</a>");
     const CString agree = CCommon::LoadText(IDS_SIGNIN_CONSENT_AGREE);
     TASKDIALOG_BUTTON buttons[] = { { ID_AGREE, agree.GetString() } };
     TASKDIALOGCONFIG cfg{};
@@ -344,7 +344,7 @@ void CSignInDlg::OnBnClickedButton2()
     if (m_mode == Mode::SignIn)
         StartSignIn(L"github", "github");
     else
-        OpenUrl(TSUDEV_DONATE_URL);     //Ủng hộ không cần tài khoản: chỉ mở trang, không nhúng thông tin chuyển khoản
+        OpenUrl(TSUTRAMON_DONATE_URL);     //Ủng hộ không cần tài khoản: chỉ mở trang, không nhúng thông tin chuyển khoản
 }
 
 void CSignInDlg::OnBnClickedButton3()

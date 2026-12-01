@@ -83,7 +83,7 @@ static void TestSkinXml()
         "\xEF\xBB\xBF<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
         "<root>"
         "<skin><text_color>255, 65280 ,16711680,,</text_color><specify_each_item_color>1</specify_each_item_color>"
-        "<skin_author>tsudev</skin_author><font name=\"Segoe UI\" size=\"9\" style=\"5\"/>"
+        "<skin_author>TsuMIND</skin_author><font name=\"Segoe UI\" size=\"9\" style=\"5\"/>"
         "<display_text><up>\xE2\x86\x91: </up><cpu>CPU: </cpu></display_text></skin>"
         "<layout text_height=\"20\" no_label=\"0\">"
         "<layout_l width=\"232\" height=\"80\"><up x=\"10\" y=\"4\" width=\"100\" align=\"3\" show=\"1\"/><cpu x=\"-5\" y=\"29\" width=\"100\" align=\"9\" show=\"0\"/><plg x=\"1\" y=\"2\" width=\"3\" align=\"1\" show=\"1\"/></layout_l>"
@@ -97,7 +97,7 @@ static void TestSkinXml()
     CHECK(d.text_colors.size() == 3);
     CHECK(d.text_colors.size() == 3 && d.text_colors[0] == 255 && d.text_colors[1] == 65280 && d.text_colors[2] == 16711680);
     CHECK(d.specify_each_item_color);
-    CHECK(d.skin_author == "tsudev");
+    CHECK(d.skin_author == "TsuMIND");
     CHECK(d.has_font && d.font_name == "Segoe UI" && d.font_size == 9 && d.font_style == 5);
     CHECK(d.display_text.size() == 2 && d.display_text["up"] == "\xE2\x86\x91: " && d.display_text["cpu"] == "CPU: ");
     CHECK(d.text_height == 20 && !d.no_label);
@@ -203,7 +203,7 @@ static void TestRealSkins(const std::string& skins_dir)
         count++;
     } while (FindNextFileA(find, &data));
     FindClose(find);
-    CHECK(count >= 2);      //tsudev_DoThi_Sang, tsudev_DoThi_Toi
+    CHECK(count >= 2);      //tsumind_DoThi_Sang, tsumind_DoThi_Toi
 }
 
 int main(int argc, char* argv[])

@@ -5,15 +5,15 @@
 [![Release](https://img.shields.io/github/v/release/tsumind-org/tsutramon?style=flat-square)](https://github.com/tsumind-org/tsutramon/releases/latest)
 [![License](https://img.shields.io/badge/license-Anti%20996-blue.svg?style=flat-square)](./LICENSE)
 
-<img src="./assets/brand/logo-tsutramon.png" alt="Logo Tsu Tramon" height="120">
+<img src="./assets/brand/logo-tsutramon.png" alt="Logo TsuTramon" height="120">
 
-# Tsu Tramon
+# TsuTramon
 
 Theo dõi tốc độ mạng, CPU, RAM trên Windows - bản Việt hóa và gia cố bảo mật của TrafficMonitor.
 
-Một sản phẩm của [tsudev](https://tsudev.com). Trang sản phẩm: [tramon.tsudev.com](https://tramon.tsudev.com). Hạng sản phẩm **C** (chạy ngoại tuyến, không tài khoản; mạng chỉ dùng để kiểm tra bản cập nhật và tra IP công cộng khi người dùng bấm).
+Một sản phẩm của [TsuMIND](https://tsumind.com). Trang sản phẩm: [tramon.tsumind.com](https://tramon.tsumind.com). Hạng sản phẩm **C** (chạy ngoại tuyến, không tài khoản; mạng chỉ dùng để kiểm tra bản cập nhật và tra IP công cộng khi người dùng bấm).
 
-**Tsu Tramon** là bản Việt hóa và gia cố bảo mật của TrafficMonitor - phần mềm giám sát tốc độ mạng, mức sử dụng CPU/RAM/GPU/ổ cứng trên Windows với cửa sổ nổi và hiển thị trực tiếp trên thanh tác vụ (Taskbar).
+**TsuTramon** là bản Việt hóa và gia cố bảo mật của TrafficMonitor - phần mềm giám sát tốc độ mạng, mức sử dụng CPU/RAM/GPU/ổ cứng trên Windows với cửa sổ nổi và hiển thị trực tiếp trên thanh tác vụ (Taskbar).
 
 ## Điểm khác biệt so với bản gốc
 
@@ -24,9 +24,9 @@ Một sản phẩm của [tsudev](https://tsudev.com). Trang sản phẩm: [tram
 * Toàn bộ chú thích mã nguồn (≈2.800 đoạn trong 186 tệp) được dịch sang tiếng Việt, thuận tiện cho lập trình viên Việt Nam phát triển tiếp.
 
 ### Bảo mật
-| Hạng mục | Bản gốc | Tsu Tramon |
+| Hạng mục | Bản gốc | TsuTramon |
 |---|---|---|
-| Nguồn cập nhật | Nhiều máy chủ, có thể chọn | Chỉ repo Tsu Tramon trên GitHub |
+| Nguồn cập nhật | Nhiều máy chủ, có thể chọn | Chỉ repo TsuTramon trên GitHub |
 | Kiểm tra liên kết tải bản cập nhật | Chấp nhận mọi đường dẫn trên máy chủ mã nguồn | Chỉ chấp nhận trang Releases của repo này, chặn `..`, `@`, `?`, `#`, `%`, chỉ `.zip`/`.exe` |
 | Tải bản cập nhật | Mở trình duyệt, không kiểm tệp tải về | Thông tin phiên bản có **chữ ký số** (ECDSA P-256); ứng dụng tự tải gói và chỉ lưu khi **SHA-256 khớp** giá trị đã ký |
 | So sánh phiên bản | So sánh chuỗi (sai khi `1.100` vs `1.86`) | So sánh theo số |
@@ -40,18 +40,18 @@ Chi tiết xem [SECURITY.md](./SECURITY.md).
 
 ## Tải về
 
-* Bản phát hành: [trang Tải về](https://tramon.tsudev.com/tai-ve/) hoặc [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Mỗi bản phát hành kèm tệp `SHA256SUMS.txt` và chứng thực nguồn gốc build - hãy đối chiếu mã băm trước khi chạy (xem [SECURITY.md](./SECURITY.md#kiểm-tra-tính-toàn-vẹn-tệp-tải-về)).
-* Gói phát hành là tệp `.zip` giải nén là chạy (`tsutramon_<phiên bản>_windows-<kiến trúc>.zip`; bản ≤ 26.11.1202: `tsudev-trafficmonitor_<phiên bản>_<kiến trúc>_Lite.zip`), không có bộ cài `-setup.exe` như mẫu tên trong chuẩn VERSIONING của tsudev; kiến trúc là `x64`, `x86` hoặc `arm64ec` (ghi đúng kiểu build ARM64EC thay cho `arm64`).
+* Bản phát hành: [trang Tải về](https://tramon.tsumind.com/tai-ve/) hoặc [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Mỗi bản phát hành kèm tệp `SHA256SUMS.txt` và chứng thực nguồn gốc build - hãy đối chiếu mã băm trước khi chạy (xem [SECURITY.md](./SECURITY.md#kiểm-tra-tính-toàn-vẹn-tệp-tải-về)).
+* Gói phát hành là tệp `.zip` giải nén là chạy (`tsutramon_<phiên bản>_windows-<kiến trúc>.zip`; bản ≤ 26.11.1202: `tsudev-trafficmonitor_<phiên bản>_<kiến trúc>_Lite.zip`), không có bộ cài `-setup.exe` như mẫu tên trong chuẩn VERSIONING của TsuMIND; kiến trúc là `x64`, `x86` hoặc `arm64ec` (ghi đúng kiểu build ARM64EC thay cho `arm64`).
 * Kiểm tra cập nhật trong ứng dụng chỉ tin thông tin phiên bản có **chữ ký số** (ECDSA P-256). Từ 26.11.0905, khi bạn bấm **Có**, ứng dụng tự tải gói, kiểm SHA-256 với giá trị đã ký, lưu vào thư mục Tải về (không ghi đè tệp có sẵn) và mở thư mục chọn sẵn tệp; SHA-256 lệch thì xóa tệp và báo lỗi. Ứng dụng không tự giải nén hay tự chạy gói.
 * Bản build thử nghiệm: tab [Actions](https://github.com/tsumind-org/tsutramon/actions/workflows/build.yml) (cần đăng nhập GitHub).
 
-Tsu Tramon **chỉ** được phát hành qua repo GitHub trên. Mọi trang web khác tự xưng là “trang chính thức” đều không liên quan.
+TsuTramon **chỉ** được phát hành qua repo GitHub trên. Mọi trang web khác tự xưng là “trang chính thức” đều không liên quan.
 
 Chương trình cần **Microsoft Visual C++ Redistributable**. Nếu khi chạy báo thiếu `MSVC*.dll`/`mfc*.dll`, hãy cài từ trang của Microsoft: [Latest supported Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist).
 
 ## Phiên bản
 
-Tsu Tramon phát hành bản **Lite** (không cần quyền Quản trị viên). Bản Lite có giám sát GPU và ổ cứng, nhưng **không đo nhiệt độ**.
+TsuTramon phát hành bản **Lite** (không cần quyền Quản trị viên). Bản Lite có giám sát GPU và ổ cứng, nhưng **không đo nhiệt độ**.
 
 | Tính năng | Bản đầy đủ (tự build) | Bản Lite |
 |---|---|---|
@@ -89,7 +89,7 @@ Gặp sự cố? Xem [Câu hỏi thường gặp](./Help.md).
 
 Cửa sổ nổi (skin mặc định):
 
-![Cửa sổ nổi với skin mặc định 0_tsudev_Cu: tốc độ tải lên, tải xuống, CPU và RAM](./Screenshots/vi/main.png)
+![Cửa sổ nổi với skin mặc định 0_tsumind_Cu: tốc độ tải lên, tải xuống, CPU và RAM](./Screenshots/vi/main.png)
 
 Cửa sổ trên thanh tác vụ (Windows 11):
 
@@ -110,7 +110,7 @@ Plugin là tệp `.dll` đặt trong thư mục `plugins` cạnh `TsuTramon.exe`
 * Cài plugin: [Plugin](./Plugin.md).
 * Phát triển plugin: [Phát triển plugin](./PhatTrienPlugin.md); giao diện lập trình (đã chú thích tiếng Việt) ở [`include/PluginInterface.h`](./include/PluginInterface.h), ví dụ ở [`PluginDemo`](./PluginDemo).
 
-> ⚠️ Plugin chạy **cùng quyền với Tsu Tramon**. Chỉ cài plugin từ nguồn tin cậy.
+> ⚠️ Plugin chạy **cùng quyền với TsuTramon**. Chỉ cài plugin từ nguồn tin cậy.
 
 ## Giám sát phần cứng
 
@@ -140,13 +140,13 @@ Cấu hình riêng của bản Việt hóa (repo, URL cập nhật, ngôn ngữ 
 2. Thêm một dòng vào [CHANGELOG.md](./CHANGELOG.md) và phần chi tiết vào `UpdateLog/update_log_vi.md` + `UpdateLog/update_log_en-us.md`.
 3. PR → CI đạt → gộp; gắn thẻ có chữ ký `v<phiên bản>` (thẻ cũ `V*-vn` giữ nguyên, ADR-0001 mục 3.3); duyệt environment `release`; kiểm SHA-256, chứng thực build và chữ ký `version_signed.xml`; deploy website.
 
-Khóa bí mật ký thông tin cập nhật chỉ nằm trong secret `UPDATE_SIGNING_KEY` của environment `release` (chủ repo tsudev giữ; người bảo trì khác xin quyền duyệt environment qua chủ repo). Khóa công khai: `tools/keys/update_signing_pub.pem`.
+Khóa bí mật ký thông tin cập nhật chỉ nằm trong secret `UPDATE_SIGNING_KEY` của environment `release` (chủ repo TsuMIND giữ; người bảo trì khác xin quyền duyệt environment qua chủ repo). Khóa công khai: `tools/keys/update_signing_pub.pem`.
 
 Khi đổi khóa ký: thay `FORK_UPDATE_PUBLIC_KEY_HEX` (ForkConfig.h), `tools/keys/update_signing_pub.pem` và dữ liệu mẫu `tests/fixtures/version_signed.xml(.sig)` bằng manifest ký bằng khóa mới, nếu không job "Kiểm thử C++" sẽ báo lỗi.
 
 ### Lịch sử mã nguồn
 
-Repo này bắt đầu bằng một commit nhập mã nguồn từ bản V1.87-vn; đây là nơi duy nhất chứa mã nguồn, bản phát hành và kênh cập nhật của Tsu Tramon. Các thay đổi trước đó (V1.86-vn, V1.87-vn) tóm tắt trong [CHANGELOG.md](./CHANGELOG.md); nguồn gốc mã và giấy phép xem [NOTICE.md](./NOTICE.md). Repo cũ `tsudev-tsudev/TrafficMonitor-VN` đã được gỡ (11/2026).
+Repo này bắt đầu bằng một commit nhập mã nguồn từ bản V1.87-vn; đây là nơi duy nhất chứa mã nguồn, bản phát hành và kênh cập nhật của TsuTramon. Các thay đổi trước đó (V1.86-vn, V1.87-vn) tóm tắt trong [CHANGELOG.md](./CHANGELOG.md); nguồn gốc mã và giấy phép xem [NOTICE.md](./NOTICE.md). Repo cũ `tsudev-tsudev/TrafficMonitor-VN` đã được gỡ (11/2026).
 
 ## Đóng góp
 
@@ -158,4 +158,4 @@ Repo này bắt đầu bằng một commit nhập mã nguồn từ bản V1.87-v
 
 Phát hành theo giấy phép **"Anti 996" License 1.0** - xem [LICENSE](./LICENSE) (bản tiếng Anh) và [LICENSE_CN](./LICENSE_CN) (bản tiếng Trung). Bản dịch tiếng Việt chỉ để tham khảo: [LICENSE_VI.md](./LICENSE_VI.md).
 
-Copyright (c) 2026 tsudev. Thông báo bản quyền của dự án gốc (bắt buộc giữ theo điều 1 của giấy phép) nằm trong [LICENSE](./LICENSE) và [NOTICE.md](./NOTICE.md).
+Copyright (c) 2026 TsuMIND. Thông báo bản quyền của dự án gốc (bắt buộc giữ theo điều 1 của giấy phép) nằm trong [LICENSE](./LICENSE) và [NOTICE.md](./NOTICE.md).
